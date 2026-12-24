@@ -65,7 +65,7 @@ const GOAL_TIERS: GoalTierConfig[] = [
 ];
 
 export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
-  const t = useTranslations('Dashboard.Overview');
+  const t = useTranslations('Dashboard.DailyGoal');
   const { data: progressData } = useProgressDashboard();
   const updateSettings = useUpdateProgressSettings();
 

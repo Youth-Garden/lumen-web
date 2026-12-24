@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import {
   StudyView,
@@ -21,8 +21,8 @@ import {
 } from '@/features/vocabulary/components/dialogs/switch-folder-dialog';
 import { MasteryOverviewCard } from '@/features/vocabulary/components/mastery/mastery-overview-card';
 import {
+  useActiveFolder,
   useStartStudy,
-  useVocabularyFolders,
   useVocabularyOverview,
 } from '@/features/vocabulary/hooks';
 import { calculateGlobalTotalWords } from '@/features/vocabulary/utils';
@@ -31,7 +31,6 @@ import { LoadErrorState } from '@/shared/components/load-error-state';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
 import { i18nText } from '@lumen/utils';
-import { useLocalStorage } from '@lumen/hooks';
 import { formatUrl } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';
 import { usePortal, usePortalWithoutBackdrop } from '@lumen/uikit/portal';
@@ -41,35 +40,21 @@ export function FolderListPage() {
   const locale = useLocale();
   const router = useRouter();
 
-  const { data, isLoading, isLoadingError, refetch } = useVocabularyFolders();
+  const {
+    folders,
+    activeFolder,
+    setSelectedFolderId,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useActiveFolder();
   const [presentCreateFolder] = usePortal(CreateFolderDialog);
   const [presentSwitchFolder] =
     usePortal<SwitchFolderDialogData>(SwitchFolderDialog);
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
   const startStudy = useStartStudy(presentStudyView);
 
-  const [selectedFolderId, setSelectedFolderId] = useLocalStorage<
-    string | null
-  >('lumen_selected_folder_id', null);
-
-  const allFolders = useMemo(() => data?.data || [], [data?.data]);
-
-  useEffect(() => {
-    if (allFolders.length > 0 && !selectedFolderId) {
-      const defaultFolder = allFolders[0];
-      if (defaultFolder) {
-        setSelectedFolderId(defaultFolder.id);
-      }
-    }
-  }, [allFolders, selectedFolderId, setSelectedFolderId]);
-
-  const activeFolder = useMemo(
-    () =>
-      allFolders.find((folder) => folder.id === selectedFolderId) ||
-      allFolders[0] ||
-      null,
-    [allFolders, selectedFolderId],
-  );
+  const allFolders = useMemo(() => folders ?? [], [folders]);
 
   const { data: overviewRes } = useVocabularyOverview();
   const overviewData = overviewRes?.data;

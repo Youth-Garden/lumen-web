@@ -3,7 +3,6 @@
 import { useLogout } from '@/features/auth/hooks';
 import { NotificationDropdown } from '@/features/notification/components/notification-dropdown';
 import { CommandPalette } from '@/shared/components/command-palette';
-import { StreakIcon } from '@/shared/components/streak-icon';
 import { RouteEnum } from '@/shared/constants';
 import { useRouter } from '@/shared/i18n/routing';
 import { useAuthStore } from '@/store/auth.store';
@@ -11,7 +10,6 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-  Badge,
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -24,8 +22,8 @@ import {
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal } from '@lumen/uikit/portal';
 import { useTranslations } from 'next-intl';
-import { useProgressDashboard } from '../hooks/use-progress-dashboard';
 import { MobileNavSheet, type MobileNavSheetData } from './mobile-nav-sheet';
+import { StreakButton } from './streak-button';
 
 export function Header() {
   const t = useTranslations('Dashboard.Header');
@@ -36,7 +34,6 @@ export function Header() {
   const [presentMobileNav] = usePortal<MobileNavSheetData>(MobileNavSheet);
   const { logout } = useLogout();
   const router = useRouter();
-  const { data: progressData } = useProgressDashboard();
 
   const handleLogout = async () => {
     await logout();
@@ -69,7 +66,7 @@ export function Header() {
         variant="secondary"
         type="button"
         onClick={() => presentCommandPalette()}
-        className="min-w-0 flex-1 md:w-84 md:flex-none justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
+        className="min-w-0 flex-1 md:max-w-84 justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
         title={t('searchTooltip')}
       >
         <span className="flex min-w-0 items-center gap-2.5">
@@ -88,18 +85,7 @@ export function Header() {
       </Button>
 
       <div className="flex shrink-0 items-center gap-2 bg-card/90 backdrop-blur-md rounded-full p-1 pl-2">
-        {progressData && (
-          <Badge
-            variant="warning"
-            size="sm"
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-xs font-bold leading-none shrink-0"
-          >
-            <StreakIcon size={14} className="shrink-0" />
-            <span className="leading-none text-xs font-bold">
-              {progressData.streak}
-            </span>
-          </Badge>
-        )}
+        <StreakButton />
 
         <NotificationDropdown />
 

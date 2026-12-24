@@ -16,6 +16,8 @@ interface NavItem {
   key: string;
   href: string;
   icon: IconName;
+  /** Another address of the same page. */
+  alias?: string;
 }
 
 interface NavGroup {
@@ -27,7 +29,12 @@ const navigationGroups: NavGroup[] = [
   {
     groupKey: 'groupMain',
     items: [
-      { key: 'overview', href: RouteEnum.DASHBOARD, icon: 'overview' },
+      {
+        key: 'overview',
+        href: RouteEnum.DASHBOARD,
+        icon: 'overview',
+        alias: RouteEnum.OVERVIEW,
+      },
       { key: 'vocabulary', href: RouteEnum.VOCABULARY, icon: 'vocabulary' },
     ],
   },
@@ -81,6 +88,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
             {group.items.map((item) => {
               const isActive =
                 pathname === item.href ||
+                pathname === item.alias ||
                 (item.href !== RouteEnum.DASHBOARD &&
                   pathname.startsWith(item.href));
 

@@ -2,6 +2,7 @@ export enum RouteEnum {
   WELCOME = '/welcome',
   LOGIN = '/login',
   DASHBOARD = '/',
+  OVERVIEW = '/overview',
   VOCABULARY = '/vocabulary',
   VOCABULARY_DUE = '/vocabulary/due',
   FOLDER_SELECTION = '/vocabulary/folders',

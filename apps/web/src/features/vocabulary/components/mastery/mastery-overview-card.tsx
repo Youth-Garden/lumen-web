@@ -150,7 +150,9 @@ export function MasteryOverviewCard({
           <span>
             {dueCount > 0
               ? tMastery('needsPracticeCount', { count: dueCount })
-              : tMastery('practiceCompletedToday')}
+              : tMastery(
+                  learnedWords > 0 ? 'nothingToReview' : 'startLearning',
+                )}
           </span>
         </div>
         <Icons name="info" className="h-3.5 w-3.5 text-primary-strong" />

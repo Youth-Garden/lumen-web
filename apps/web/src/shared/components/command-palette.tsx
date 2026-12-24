@@ -47,10 +47,10 @@ interface NavPageItem {
 const NAV_PAGES: NavPageItem[] = [
   {
     id: 'dashboard',
-    name: { en: 'Dashboard & Overview', vi: 'Tổng quan hệ thống' },
+    name: { en: 'Today', vi: 'Hôm nay' },
     description: {
-      en: 'Daily goals, streak, and learning stats',
-      vi: 'Mục tiêu hàng ngày, chuỗi học và thống kê',
+      en: 'What to study now, your goal and your progress',
+      vi: 'Việc cần học ngay, mục tiêu và tiến độ',
     },
     href: RouteEnum.DASHBOARD,
     iconName: 'home',

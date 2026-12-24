@@ -1,11 +1,16 @@
 'use client';
 
+import { format } from 'date-fns';
 import Image from 'next/image';
 import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo } from 'react';
 import { useLocalStorage } from '@lumen/hooks';
-import { useHeatmap, useProgressDashboard } from '@/features/dashboard/hooks';
+import {
+  useHeatmap,
+  useProgressDashboard,
+  useToday,
+} from '@/features/dashboard/hooks';
 import { computeWeeklyTrackerDays } from '@/features/dashboard/utils/streak-tracker.utils';
 import { MissedWordStat } from '@/features/study/types/study.types';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
@@ -31,7 +36,8 @@ export function StudyCompleted({
   const { data: heatmapData } = useHeatmap();
   const streak = Math.max(progressData?.streak || 1, 1);
 
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const today = useToday();
+  const todayStr = today && format(today, 'yyyy-MM-dd');
   const [lastCompletedStreakDate, setLastCompletedStreakDate] = useLocalStorage<
     string | null
   >('lumen_last_completed_streak_date', null);
@@ -39,7 +45,7 @@ export function StudyCompleted({
   const isFirstSessionToday = lastCompletedStreakDate !== todayStr;
 
   useEffect(() => {
-    if (isFirstSessionToday) {
+    if (todayStr && isFirstSessionToday) {
       setLastCompletedStreakDate(todayStr);
     }
   }, [isFirstSessionToday, setLastCompletedStreakDate, todayStr]);
@@ -49,20 +55,21 @@ export function StudyCompleted({
   };
 
   const weeklyDays = useMemo(() => {
-    return computeWeeklyTrackerDays(
+    if (!today) return [];
+    return computeWeeklyTrackerDays({
       heatmapData,
-      progressData?.todayStudyMinutes || 0,
-      progressData?.dailyGoalMinutes || 15,
+      todayStudyMinutes: progressData?.todayStudyMinutes || 0,
+      dailyGoalMinutes: progressData?.dailyGoalMinutes || 15,
       locale,
-      progressData?.streakFreezes || 0,
-      true, // forceTodayCompleted = true for finished session screen
-    );
+      today,
+      forceTodayCompleted: true,
+    });
   }, [
     heatmapData,
     progressData?.todayStudyMinutes,
     progressData?.dailyGoalMinutes,
-    progressData?.streakFreezes,
     locale,
+    today,
   ]);
 
   const renderMissedWordsSection = () => {
