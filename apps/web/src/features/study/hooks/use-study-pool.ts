@@ -47,7 +47,6 @@ export function useStudyPool({
     () =>
       resolveStudyPool(
         cards,
-        selectedTopic,
         resolvedMode,
         sessionQuota.newWordsCount,
         sessionQuota.targetCount,
@@ -55,7 +54,6 @@ export function useStudyPool({
       ),
     [
       cards,
-      selectedTopic,
       resolvedMode,
       sessionQuota.newWordsCount,
       sessionQuota.targetCount,
