@@ -24,8 +24,8 @@ import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { RouteEnum } from '@/shared/constants';
 import { useGoBack, useLocale, useSetBreadcrumb } from '@/shared/hooks';
-import { i18nText, isMissingPageError } from '@/shared/utils';
-import { formatUrl } from '@lumen/shared-api';
+import { i18nText } from '@lumen/utils';
+import { formatUrl, isMissingPageError } from '@lumen/shared-api';
 import {
   Badge,
   DropdownMenu,

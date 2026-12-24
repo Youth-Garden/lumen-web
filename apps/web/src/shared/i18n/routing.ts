@@ -1,7 +1,7 @@
 import { createNavigation } from 'next-intl/navigation';
 import { defineRouting } from 'next-intl/routing';
 
-import { Locale } from '../types/i18n';
+import { Locale } from '@lumen/utils';
 
 export const routing = defineRouting({
   locales: [Locale.EN, Locale.VI],

@@ -12,8 +12,7 @@ import {
 } from './quiz-generator';
 import { FlashcardRating } from '@/services/study';
 import { type VocabularyWord } from '@/services/vocabulary';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
+import { Locale, i18nText } from '@lumen/utils';
 
 export function resolveStudyPool(
   cards: VocabularyWord[],

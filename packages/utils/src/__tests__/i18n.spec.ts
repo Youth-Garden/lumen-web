@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Locale } from '@/shared/types';
-import { i18nText, getSecondaryI18nText, includesI18n } from '../i18n';
+import { Locale, getSecondaryI18nText, i18nText, includesI18n } from '../i18n';
 
 describe('i18nText utility', () => {
   it('should return empty string when input is null, undefined, or empty', () => {

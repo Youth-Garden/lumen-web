@@ -2,7 +2,8 @@
 
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
 import { useLocale } from '@/shared/hooks';
-import { i18nText, normalizePartOfSpeech } from '@/shared/utils';
+import { normalizePartOfSpeech } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import type { VocabularyWord } from '@/services/vocabulary';
 
 export interface VocabularyWordCardProps {

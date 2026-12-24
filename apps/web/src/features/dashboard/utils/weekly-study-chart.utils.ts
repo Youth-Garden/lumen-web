@@ -1,4 +1,4 @@
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import { format, startOfDay, subDays } from 'date-fns';
 import {
   BAR_OPACITY,

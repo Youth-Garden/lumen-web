@@ -1,6 +1,10 @@
 import { ApiEndpointEnum } from '@/shared/constants';
-import { HttpMethod, MapperRegistry, registryKey } from '@lumen/shared-api';
-import { idResponseMapper } from '@/services/core';
+import {
+  HttpMethod,
+  MapperRegistry,
+  registryKey,
+  idResponseMapper,
+} from '@lumen/shared-api';
 import { dueWordMapper } from './study.mappers';
 
 export const registry: MapperRegistry = {

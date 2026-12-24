@@ -30,7 +30,7 @@ import { type VocabularyWord } from '@/services/vocabulary';
 import { LoadErrorState } from '@/shared/components/load-error-state';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { useLocalStorage } from '@lumen/hooks';
 import { formatUrl } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';

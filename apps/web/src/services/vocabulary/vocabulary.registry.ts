@@ -1,6 +1,10 @@
-import { idResponseMapper } from '@/services/core';
 import { ApiEndpointEnum } from '@/shared/constants';
-import { HttpMethod, MapperRegistry, registryKey } from '@lumen/shared-api';
+import {
+  HttpMethod,
+  MapperRegistry,
+  registryKey,
+  idResponseMapper,
+} from '@lumen/shared-api';
 import {
   folderMapper,
   folderTopicMapper,

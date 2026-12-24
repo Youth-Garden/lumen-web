@@ -10,7 +10,7 @@ import {
   createNextExerciseForWord,
 } from '../quiz-generator';
 import { StudyExerciseType } from '@/features/study/types/study.types';
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import type { VocabularyWord } from '@/services/vocabulary';
 
 const createMockWord = (

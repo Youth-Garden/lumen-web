@@ -2,7 +2,7 @@ import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ROUTE_METADATA_KEYS, RouteEnum } from '../../constants';
-import { Locale } from '../../types/i18n';
+import { Locale } from '@lumen/utils';
 import en from '../messages/en.json';
 import vietnamese from '../messages/vi.json';
 import { createRouteMetadata, getRootMetadata } from '../metadata';

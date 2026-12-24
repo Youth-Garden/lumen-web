@@ -21,8 +21,8 @@ import {
 } from '@/features/vocabulary/hooks';
 import { RouteEnum } from '@/shared/constants';
 import { useSetBreadcrumb, type BreadcrumbConfigItem } from '@/shared/hooks';
-import { i18nText, isMissingPageError } from '@/shared/utils';
-import { formatUrl } from '@lumen/shared-api';
+import { i18nText } from '@lumen/utils';
+import { formatUrl, isMissingPageError } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';
 import { usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';

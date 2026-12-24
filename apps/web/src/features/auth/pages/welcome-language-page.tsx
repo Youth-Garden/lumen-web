@@ -6,13 +6,12 @@ import {
   RouteEnum,
 } from '@/shared/constants';
 import { useRouter } from '@/shared/i18n/routing';
-import { Locale } from '@/shared/types';
 import { getLocalizedCallbackUrl } from '@/shared/utils';
 import { useLocalStorage } from '@lumen/hooks';
 import { Button, Logo } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { cn } from '@lumen/uikit/utils';
-import { cookieHelper } from '@lumen/utils';
+import { cookieHelper, Locale } from '@lumen/utils';
 import { useLocale, useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';

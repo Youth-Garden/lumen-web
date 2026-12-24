@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PropsWithChildren, useState } from 'react';
 
-import { shouldRetryQuery } from '@/shared/utils';
+import { shouldRetryQuery } from '@lumen/shared-api';
 
 const MINUTE = 60 * 1000;
 

@@ -1,5 +1,5 @@
 import { DailyGoalHistoryItem } from '@/services/progress';
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import { startOfDay, subDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
 import {

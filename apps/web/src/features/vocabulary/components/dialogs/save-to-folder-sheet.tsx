@@ -13,7 +13,7 @@ import {
 } from '@/features/vocabulary/hooks';
 import { getFolderCoverUrl } from '@/features/vocabulary/utils';
 import { LoadErrorState } from '@/shared/components/load-error-state';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import {
   Button,
   ScrollArea,

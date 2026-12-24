@@ -1,4 +1,4 @@
-import { ApiError } from '@lumen/shared-api';
+import { ApiError } from '../types';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { describe, expect, it } from 'vitest';
 

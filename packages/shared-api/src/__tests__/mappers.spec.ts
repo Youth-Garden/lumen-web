@@ -4,9 +4,9 @@ import {
   idResponseMapper,
   voidResponseMapper,
   pagingMapper,
-} from '../core.mappers';
+} from '../mappers';
 
-describe('core.mappers', () => {
+describe('mappers', () => {
   describe('toI18nString', () => {
     it('should return empty object for null or undefined values', () => {
       expect(toI18nString(null)).toEqual({});
