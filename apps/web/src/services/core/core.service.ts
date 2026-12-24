@@ -29,11 +29,8 @@ export abstract class CoreService extends AuthenticatedApiService<RefreshedSessi
       baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
       mappers,
       refreshEndpoint: ApiEndpointEnum.REFRESH_TOKEN,
-      authEndpoints: [
-        ApiEndpointEnum.LOGIN,
-        ApiEndpointEnum.GOOGLE_LOGIN,
-        ApiEndpointEnum.LOGOUT,
-      ],
+      logoutEndpoint: ApiEndpointEnum.LOGOUT,
+      authEndpoints: [ApiEndpointEnum.LOGIN, ApiEndpointEnum.GOOGLE_LOGIN],
       getTokens,
       onTokensRefreshed: ({ user, accessToken, refreshToken }) =>
         useAuthStore.getState().setAuth(user, accessToken, refreshToken),
@@ -43,6 +40,7 @@ export abstract class CoreService extends AuthenticatedApiService<RefreshedSessi
         if (accessToken) expireSession();
         else clearAuth();
       },
+      onSignedOut: () => useAuthStore.getState().clearAuth(),
       onError: (_errors, message) => {
         toast.error(message, { id: message });
       },

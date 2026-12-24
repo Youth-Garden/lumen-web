@@ -25,10 +25,15 @@ class FakeServer {
   refreshStatus = 0;
   refreshCalls = 0;
   sentTokens: string[] = [];
+  revokedTokens: string[] = [];
 
   adapter: AxiosAdapter = async (config) => {
     await new Promise((resolve) => setTimeout(resolve, 5));
     if (config.url?.endsWith('/refresh')) return this.refresh(config);
+    if (config.url?.endsWith('/logout')) {
+      this.revokedTokens.push(JSON.parse(config.data).refreshToken);
+      return this.answer(config, 201, {});
+    }
 
     const token = String(config.headers.Authorization ?? '').replace(
       'Bearer ',
@@ -87,10 +92,15 @@ async function openTab(server: FakeServer) {
     load() {
       return this._get('/api/words');
     }
+
+    signOut() {
+      return this.endSession();
+    }
   }
 
   return {
     load: () => new TestService().load(),
+    signOut: () => new TestService().signOut(),
     state: () => useAuthStore.getState(),
     syncAuthFromStorage,
   };
@@ -98,7 +108,11 @@ async function openTab(server: FakeServer) {
 
 function installLocks() {
   let tail: Promise<unknown> = Promise.resolve();
-  const request = (_name: string, task: () => Promise<unknown>) => {
+  const request = (
+    _name: string,
+    _options: LockOptions,
+    task: () => Promise<unknown>,
+  ) => {
     const run = tail.then(task);
     tail = run.catch(() => undefined);
     return run;
@@ -195,6 +209,23 @@ describe('session refresh across tabs', () => {
     expect(server.sentTokens).toEqual([]);
     expect(second.state().isAccountSwitched).toBe(true);
     expect((await openTab(server)).state().user?.id).toBe('b');
+  });
+
+  it('should end the newest session when another tab is refreshing or has refreshed', async () => {
+    const first = await openTab(server);
+    const second = await openTab(server);
+    server.validAccess = 'expired';
+
+    const request = first.load();
+    await vi.waitFor(() => expect(server.refreshCalls).toBe(1));
+    await second.signOut();
+    await request.catch(() => undefined);
+    first.syncAuthFromStorage();
+
+    expect(server.revokedTokens).toEqual([server.validRefresh]);
+    expect(first.state().isAuthenticated).toBe(false);
+    expect(second.state().refreshToken).toBeNull();
+    expect((await openTab(server)).state().isAuthenticated).toBe(false);
   });
 
   it('should end every tab at sign-in without a loop when the refresh token is invalid', async () => {
