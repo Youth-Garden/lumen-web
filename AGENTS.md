@@ -56,7 +56,7 @@
 ### 3.2 Component Size & Organization
 
 - **Line Count Limit**: Module-specific components (`features/[module]/components/`) and page files (`features/[module]/pages/`) MUST NOT exceed **300 lines**. If a file grows beyond 300 lines, refactor it by either (1) extracting sub-components into separate files, or (2) extracting complex logic into a custom hook. This limit does not apply to highly reusable library components in `packages/uikit/src/` or to shared utility files, where a higher line count may be justified.
-- **Sub-folder Organization**: Inside `features/[module]/components/`, related components MUST be grouped into dedicated sub-folders based on feature/domain context (e.g. `components/study/` for study-related components like `study-view.tsx`, `study-flashcard.tsx`, `study-completed.tsx`, `flashcard-review.tsx`, `folder-selection-view.tsx`, `study-settings-dialog.tsx`; `components/badges/` for badges and achievements). Never dump all module components into a single flat `components/` directory.
+- **Sub-folder Organization**: Inside `features/[module]/components/`, related components MUST be grouped into dedicated sub-folders based on feature/domain context (e.g. `components/study/` for study-related components like `study-view.tsx`, `study-flashcard.tsx`, `study-completed.tsx`, `folder-selection-view.tsx`, `study-settings-dialog.tsx`; `components/badges/` for badges and achievements). Never dump all module components into a single flat `components/` directory.
 
 ### 3.3 Design System & UIKit Usage
 
