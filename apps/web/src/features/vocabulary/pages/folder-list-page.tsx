@@ -27,6 +27,7 @@ import {
 } from '@/features/vocabulary/hooks';
 import { calculateGlobalTotalWords } from '@/features/vocabulary/utils';
 import { type VocabularyWord } from '@/services/vocabulary';
+import { LoadErrorState } from '@/shared/components/load-error-state';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
 import { i18nText } from '@/shared/utils';
@@ -40,7 +41,7 @@ export function FolderListPage() {
   const locale = useLocale();
   const router = useRouter();
 
-  const { data, isLoading } = useVocabularyFolders();
+  const { data, isLoading, isLoadingError, refetch } = useVocabularyFolders();
   const [presentCreateFolder] = usePortal(CreateFolderDialog);
   const [presentSwitchFolder] =
     usePortal<SwitchFolderDialogData>(SwitchFolderDialog);
@@ -136,6 +137,8 @@ export function FolderListPage() {
     if (!targetId) return;
     router.push(formatUrl(RouteEnum.FOLDER_DETAIL, { id: targetId }));
   };
+
+  if (isLoadingError) return <LoadErrorState onRetry={refetch} />;
 
   return (
     <div className="h-full max-h-full flex flex-col lg:flex-row items-stretch gap-5 lg:gap-8 w-full min-h-0 overflow-y-auto lg:overflow-visible">

@@ -13,6 +13,7 @@ import { dueWordToVocabularyWord } from '@/services/study';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import { DueWordsListView } from '@/features/vocabulary/components/folder-detail/due-words-list-view';
 import { type VocabularyWord } from '@/services/vocabulary';
+import { LoadErrorState } from '@/shared/components/load-error-state';
 import { RouteEnum } from '@/shared/constants';
 import { useSetBreadcrumb, type BreadcrumbConfigItem } from '@/shared/hooks';
 import { Skeleton } from '@lumen/uikit/components';
@@ -25,9 +26,12 @@ export function DueWordsPage() {
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
 
-  const { data: dueWordsResponse, isLoading } = useDueWords({
-    limit: 100,
-  });
+  const {
+    data: dueWordsResponse,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useDueWords({ limit: 100 });
 
   const dueCardsList: VocabularyWord[] = useMemo(() => {
     return (dueWordsResponse?.data || []).map(dueWordToVocabularyWord);
@@ -77,6 +81,8 @@ export function DueWordsPage() {
       </div>
     );
   }
+
+  if (isLoadingError) return <LoadErrorState onRetry={refetch} />;
 
   return (
     <div className="w-full py-2">

@@ -11,12 +11,15 @@ import { Icons } from '@lumen/uikit/icons';
 import { FolderCard } from '@/features/vocabulary/components/cards/folder-card';
 import { StudyBottomActionBar } from '@/features/study/components/study-bottom-action-bar';
 
+import { LoadErrorState } from '@/shared/components/load-error-state';
 import { PageTitle } from '@/shared/components/page-title';
 
 interface FolderSelectionViewProps {
   activeFolderId: string | null;
   allFolders: Folder[];
   isLoading: boolean;
+  isLoadingError: boolean;
+  onRetry: () => void;
   onSelectFolder: (folderId: string) => void;
   onBackToDashboard?: () => void;
   onCreateFolder: () => void;
@@ -27,6 +30,8 @@ export function FolderSelectionView({
   activeFolderId,
   allFolders,
   isLoading,
+  isLoadingError,
+  onRetry,
   onSelectFolder,
   onBackToDashboard,
   onCreateFolder,
@@ -101,7 +106,9 @@ export function FolderSelectionView({
           </div>
         </div>
 
-        {isLoading ? (
+        {isLoadingError ? (
+          <LoadErrorState onRetry={onRetry} />
+        ) : isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {Array.from({ length: 3 }).map((_, index) => (
               <Skeleton key={index} className="h-64 w-full rounded-2xl" />

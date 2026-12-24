@@ -13,6 +13,9 @@ export function QueryProvider({ children }: PropsWithChildren) {
       new QueryClient({
         defaultOptions: {
           queries: {
+            // Offline requests must fail and show an error, not wait silently.
+            networkMode: 'always',
+            refetchOnReconnect: true,
             refetchOnWindowFocus: false,
             retry: shouldRetryQuery,
             staleTime: MINUTE * 5,

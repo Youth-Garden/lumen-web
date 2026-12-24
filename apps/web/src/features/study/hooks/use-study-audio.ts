@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useTimeout } from '@lumen/hooks';
 import { usePronunciation } from '@/shared/hooks';
 import {
@@ -11,6 +11,8 @@ import { StudyExerciseType } from '@/features/study/types/study.types';
 
 export interface UseStudyAudioProps {
   currentCard: VocabularyWord | null;
+  /** Queue item on screen; its word plays once each time this changes. */
+  itemId?: string;
   exerciseType?: StudyExerciseType;
   autoPlayAudio: boolean;
   accent: string;
@@ -20,13 +22,20 @@ export interface UseStudyAudioProps {
 
 export function useStudyAudio({
   currentCard,
+  itemId,
   exerciseType,
   autoPlayAudio,
   accent,
   isOpen,
   isFinished,
 }: UseStudyAudioProps) {
-  const { playPronunciation, isPlaying, playingAccent } = usePronunciation();
+  const { playPronunciation, stopPronunciation, isPlaying, playingAccent } =
+    usePronunciation();
+
+  useEffect(() => {
+    if (!isOpen || isFinished) return;
+    return stopPronunciation;
+  }, [itemId, isOpen, isFinished, stopPronunciation]);
 
   const activePhonetic = useMemo(() => {
     if (!currentCard) return '';
@@ -70,7 +79,7 @@ export function useStudyAudio({
       ? 250
       : null;
 
-  useTimeout(handlePlayAudio, delay);
+  useTimeout(handlePlayAudio, delay, itemId);
 
   return {
     activePhonetic,

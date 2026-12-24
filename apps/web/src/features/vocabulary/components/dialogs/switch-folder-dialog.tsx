@@ -1,6 +1,7 @@
 'use client';
 
 import { useVocabularyFolders } from '@/features/vocabulary/hooks';
+import { LoadErrorState } from '@/shared/components/load-error-state';
 import {
   Dialog,
   DialogContent,
@@ -26,7 +27,12 @@ export function SwitchFolderDialog({
   data,
 }: PortalProps<SwitchFolderDialogData>) {
   const t = useTranslations('Vocabulary.Folders');
-  const { data: foldersRes, isLoading } = useVocabularyFolders();
+  const {
+    data: foldersRes,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useVocabularyFolders();
   const [, setSelectedFolderId] = useLocalStorage<string | null>(
     'lumen_selected_folder_id',
     null,
@@ -63,12 +69,16 @@ export function SwitchFolderDialog({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto pt-2 pr-1.5 scrollbar-thin">
-          <FolderCatalogSection
-            folders={allFolders}
-            activeFolderId={activeFolderId}
-            isLoading={isLoading}
-            onViewFolder={handleSelectFolder}
-          />
+          {isLoadingError ? (
+            <LoadErrorState onRetry={refetch} />
+          ) : (
+            <FolderCatalogSection
+              folders={allFolders}
+              activeFolderId={activeFolderId}
+              isLoading={isLoading}
+              onViewFolder={handleSelectFolder}
+            />
+          )}
         </div>
       </DialogContent>
     </Dialog>
