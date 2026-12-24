@@ -21,8 +21,11 @@ export function usePronunciation() {
   useEffect(() => {
     return () => {
       if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.src = '';
+        const audio = audioRef.current;
+        // Clearing `src` fires `error`; drop the ref first so it is ignored.
+        audioRef.current = null;
+        audio.pause();
+        audio.src = '';
       }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -73,7 +76,7 @@ export function usePronunciation() {
   const stopPronunciation = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -115,23 +118,25 @@ export function usePronunciation() {
       audio.preload = 'auto';
       audio.src = remoteAudioUrl;
 
-      audio.onended = () => {
-        setPlayingAccent(null);
-      };
-
-      audio.onerror = () => {
+      // One failure is reported by both `onerror` and `play()`, possibly after
+      // the audio was stopped; only the first report for the current audio counts.
+      const speakInstead = () => {
+        if (audioRef.current !== audio) return;
+        audioRef.current = null;
         setPlayingAccent(null);
         speakWithSynthesis(options.term, selectedAccent);
       };
+
+      audio.onended = () => {
+        if (audioRef.current === audio) setPlayingAccent(null);
+      };
+      audio.onerror = speakInstead;
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch((err: unknown) => {
           const errorName = (err as Error)?.name;
-          if (errorName === 'AbortError') {
-            return;
-          }
-          speakWithSynthesis(options.term, selectedAccent);
+          if (errorName !== 'AbortError') speakInstead();
         });
       }
     },

@@ -3,7 +3,15 @@
 import { useEffect, useRef } from 'react';
 import { useIsomorphicLayoutEffect } from './use-isomorphic-layout-effect';
 
-export function useTimeout(callback: () => void, delay: number | null): void {
+/**
+ * Runs `callback` once after `delay`. A new callback alone does not restart the
+ * timer; a new `delay` or `restartKey` does.
+ */
+export function useTimeout(
+  callback: () => void,
+  delay: number | null,
+  restartKey?: unknown,
+): void {
   const savedCallback = useRef(callback);
 
   useIsomorphicLayoutEffect(() => {
@@ -18,5 +26,5 @@ export function useTimeout(callback: () => void, delay: number | null): void {
     }, delay);
 
     return () => clearTimeout(id);
-  }, [delay]);
+  }, [delay, restartKey]);
 }

@@ -41,7 +41,7 @@ export function useContinuousRetry<T>(
   const delay =
     hasResolved || retries >= maxRetries ? null : retries === 0 ? 0 : interval;
 
-  useTimeout(attempt, delay);
+  useTimeout(attempt, delay, retries);
 
   return { data, error, hasResolved, retries };
 }

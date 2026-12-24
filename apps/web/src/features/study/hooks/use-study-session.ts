@@ -236,6 +236,7 @@ export function useStudySession({
 
   const audioState = useStudyAudio({
     currentCard,
+    itemId: currentItem?.id,
     exerciseType: currentItem?.exerciseType,
     autoPlayAudio: settings.autoPlayAudio,
     accent: settings.accent,
