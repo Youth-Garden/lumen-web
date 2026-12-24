@@ -1,3 +1,5 @@
+import type { Locale } from '@lumen/utils';
+
 export enum AuthErrorCode {
   ACCOUNT_LOCKED = 'AUTH_ACCOUNT_LOCKED',
 }
@@ -19,6 +21,8 @@ export interface AuthTokens {
 
 export interface SendEmailOtpPayload {
   email: string;
+  /** Language of the email that carries the code. */
+  language: Locale;
 }
 
 export interface VerifyEmailOtpPayload {

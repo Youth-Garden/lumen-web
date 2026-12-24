@@ -104,6 +104,24 @@ describe('LoginPage', () => {
     },
   );
 
+  it.each([
+    ['en', en],
+    ['vi', viMessages],
+  ] as const)(
+    'should ask for the code email in %s when the page is in that language',
+    async (locale, texts) => {
+      failSignIn(401, 'AUTH_INVALID_CREDENTIALS', 'Invalid email or OTP');
+      show(locale);
+
+      await signInWithCode(texts);
+
+      expect(JSON.parse(adapter.mock.calls[0][0].data)).toEqual({
+        email: 'learner@example.com',
+        language: locale,
+      });
+    },
+  );
+
   it('should show one message when Google signs in to a locked account', async () => {
     failSignIn(403, 'AUTH_ACCOUNT_LOCKED', 'This account is locked');
     show('en');

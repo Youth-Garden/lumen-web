@@ -12,6 +12,7 @@ import {
 } from '@/features/auth/validations/auth';
 import { AuthErrorCode, authService } from '@/services/auth';
 import { CALLBACK_URL_PARAM } from '@/shared/constants';
+import { useLocale } from '@/shared/hooks';
 import { getSafeCallbackUrl } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
@@ -34,6 +35,7 @@ type Step = 'email' | 'otp';
 export default function LoginPage() {
   const t = useTranslations('Auth.Login');
   const tVal = useTranslations('Auth.Validation');
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const setAuth = useAuthStore((state) => state.setAuth);
@@ -84,7 +86,10 @@ export default function LoginPage() {
     if (!valid) return;
     try {
       setIsLoading(true);
-      await authService.sendEmailOtp({ email: form.getValues('email') });
+      await authService.sendEmailOtp({
+        email: form.getValues('email'),
+        language: locale,
+      });
       setStep('otp');
       toast.success(t('otpSent'));
       startResendTimer();
@@ -118,7 +123,10 @@ export default function LoginPage() {
   async function handleResend() {
     if (secondsRemaining > 0) return;
     try {
-      await authService.sendEmailOtp({ email: form.getValues('email') });
+      await authService.sendEmailOtp({
+        email: form.getValues('email'),
+        language: locale,
+      });
       toast.success(t('otpSent'));
       startResendTimer();
     } catch {
