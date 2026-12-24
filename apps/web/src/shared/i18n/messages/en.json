@@ -29,6 +29,8 @@
     "title": "Something went wrong",
     "subtitle": "We apologize for the inconvenience. An unexpected error has occurred.",
     "tryAgain": "Try again",
+    "loadFailedTitle": "Couldn't load this content",
+    "loadFailedDescription": "Check your connection, then try again.",
     "goBack": "Go Back",
     "backHome": "Go to Home",
     "sessionExpired": "Your session has expired, please sign in again.",

@@ -20,6 +20,7 @@ import { usePortal } from '@lumen/uikit/portal';
 import { AddFlashcardDialog } from '@/features/vocabulary/components/dialogs/add-flashcard-dialog';
 import { useVocabularyWords } from '@/features/vocabulary/hooks';
 import { HighlightText } from '@/shared/components/highlight-text';
+import { LoadErrorState } from '@/shared/components/load-error-state';
 import { AudioButton } from '@/shared/components/audio-button';
 import { CefrLevelEnum, Locale } from '@/shared/types';
 import {
@@ -39,7 +40,7 @@ export function VocabularyListPage() {
 
   const [presentAddFlashcard] = usePortal(AddFlashcardDialog);
 
-  const { data, isLoading } = useVocabularyWords({
+  const { data, isPending, isLoadingError, refetch } = useVocabularyWords({
     search: debouncedSearch,
     cefrLevel,
   });
@@ -88,13 +89,15 @@ export function VocabularyListPage() {
 
       <ScrollArea className="flex-1 rounded-md border border-border">
         <div className="p-4 grid gap-4">
-          {isLoading ? (
+          {isPending ? (
             Array.from({ length: 5 }).map((_, skeletonIndex) => (
               <Skeleton
                 key={skeletonIndex}
                 className="h-24 w-full rounded-xl"
               />
             ))
+          ) : isLoadingError ? (
+            <LoadErrorState onRetry={refetch} />
           ) : data?.items.length === 0 ? (
             <div className="text-center py-10 text-muted-foreground">
               {t('noResults')}

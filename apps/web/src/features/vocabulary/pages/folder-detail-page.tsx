@@ -55,27 +55,24 @@ export function FolderDetailPage({
   const folderId = propFolderId || routeId;
 
   const goBack = useGoBack(RouteEnum.VOCABULARY);
-  const {
-    data: folderDetail,
-    isLoading: isLoadingFolder,
-    error: folderError,
-    refetch: refetchFolder,
-  } = useVocabularyFolderDetail(folderId);
-  const { data: topics = [], isLoading: isLoadingTopics } =
-    useFolderTopics(folderId);
+  const folderQuery = useVocabularyFolderDetail(folderId);
+  const topicsQuery = useFolderTopics(folderId);
+  const { data: folderDetail, isLoading: isLoadingFolder } = folderQuery;
+  const { data: topics = [], isLoading: isLoadingTopics } = topicsQuery;
 
   const isCustomFolder = folderDetail ? !folderDetail.isSystem : false;
   const hasTopics = topics.length > 0;
 
+  const wordsQuery = useFolderWordsInfinite(folderId, undefined, {
+    enabled: Boolean(folderId) && (!hasTopics || isCustomFolder),
+  });
   const {
     data: wordsInfiniteData,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
     isLoading: isLoadingWords,
-  } = useFolderWordsInfinite(folderId, undefined, {
-    enabled: Boolean(folderId) && (!hasTopics || isCustomFolder),
-  });
+  } = wordsQuery;
   const words = useMemo(
     () => wordsInfiniteData?.pages.flatMap((page) => page.items) ?? [],
     [wordsInfiniteData?.pages],
@@ -172,13 +169,23 @@ export function FolderDetailPage({
     );
   }
 
-  if (!folderDetail) {
-    return folderError && !isMissingPageError(folderError) ? (
-      <ErrorView onReset={refetchFolder} />
-    ) : (
-      <NotFoundView />
+  const failedQueries = [folderQuery, topicsQuery, wordsQuery].filter(
+    (query) => query.isLoadingError,
+  );
+
+  if (failedQueries.some((query) => isMissingPageError(query.error))) {
+    return <NotFoundView />;
+  }
+
+  if (failedQueries.length > 0) {
+    return (
+      <ErrorView
+        onReset={() => failedQueries.forEach((query) => query.refetch())}
+      />
     );
   }
+
+  if (!folderDetail) return <NotFoundView />;
 
   const categoryText = i18nText(folderDetail.category, locale);
   const descriptionText = i18nText(folderDetail.description, locale);

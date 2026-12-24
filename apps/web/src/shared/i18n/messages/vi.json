@@ -29,6 +29,8 @@
     "title": "Đã có lỗi xảy ra",
     "subtitle": "Chúng tôi xin lỗi vì sự bất tiện này. Đã có một lỗi không mong muốn xảy ra.",
     "tryAgain": "Thử lại",
+    "loadFailedTitle": "Không tải được nội dung này",
+    "loadFailedDescription": "Hãy kiểm tra kết nối mạng rồi thử lại.",
     "goBack": "Quay lại",
     "backHome": "Về trang chủ",
     "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
