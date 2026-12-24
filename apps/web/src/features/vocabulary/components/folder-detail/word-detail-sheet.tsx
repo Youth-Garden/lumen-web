@@ -1,6 +1,5 @@
 'use client';
 
-import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -25,67 +24,15 @@ import {
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
 import { FlashcardRating } from '@/services/study';
 import {
-  PronunciationAccent,
   WordRelationType,
   vocabularyService,
   type VocabularyWord,
   type WordRelation,
 } from '@/services/vocabulary';
-import { usePronunciation } from '@/shared/hooks';
-import { Locale } from '@/shared/types';
-import {
-  getSecondaryI18nText,
-  i18nText,
-  normalizePartOfSpeech,
-} from '@/shared/utils';
 
-function renderHighlightedSentence(sentence: string, term: string) {
-  if (!sentence || !term) return sentence;
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const regex = new RegExp(`(${escaped})`, 'gi');
-  const parts = sentence.split(regex);
-  if (parts.length === 1) return sentence;
-
-  return parts.map((part, index) =>
-    regex.test(part) ? (
-      <span key={index} className="font-bold text-primary">
-        {part}
-      </span>
-    ) : (
-      <span key={index}>{part}</span>
-    ),
-  );
-}
-
-function RelationBadge({
-  relation,
-  onClick,
-}: {
-  relation: WordRelation;
-  onClick: (rel: WordRelation) => void;
-}) {
-  const isInteractive = Boolean(relation.targetWordId);
-
-  if (!isInteractive) {
-    return (
-      <Badge variant="subtle" size="sm">
-        {relation.targetTerm}
-      </Badge>
-    );
-  }
-
-  return (
-    <Button
-      variant="secondary"
-      size="xs"
-      onClick={() => onClick(relation)}
-      className="h-6 px-2 text-xs font-medium gap-1 rounded-md"
-    >
-      <span>{relation.targetTerm}</span>
-      <span className="text-[10px] opacity-70">↗</span>
-    </Button>
-  );
-}
+import { RelationBadge } from './relation-badge';
+import { WordDefinitionItem } from './word-definition-item';
+import { WordPronunciationButtons } from './word-pronunciation-buttons';
 
 export function WordDetailSheet({
   isOpen,
@@ -93,8 +40,6 @@ export function WordDetailSheet({
   data: initialWord,
 }: PortalProps<VocabularyWord>) {
   const t = useTranslations('Vocabulary.Folders');
-  const locale = useLocale();
-  const { playPronunciation } = usePronunciation();
   const { mutate: reviewFlashcard, isPending } = useReviewFlashcard();
   const [presentSaveToFolder] = usePortal<SaveToFolderData>(SaveToFolderSheet);
 
@@ -236,57 +181,7 @@ export function WordDetailSheet({
 
           {activeWord && (
             <div className="flex justify-between gap-4 px-6 pt-2 pb-4">
-              <div className="flex flex-col gap-1">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  type="button"
-                  onClick={() =>
-                    playPronunciation({
-                      term: activeWord.term,
-                      audioUrl: activeWord.audioUrl ?? undefined,
-                      audioUsUrl: activeWord.audioUsUrl ?? undefined,
-                      accent: PronunciationAccent.US,
-                    })
-                  }
-                  className="justify-start gap-2 h-8 px-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Icons
-                    name="volume-2"
-                    className="h-4 w-4 text-primary shrink-0"
-                  />
-                  <span className="font-bold text-xs text-foreground/80">
-                    US
-                  </span>
-                  <span className="font-sans text-sm">
-                    {activeWord.phoneticUs || activeWord.phonetic || ''}
-                  </span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  type="button"
-                  onClick={() =>
-                    playPronunciation({
-                      term: activeWord.term,
-                      audioUkUrl: activeWord.audioUkUrl ?? undefined,
-                      accent: PronunciationAccent.UK,
-                    })
-                  }
-                  className="justify-start gap-2 h-8 px-2 text-muted-foreground hover:text-foreground"
-                >
-                  <Icons
-                    name="volume-2"
-                    className="h-4 w-4 text-sky-500 shrink-0"
-                  />
-                  <span className="font-bold text-xs text-foreground/80">
-                    UK
-                  </span>
-                  <span className="font-sans text-sm">
-                    {activeWord.phoneticUk || activeWord.phonetic || ''}
-                  </span>
-                </Button>
-              </div>
+              <WordPronunciationButtons word={activeWord} />
 
               <div>
                 {hasPassedFirstLevel ? (
@@ -327,123 +222,14 @@ export function WordDetailSheet({
           )}
 
           <div className="px-6 pb-8 space-y-6">
-            {activeWord?.definitions.map((def) => {
-              const primaryText = i18nText(def.definition, locale);
-              const secondaryText = getSecondaryI18nText(
-                def.definition,
-                locale,
-              );
-
-              const partOfSpeech = normalizePartOfSpeech(def.partOfSpeech);
-
-              const synonyms = (def.relations || [])
-                .filter((r) => r.relationType === WordRelationType.SYNONYM)
-                .slice(0, 8);
-              const antonyms = (def.relations || [])
-                .filter((r) => r.relationType === WordRelationType.ANTONYM)
-                .slice(0, 8);
-
-              return (
-                <div key={def.id} className="space-y-2">
-                  {partOfSpeech && (
-                    <p className="text-xs font-semibold italic text-muted-foreground uppercase tracking-wide">
-                      {partOfSpeech}
-                    </p>
-                  )}
-
-                  {primaryText && (
-                    <p className="text-base font-bold text-primary leading-snug">
-                      {primaryText}
-                    </p>
-                  )}
-
-                  {secondaryText && secondaryText !== primaryText && (
-                    <p className="text-sm text-foreground/90 leading-relaxed">
-                      {secondaryText}
-                    </p>
-                  )}
-
-                  {synonyms.length > 0 && (
-                    <div className="pt-1.5 space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground">
-                        {t('synonyms')}:
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {synonyms.map((rel) => (
-                          <RelationBadge
-                            key={rel.id}
-                            relation={rel}
-                            onClick={handleNavigateRelation}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {antonyms.length > 0 && (
-                    <div className="pt-1.5 space-y-1">
-                      <p className="text-xs font-medium text-muted-foreground">
-                        {t('antonyms')}:
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {antonyms.map((rel) => (
-                          <RelationBadge
-                            key={rel.id}
-                            relation={rel}
-                            onClick={handleNavigateRelation}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {def.examples.length > 0 && (
-                    <div className="mt-3 space-y-2.5">
-                      <p className="text-xs font-medium italic text-muted-foreground">
-                        {t('examples')}:
-                      </p>
-                      {Array.from(
-                        new Map(
-                          def.examples.map((ex) => [
-                            i18nText(ex.sentence, Locale.EN)
-                              .toLowerCase()
-                              .trim(),
-                            ex,
-                          ]),
-                        ).values(),
-                      ).map((example) => {
-                        const sentenceEn = i18nText(
-                          example.sentence,
-                          Locale.EN,
-                        );
-                        const nativeSentence = i18nText(
-                          example.sentence,
-                          locale,
-                        );
-
-                        return (
-                          <div key={example.id} className="space-y-0.5">
-                            <p className="text-sm font-medium text-foreground leading-normal">
-                              {renderHighlightedSentence(
-                                sentenceEn,
-                                activeWord.term,
-                              )}
-                            </p>
-                            {nativeSentence &&
-                              nativeSentence.toLowerCase().trim() !==
-                                sentenceEn.toLowerCase().trim() && (
-                                <p className="text-sm text-muted-foreground leading-normal">
-                                  {nativeSentence}
-                                </p>
-                              )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+            {activeWord?.definitions.map((definition) => (
+              <WordDefinitionItem
+                key={definition.id}
+                definition={definition}
+                term={activeWord.term}
+                onNavigateRelation={handleNavigateRelation}
+              />
+            ))}
 
             {wordLevelRelated.length > 0 && (
               <div className="pt-4 border-t border-border/40 space-y-2">
