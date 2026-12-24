@@ -60,7 +60,7 @@ export function CurrentLearningFolderCard({
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0 flex-1 text-left">
             <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shrink-0 shadow-xs shadow-primary/20">
-              <Icons name="folder" className="h-6 w-6 text-white" />
+              <Icons name="folder" className="h-6 w-6" />
             </div>
 
             <div className="space-y-0.5 min-w-0 flex-1">

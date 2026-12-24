@@ -178,7 +178,7 @@ export function Sidebar({ defaultCollapsed }: SidebarProps) {
                       className={cn(
                         'flex items-center h-11 w-full rounded-xl transition-colors duration-200 outline-none text-sm font-medium overflow-hidden',
                         isActive
-                          ? 'bg-primary text-white font-semibold shadow-xs'
+                          ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
                           : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                       )}
                     >
@@ -187,7 +187,9 @@ export function Sidebar({ defaultCollapsed }: SidebarProps) {
                           name={item.icon}
                           className={cn(
                             'h-5 w-5 shrink-0 transition-colors',
-                            isActive ? 'text-white' : 'text-muted-foreground',
+                            isActive
+                              ? 'text-primary-foreground'
+                              : 'text-muted-foreground',
                           )}
                         />
                       </div>
@@ -198,7 +200,7 @@ export function Sidebar({ defaultCollapsed }: SidebarProps) {
                           sidebarCollapsed
                             ? 'max-w-0 opacity-0 pointer-events-none px-0'
                             : 'max-w-[150px] opacity-100 pr-3 pl-1',
-                          isActive && 'text-white font-semibold',
+                          isActive && 'text-primary-foreground font-semibold',
                         )}
                       >
                         {t(item.key)}
