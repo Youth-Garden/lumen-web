@@ -12,10 +12,10 @@ const badgeVariants = cva(
         subtle: 'bg-muted/40 text-foreground',
         outline: 'border border-border bg-card text-foreground',
         solid: 'bg-primary text-primary-foreground shadow-2xs',
-        success: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-        warning: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+        success: 'bg-success/10 text-success',
+        warning: 'bg-warning/10 text-warning',
         destructive: 'bg-destructive/10 text-destructive',
-        info: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+        info: 'bg-info/10 text-info',
       },
       size: {
         default: 'px-2.5 py-0.5 text-xs',

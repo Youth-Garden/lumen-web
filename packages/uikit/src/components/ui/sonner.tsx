@@ -15,7 +15,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       gap={6}
       icons={{
         success: (
-          <Icons name="check" className="h-4 w-4 text-emerald-500 shrink-0" />
+          <Icons name="check" className="h-4 w-4 text-success shrink-0" />
         ),
         info: (
           <Icons name="info" className="h-4 w-4 text-primary-strong shrink-0" />
@@ -23,7 +23,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         warning: (
           <Icons
             name="alert-triangle"
-            className="h-4 w-4 text-amber-500 shrink-0"
+            className="h-4 w-4 text-warning shrink-0"
           />
         ),
         error: (
