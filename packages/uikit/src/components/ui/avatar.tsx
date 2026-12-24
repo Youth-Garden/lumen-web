@@ -4,7 +4,6 @@ import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import * as React from 'react';
 
 import { cn } from '@lumen/uikit/utils';
-import { AvatarStyles, getAvatarUrl } from '@lumen/utils';
 
 function Avatar({
   className,
@@ -26,26 +25,10 @@ function Avatar({
   );
 }
 
-function AvatarImage({
-  className,
-  seed,
-  avatarStyle = 'thumbs',
-  src: propSrc,
-  ...props
-}: AvatarPrimitive.Image.Props & {
-  seed?: string;
-  avatarStyle?: (typeof AvatarStyles)[number];
-}) {
-  const src = propSrc
-    ? propSrc
-    : seed
-      ? getAvatarUrl(avatarStyle, seed)
-      : undefined;
-
+function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      src={src}
       referrerPolicy="no-referrer"
       className={cn(
         'aspect-square size-full rounded-full object-cover',
