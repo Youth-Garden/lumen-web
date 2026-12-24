@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import { useState, useMemo } from 'react';
 import type { Folder } from '@/services/vocabulary';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { Button, Skeleton } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { FolderCard } from '@/features/vocabulary/components/cards/folder-card';

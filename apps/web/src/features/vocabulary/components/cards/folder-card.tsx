@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { getFolderCoverUrl } from '@/features/vocabulary/utils';
 import { useLocale } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import type { Folder } from '@/services/vocabulary';
 import { Badge } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';

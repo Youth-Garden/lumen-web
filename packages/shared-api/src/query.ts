@@ -1,4 +1,4 @@
-import { getHttpStatus } from '@lumen/shared-api';
+import { getHttpStatus } from './utils';
 
 const MAX_QUERY_RETRIES = 2;
 

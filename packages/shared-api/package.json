@@ -10,12 +10,14 @@
     "build": "tsc"
   },
   "dependencies": {
+    "@lumen/utils": "workspace:*",
     "axios": "^1.6.0",
     "qs": "^6.15.3"
   },
   "devDependencies": {
     "@lumen/eslint-config": "workspace:*",
     "@lumen/typescript-config": "workspace:*",
+    "@types/node": "^26.1.1",
     "@types/qs": "^6.15.1",
     "typescript": "^5.0.0"
   }

@@ -1,5 +1,10 @@
-import type { I18nString } from '@/shared/types';
-import { Locale } from '@/shared/types';
+export enum Locale {
+  EN = 'en',
+  VI = 'vi',
+}
+
+export type I18nString = Partial<Record<Locale, string>> &
+  Record<string, string>;
 
 export function i18nText(
   input: I18nString | null | undefined,

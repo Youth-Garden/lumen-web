@@ -1,6 +1,5 @@
-import { Paging } from '@lumen/shared-api';
-import type { I18nString } from '@/shared/types';
-import { Locale } from '@/shared/types';
+import { Locale, type I18nString } from '@lumen/utils';
+import type { Paging } from './types';
 
 export const idResponseMapper = (
   raw: Record<string, unknown>,

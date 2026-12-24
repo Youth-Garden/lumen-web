@@ -1,6 +1,10 @@
-import { voidResponseMapper } from '@/services/core';
 import { ApiEndpointEnum } from '@/shared/constants';
-import { HttpMethod, MapperRegistry, registryKey } from '@lumen/shared-api';
+import {
+  HttpMethod,
+  MapperRegistry,
+  registryKey,
+  voidResponseMapper,
+} from '@lumen/shared-api';
 import {
   dashboardMapper,
   heatmapMapper,

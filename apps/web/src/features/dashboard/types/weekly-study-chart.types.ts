@@ -1,5 +1,5 @@
 import { DailyGoalHistoryItem, HeatmapItem } from '@/services/progress';
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import { Period } from '../constants';
 
 export interface WeeklyStudyChartProps {

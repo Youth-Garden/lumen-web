@@ -4,8 +4,8 @@ import {
   type ChoiceOption,
   type StudyQueueItem,
 } from '@/features/study/types/study.types';
-import { Locale } from '@/shared/types';
-import { i18nText, normalizePartOfSpeech } from '@/shared/utils';
+import { Locale, i18nText } from '@lumen/utils';
+import { normalizePartOfSpeech } from '@/shared/utils';
 
 export function getCardPrimaryDefinition(
   card: VocabularyWord,

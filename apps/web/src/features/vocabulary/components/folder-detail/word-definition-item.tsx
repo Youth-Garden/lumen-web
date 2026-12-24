@@ -8,12 +8,8 @@ import {
   type WordRelation,
 } from '@/services/vocabulary';
 import { useLocale } from '@/shared/hooks';
-import { Locale } from '@/shared/types';
-import {
-  getSecondaryI18nText,
-  i18nText,
-  normalizePartOfSpeech,
-} from '@/shared/utils';
+import { Locale, getSecondaryI18nText, i18nText } from '@lumen/utils';
+import { normalizePartOfSpeech } from '@/shared/utils';
 
 import { RelationBadge } from './relation-badge';
 

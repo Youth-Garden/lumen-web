@@ -1,4 +1,4 @@
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import { useLocale as useNextIntlLocale } from 'next-intl';
 
 export function useLocale(): Locale {

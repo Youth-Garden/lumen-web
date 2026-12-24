@@ -10,8 +10,8 @@ import { computeWeeklyTrackerDays } from '@/features/dashboard/utils/streak-trac
 import { MissedWordStat } from '@/features/study/types/study.types';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
 import { StreakFreezeIcon, StreakIcon } from '@/shared/components/streak-icon';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
+import { Locale, i18nText } from '@lumen/utils';
+
 import { Badge, Button } from '@lumen/uikit/components';
 import { cn } from '@lumen/uikit/utils';
 

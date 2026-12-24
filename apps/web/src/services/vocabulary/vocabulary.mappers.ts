@@ -1,4 +1,4 @@
-import { toI18nString } from '@/services/core';
+import { toI18nString } from '@lumen/shared-api';
 import {
   VocabularyWord,
   Folder,

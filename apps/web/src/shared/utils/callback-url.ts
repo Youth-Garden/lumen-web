@@ -1,5 +1,5 @@
 import { CALLBACK_URL_PARAM, PUBLIC_ROUTES, RouteEnum } from '../constants';
-import { Locale } from '../types/i18n';
+import { Locale } from '@lumen/utils';
 
 const PARSE_BASE = 'http://callback.invalid';
 const UNSAFE_PATH_PATTERN = /\/\/|[\\\u0000-\u001f\u007f]/;

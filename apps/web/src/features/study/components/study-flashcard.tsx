@@ -8,7 +8,8 @@ import type {
   VocabularyWord,
 } from '@/services/vocabulary';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
-import { i18nText, normalizePartOfSpeech } from '@/shared/utils';
+import { normalizePartOfSpeech } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { Button } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { motion } from 'framer-motion';

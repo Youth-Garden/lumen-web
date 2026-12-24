@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { useLocale } from '@/shared/hooks';
 
 import { type VocabularyWord } from '@/services/vocabulary';
-import { formatPartOfSpeechShort, i18nText } from '@/shared/utils';
+import { formatPartOfSpeechShort } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { Badge, Button, Card } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import Image from 'next/image';

@@ -1,6 +1,6 @@
 import { RouteEnum } from '@/shared/constants';
 import { describe, expect, it } from 'vitest';
-import { Locale } from '../../types/i18n';
+import { Locale } from '@lumen/utils';
 import {
   getLocalizedCallbackUrl,
   getLoginUrl,

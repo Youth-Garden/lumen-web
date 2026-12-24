@@ -5,8 +5,8 @@ import { useTranslations } from 'next-intl';
 
 import { PageTitle } from '@/shared/components/page-title';
 import type { FolderTopic } from '@/services/vocabulary';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
+import { Locale, i18nText } from '@lumen/utils';
+
 import {
   Badge,
   DropdownMenu,

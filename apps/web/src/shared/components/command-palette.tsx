@@ -14,8 +14,8 @@ import {
 import { HighlightText } from '@/shared/components/highlight-text';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
-import { Locale } from '@/shared/types';
-import { i18nText, includesI18n } from '@/shared/utils';
+import { Locale, i18nText, includesI18n } from '@lumen/utils';
+
 import { useAuthStore } from '@/store/auth.store';
 import { useDebounce } from '@lumen/hooks';
 import { formatUrl } from '@lumen/shared-api';

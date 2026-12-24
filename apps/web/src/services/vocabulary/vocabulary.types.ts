@@ -1,4 +1,4 @@
-import type { I18nString } from '@/shared/types';
+import type { I18nString } from '@lumen/utils';
 import type { Paging } from '@lumen/shared-api';
 
 export enum WordRelationType {

@@ -22,12 +22,9 @@ import { useVocabularyWords } from '@/features/vocabulary/hooks';
 import { HighlightText } from '@/shared/components/highlight-text';
 import { LoadErrorState } from '@/shared/components/load-error-state';
 import { AudioButton } from '@/shared/components/audio-button';
-import { CefrLevelEnum, Locale } from '@/shared/types';
-import {
-  formatPartOfSpeechShort,
-  getSecondaryI18nText,
-  i18nText,
-} from '@/shared/utils';
+import { CefrLevelEnum } from '@/shared/types';
+import { Locale, getSecondaryI18nText, i18nText } from '@lumen/utils';
+import { formatPartOfSpeechShort } from '@/shared/utils';
 
 import { PageTitle } from '@/shared/components/page-title';
 
