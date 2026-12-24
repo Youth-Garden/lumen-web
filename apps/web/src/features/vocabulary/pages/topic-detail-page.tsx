@@ -5,7 +5,6 @@ import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { toast } from 'sonner';
 
 import { StudyBottomActionBar } from '@/features/study/components/study-bottom-action-bar';
 import {
@@ -16,10 +15,9 @@ import { StudySessionMode } from '@/features/study/types/study.types';
 import {
   useFolderTopics,
   useFolderWordsInfinite,
+  useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
-import { dueWordToVocabularyWord, studyService } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
 import { RouteEnum } from '@/shared/constants';
 import { useSetBreadcrumb, type BreadcrumbConfigItem } from '@/shared/hooks';
 import { i18nText, includesI18n } from '@/shared/utils';
@@ -56,6 +54,7 @@ export function TopicDetailPage() {
   });
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const startStudy = useStartStudy(presentStudyView);
 
   const topicInfo = useMemo(
     () =>
@@ -114,38 +113,14 @@ export function TopicDetailPage() {
     ]),
   );
 
-  const startStudy = async (mode: StudySessionMode) => {
-    try {
-      let studyWords: VocabularyWord[];
-
-      if (mode === StudySessionMode.FLASHCARD) {
-        if (!words.length) return;
-        studyWords = words;
-      } else {
-        const includeNew = mode !== StudySessionMode.PRACTICE;
-        const res = await studyService.listDueWords({
-          folderId,
-          includeNew,
-          limit: 500,
-        });
-        studyWords = (res?.data ?? []).map(dueWordToVocabularyWord);
-      }
-
-      if (!studyWords.length) {
-        toast.info(t('allWordsLearnedInTopic'));
-        return;
-      }
-
-      presentStudyView({
-        cards: studyWords,
-        selectedTopic: topicName,
-        mode,
-        folderName: localizedTopicTitle || topicName,
-      });
-    } catch {
-      // CoreService automatically displays toast.error for API failures
-    }
-  };
+  const handleStudy = (mode: StudySessionMode) =>
+    startStudy({
+      folderId,
+      topic: topicName,
+      mode,
+      title: localizedTopicTitle || topicName,
+      wordCount: words.length,
+    });
 
   const isLoading = isLoadingFolder || isLoadingTopics || isLoadingWords;
 
@@ -191,9 +166,9 @@ export function TopicDetailPage() {
 
       {words.length > 0 && (
         <StudyBottomActionBar
-          onLearnNew={() => startStudy(StudySessionMode.LEARN_NEW)}
-          onPractice={() => startStudy(StudySessionMode.PRACTICE)}
-          onFlashcard={() => startStudy(StudySessionMode.FLASHCARD)}
+          onLearnNew={() => handleStudy(StudySessionMode.LEARN_NEW)}
+          onPractice={() => handleStudy(StudySessionMode.PRACTICE)}
+          onFlashcard={() => handleStudy(StudySessionMode.FLASHCARD)}
         />
       )}
     </div>

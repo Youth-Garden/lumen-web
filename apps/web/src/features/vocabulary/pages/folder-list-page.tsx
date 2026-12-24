@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo } from 'react';
-import { toast } from 'sonner';
 
 import {
   StudyView,
@@ -23,12 +22,12 @@ import {
 } from '@/features/vocabulary/components/dialogs/switch-folder-dialog';
 import { MasteryOverviewCard } from '@/features/vocabulary/components/mastery/mastery-overview-card';
 import {
+  useStartStudy,
   useVocabularyFolders,
   useVocabularyOverview,
 } from '@/features/vocabulary/hooks';
 import { calculateGlobalTotalWords } from '@/features/vocabulary/utils';
-import { dueWordToVocabularyWord, studyService } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
+import { type VocabularyWord } from '@/services/vocabulary';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
 import { i18nText } from '@/shared/utils';
@@ -47,6 +46,7 @@ export function FolderListPage() {
   const [presentSwitchFolder] =
     usePortal<SwitchFolderDialogData>(SwitchFolderDialog);
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const startStudy = useStartStudy(presentStudyView);
 
   const [selectedFolderId, setSelectedFolderId] = useLocalStorage<
     string | null
@@ -91,41 +91,14 @@ export function FolderListPage() {
   const frequentlyMissedCards: VocabularyWord[] =
     overviewData?.frequentlyMissedWords ?? [];
 
-  const startActiveFolderStudy = async (mode: StudySessionMode) => {
-    if (!activeFolder?.id) return;
-    try {
-      let cards: VocabularyWord[];
-
-      if (mode === StudySessionMode.FLASHCARD) {
-        const res = await vocabularyService.getFolderWords(
-          activeFolder.id,
-          undefined,
-          1,
-          200,
-        );
-        cards = res.data?.items || [];
-      } else {
-        const includeNew = mode !== StudySessionMode.PRACTICE;
-        const res = await studyService.listDueWords({
-          folderId: activeFolder.id,
-          includeNew,
-          limit: 200,
-        });
-        cards = (res.data || []).map(dueWordToVocabularyWord);
-      }
-
-      if (!cards.length) {
-        toast.info(tStudy('noWordsInFolder'));
-        return;
-      }
-      presentStudyView({
-        cards,
-        folderName: i18nText(activeFolder.name, locale),
-        mode,
-      });
-    } catch {
-      // CoreService automatically displays toast.error for API failures
-    }
+  const startActiveFolderStudy = (mode: StudySessionMode) => {
+    if (!activeFolder) return;
+    startStudy({
+      folderId: activeFolder.id,
+      mode,
+      title: i18nText(activeFolder.name, locale),
+      wordCount: activeFolder.wordCount,
+    });
   };
 
   const handleGlobalPractice = () => {

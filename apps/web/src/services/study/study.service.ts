@@ -12,6 +12,7 @@ import {
 export class StudyService extends CoreService {
   listDueWords(params?: {
     folderId?: string;
+    topic?: string;
     limit?: number;
     page?: number;
     includeNew?: boolean;

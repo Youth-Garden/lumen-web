@@ -534,7 +534,6 @@
       "saveAndExit": "Save & Exit",
       "continueStudying": "Continue Studying",
       "allWordsLearnedInFolder": "You have learned all new words in this folder! Starting Practice mode.",
-      "allWordsLearnedInTopic": "You have learned all new words in this topic! Starting Practice mode.",
       "dontKnow": "Don't know",
       "pressEnter": "Press Enter",
       "completedLessonTitle": "Lesson Completed!",
@@ -625,8 +624,8 @@
       "wordsCount": "{count} words",
       "needsReview": "{count} to review",
       "allMastered": "All cards mastered",
-      "allWordsLearnedInFolder": "You have learned all new words in this folder! Starting Practice mode.",
-      "allWordsLearnedInTopic": "You have learned all new words in this topic! Starting Practice mode.",
+      "allWordsLearnedInFolder": "You have learned every word in this folder, and none are due for review yet.",
+      "allWordsLearnedInTopic": "You have learned every word in this topic, and none are due for review yet.",
       "noLearnedWordsToPractice": "No learned words in this folder yet. Let's learn new words first!",
       "noActiveFolder": "No folder selected",
       "selectFolderToStudy": "Select a folder to start learning",
@@ -646,7 +645,7 @@
       "memorized": "Memorized",
       "proficient": "Proficient",
       "wordsToReviewTitle": "{count} words to review",
-      "noWordsToReview": "Great job! No words due for review right now.",
+      "noWordsToReview": "No words are due for review right now.",
       "reviewFlashcards": "Review Flashcards",
       "quickReview": "Quick Review",
       "studyLessTitle": "Study less - Retain more",
@@ -712,7 +711,8 @@
       "saveToFolderDescription": "Select a personal custom folder to save this word",
       "addedToFolderSuccess": "Word added to folder successfully",
       "alreadyInFolder": "Word is already in this folder",
-      "inspectWordDetail": "View word detail"
+      "inspectWordDetail": "View word detail",
+      "noWordsToStudy": "There are no words to study here yet."
     },
     "Mastery": {
       "dialogTitle": "Knowledge Journey & Spaced Repetition",

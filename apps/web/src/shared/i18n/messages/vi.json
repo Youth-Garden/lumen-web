@@ -534,7 +534,6 @@
       "saveAndExit": "Lưu & Thoát",
       "continueStudying": "Tiếp tục học",
       "allWordsLearnedInFolder": "Bạn đã học hết từ mới trong thư mục này! Chuyển sang chế độ Luyện tập.",
-      "allWordsLearnedInTopic": "Bạn đã học hết từ mới trong chủ đề này! Chuyển sang chế độ Luyện tập.",
       "dontKnow": "Chưa biết",
       "pressEnter": "Nhấn Enter",
       "completedLessonTitle": "Hoàn thành bài học!",
@@ -625,8 +624,8 @@
       "wordsCount": "{count} từ vựng",
       "needsReview": "{count} từ cần ôn tập",
       "allMastered": "Đã nắm vững tất cả",
-      "allWordsLearnedInFolder": "Bạn đã học hết từ mới trong thư mục này! Đang chuyển sang Luyện tập.",
-      "allWordsLearnedInTopic": "Bạn đã học hết từ mới trong chủ đề này! Đang chuyển sang Luyện tập.",
+      "allWordsLearnedInFolder": "Bạn đã học hết từ trong thư mục này và chưa có từ nào đến hạn ôn.",
+      "allWordsLearnedInTopic": "Bạn đã học hết từ trong chủ đề này và chưa có từ nào đến hạn ôn.",
       "noLearnedWordsToPractice": "Chưa có từ nào được học trong thư mục này. Hãy bắt đầu với Học từ mới!",
       "noActiveFolder": "Chưa chọn thư mục học",
       "selectFolderToStudy": "Chọn một thư mục để bắt đầu học",
@@ -646,7 +645,7 @@
       "memorized": "Đã nhớ",
       "proficient": "Thành thạo",
       "wordsToReviewTitle": "{count} từ cần ôn tập",
-      "noWordsToReview": "Tuyệt vời! Hiện không có từ nào đến hạn ôn tập.",
+      "noWordsToReview": "Hiện chưa có từ nào đến hạn ôn tập.",
       "reviewFlashcards": "Ôn tập Flashcards",
       "quickReview": "Ôn tập nhanh",
       "studyLessTitle": "Học ít hơn - Ghi nhớ lâu hơn",
@@ -712,7 +711,8 @@
       "saveToFolderDescription": "Chọn thư mục cá nhân để lưu từ vựng này",
       "addedToFolderSuccess": "Đã thêm từ vào thư mục thành công",
       "alreadyInFolder": "Từ này đã có trong thư mục",
-      "inspectWordDetail": "Xem chi tiết từ vựng"
+      "inspectWordDetail": "Xem chi tiết từ vựng",
+      "noWordsToStudy": "Ở đây chưa có từ nào để học."
     },
     "Mastery": {
       "dialogTitle": "Hành trình Tri thức & Lặp lại Ngắt quãng",

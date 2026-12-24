@@ -330,7 +330,7 @@ export function StudyView({
                   />
                 )}
               </div>
-            ) : (
+            ) : isFinished ? (
               <div className="w-full max-w-xl my-auto">
                 <StudyCompleted
                   missedWords={missedWordsList}
@@ -341,7 +341,7 @@ export function StudyView({
                   }}
                 />
               </div>
-            )}
+            ) : null}
           </main>
         </div>
       </DialogContent>

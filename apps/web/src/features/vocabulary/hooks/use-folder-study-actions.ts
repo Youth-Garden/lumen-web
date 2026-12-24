@@ -39,12 +39,9 @@ export function useFolderStudyActions({
     const termSet = new Set<string>();
 
     for (const card of dueWordsData) {
-      const isPastDue =
+      const isDue =
         Boolean(card.nextReviewAt) &&
         new Date(card.nextReviewAt as string).getTime() <= now;
-      const isDue =
-        (isPastDue || Boolean(card.isWilted)) &&
-        ((card.level ?? 0) >= 1 || (card.learningStep ?? 0) >= 5);
 
       if (isDue) {
         if (card.wordId) idSet.add(card.wordId);
@@ -71,21 +68,11 @@ export function useFolderStudyActions({
   }, [allFlashcards, dueIdSet, dueTermSet]);
 
   const dueCardsList: VocabularyWord[] = useMemo(() => {
-    return enrichedFlashcards.filter(
-      (card) =>
-        ((card.level ?? 0) >= 1 || (card.learningStep ?? 0) >= 5) &&
-        Boolean(card.isWilted),
-    );
+    return enrichedFlashcards.filter((card) => Boolean(card.isWilted));
   }, [enrichedFlashcards]);
 
   const learnedCardsList: VocabularyWord[] = useMemo(() => {
-    return enrichedFlashcards.filter(
-      (card) =>
-        (card.level ?? 0) >= 1 ||
-        (card.learningStep ?? 0) >= 1 ||
-        (card.masteryScore ?? 0) > 0 ||
-        Boolean(card.isWilted),
-    );
+    return enrichedFlashcards.filter((card) => (card.level ?? 0) >= 1);
   }, [enrichedFlashcards]);
 
   const uniqueFlashcards: VocabularyWord[] = useMemo(() => {
@@ -127,12 +114,7 @@ export function useFolderStudyActions({
   };
 
   const handleLearnNew = () => {
-    const unlearned = allFlashcards.filter(
-      (card) =>
-        (card.level ?? 0) === 0 &&
-        (card.learningStep ?? 0) === 0 &&
-        (card.masteryScore ?? 0) === 0,
-    );
+    const unlearned = allFlashcards.filter((card) => (card.level ?? 0) === 0);
 
     if (!allFlashcards.length) return;
 

@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
-import { toast } from 'sonner';
 
 import { StudyBottomActionBar } from '@/features/study/components/study-bottom-action-bar';
 import {
@@ -18,10 +17,9 @@ import {
 import {
   useFolderTopics,
   useFolderWordsInfinite,
+  useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
-import { dueWordToVocabularyWord, studyService } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { RouteEnum } from '@/shared/constants';
 import { useGoBack, useLocale, useSetBreadcrumb } from '@/shared/hooks';
@@ -94,6 +92,7 @@ export function FolderDetailPage({
   );
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const startStudy = useStartStudy(presentStudyView);
   const [presentDeleteConfirm] = usePortal<ConfirmDeleteFolderData>(
     ConfirmDeleteFolderDialog,
   );
@@ -117,43 +116,6 @@ export function FolderDetailPage({
         topic: encodeURIComponent(topicIdentifier.trim()),
       }),
     );
-  };
-
-  const startStudy = async (mode?: StudySessionMode) => {
-    try {
-      let studyWords: VocabularyWord[];
-
-      if (mode === StudySessionMode.FLASHCARD) {
-        const res = await vocabularyService.getFolderWords(
-          folderId,
-          undefined,
-          1,
-          200,
-        );
-        studyWords = res?.data?.items ?? [];
-      } else {
-        const includeNew = mode !== StudySessionMode.PRACTICE;
-        const res = await studyService.listDueWords({
-          folderId,
-          includeNew,
-          limit: 200,
-        });
-        studyWords = (res?.data ?? []).map(dueWordToVocabularyWord);
-      }
-
-      if (!studyWords.length) {
-        toast.info(t('allWordsLearnedInFolder'));
-        return;
-      }
-
-      presentStudyView({
-        cards: studyWords,
-        mode,
-        folderName: folderDisplayName || t('defaultFolderDescription'),
-      });
-    } catch {
-      // CoreService automatically displays toast.error for API failures
-    }
   };
 
   const isLoading =
@@ -212,6 +174,14 @@ export function FolderDetailPage({
   const categoryText = i18nText(folderDetail.category, locale);
   const descriptionText = i18nText(folderDetail.description, locale);
   const totalWordCount = hasTopics ? folderDetail.wordCount || 0 : words.length;
+
+  const handleStudy = (mode: StudySessionMode) =>
+    startStudy({
+      folderId,
+      mode,
+      title: folderDisplayName || t('defaultFolderDescription'),
+      wordCount: totalWordCount,
+    });
 
   return (
     <div className="w-full py-2 pb-36">
@@ -294,9 +264,9 @@ export function FolderDetailPage({
 
       {totalWordCount > 0 && (
         <StudyBottomActionBar
-          onLearnNew={() => startStudy(StudySessionMode.LEARN_NEW)}
-          onPractice={() => startStudy(StudySessionMode.PRACTICE)}
-          onFlashcard={() => startStudy(StudySessionMode.FLASHCARD)}
+          onLearnNew={() => handleStudy(StudySessionMode.LEARN_NEW)}
+          onPractice={() => handleStudy(StudySessionMode.PRACTICE)}
+          onFlashcard={() => handleStudy(StudySessionMode.FLASHCARD)}
         />
       )}
     </div>
