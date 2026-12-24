@@ -7,6 +7,8 @@ export const userMapper = (raw: any): UserInfo => ({
   avatarUrl: raw.avatarUrl,
   phone: raw.phone,
   createdAt: raw.createdAt,
+  timeZone: raw.timeZone,
+  timeZoneMode: raw.timeZoneMode,
 });
 
 export const loginMapper = (raw: any): AuthTokens => ({

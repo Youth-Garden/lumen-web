@@ -1,4 +1,4 @@
-import type { UserInfo } from '@/services/auth';
+import { TimeZoneMode, type UserInfo } from '@/services/auth';
 import {
   AxiosError,
   type AxiosAdapter,
@@ -15,6 +15,8 @@ const createUser = (id: string): UserInfo => ({
   avatarUrl: null,
   phone: null,
   createdAt: '2026-01-01T00:00:00.000Z',
+  timeZone: 'Asia/Ho_Chi_Minh',
+  timeZoneMode: TimeZoneMode.AUTO,
 });
 
 class FakeServer {

@@ -6,6 +6,7 @@ import {
   AuthErrorCode,
   AuthTokens,
   SendEmailOtpPayload,
+  TimeZoneSetting,
   UpdateProfilePayload,
   UserInfo,
   VerifyEmailOtpPayload,
@@ -46,6 +47,17 @@ export class AuthService extends CoreService {
     payload: UpdateProfilePayload,
   ): Promise<BaseResponse<UserInfo>> {
     return this._put<UserInfo>(ApiEndpointEnum.UPDATE_PROFILE, payload);
+  }
+
+  updateTimeZone(
+    payload: TimeZoneSetting,
+    config?: RequestConfig,
+  ): Promise<BaseResponse<TimeZoneSetting>> {
+    return this._put<TimeZoneSetting>(
+      ApiEndpointEnum.UPDATE_TIME_ZONE,
+      payload,
+      config,
+    );
   }
 
   logout(): Promise<BaseResponse<void>> {

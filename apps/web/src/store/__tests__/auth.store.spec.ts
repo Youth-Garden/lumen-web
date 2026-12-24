@@ -1,7 +1,7 @@
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { UserInfo } from '@/services/auth';
+import { TimeZoneMode, type UserInfo } from '@/services/auth';
 
 import { useAuthStore } from '../auth.store';
 
@@ -12,6 +12,8 @@ const mockUser: UserInfo = {
   avatarUrl: null,
   phone: null,
   createdAt: '2026-01-01T00:00:00.000Z',
+  timeZone: 'Asia/Ho_Chi_Minh',
+  timeZoneMode: TimeZoneMode.AUTO,
 };
 
 describe('useAuthStore', () => {

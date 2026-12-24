@@ -4,6 +4,7 @@ export enum ApiEndpointEnum {
   REFRESH_TOKEN = '/api/iam/refresh',
   GET_ME = '/api/iam/me',
   UPDATE_PROFILE = '/api/iam/profile',
+  UPDATE_TIME_ZONE = '/api/iam/time-zone',
   LOGOUT = '/api/iam/logout',
   GOOGLE_LOGIN = '/api/iam/google-login',
 
