@@ -57,6 +57,10 @@ function formatUrl(
   return formattedUrl;
 }
 
+function describeRequest(method: HttpMethod, url: string): string {
+  return `${method} ${url.split('?')[0]}`;
+}
+
 export abstract class BaseApiService {
   protected static _instance: any = null;
 
@@ -175,14 +179,9 @@ export abstract class BaseApiService {
         const message = errorData?.message || error.message || 'Unknown Error';
         const errors = extractApiErrors(errorData);
 
-        console.error('API Error:', {
-          method,
-          url,
-          payload: data,
-          message,
-          errors,
-          response: errorData,
-        });
+        console.error(
+          `API Error: ${describeRequest(method, url)} ${error.response.status} ${errorData?.code ?? 'UNKNOWN'}: ${message}`,
+        );
 
         if (this.config.onError) {
           this.config.onError(errors, message);
@@ -196,7 +195,9 @@ export abstract class BaseApiService {
         );
       }
       if (!isCancel(error) && !error.isHandled && !config.disabledToast) {
-        console.error('Network Error:', error?.message);
+        console.error(
+          `Network Error: ${describeRequest(method, url)}: ${error.message}`,
+        );
         if (this.config.onNetworkError) {
           this.config.onNetworkError(error.message || 'Network Error');
         }

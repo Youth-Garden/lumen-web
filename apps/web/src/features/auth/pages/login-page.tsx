@@ -85,6 +85,8 @@ export default function LoginPage() {
       setStep('otp');
       toast.success(t('otpSent'));
       startResendTimer();
+    } catch {
+      // Handled by CoreService toast
     } finally {
       setIsLoading(false);
     }
@@ -111,9 +113,13 @@ export default function LoginPage() {
 
   async function handleResend() {
     if (secondsRemaining > 0) return;
-    await authService.sendEmailOtp({ email: form.getValues('email') });
-    toast.success(t('otpSent'));
-    startResendTimer();
+    try {
+      await authService.sendEmailOtp({ email: form.getValues('email') });
+      toast.success(t('otpSent'));
+      startResendTimer();
+    } catch {
+      // Handled by CoreService toast
+    }
   }
 
   return (
