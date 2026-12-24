@@ -1,142 +1,144 @@
 # Vocabulary System Architecture & Study Flow
 
-Tài liệu chuẩn hóa kiến trúc hệ sinh thái Từ vựng (Vocabulary), phân định rõ ràng giữa **Folder & Topic (Phạm vi nạp từ - Intake Scope)** và **Spaced Repetition Toàn Cục (Global Review)**, quy chuẩn cấu trúc cơ sở dữ liệu, phân rã Component kiến trúc và luồng học (Study Flow).
+> **Newer spec:** ratings, levels, scheduling and the study APIs are replaced by `docs/plans/lumen-complete/spec-memory.md`, the study screens by `study-ui.md`, the chosen folder by EXP-01 in `spec-experience.md`, and topic storage and seeding by FEAT-09 and SEED-05 in `backlog.md`, all in the same folder of the main Lumen repository. Where the two differ, the new documents win.
+
+This document standardizes the architecture of the Vocabulary ecosystem. It draws a clear line between **Folder & Topic (Intake Scope)** and **Global Review (Spaced Repetition)**, and sets the rules for the database structure, the component breakdown and the Study Flow.
 
 ---
 
-## 1. Định nghĩa Khái niệm Cốt lõi
+## 1. Core Concepts
 
-### 1.1. Folder (Thư mục từ vựng) - Phạm Vi Nạp Từ Mới (Intake Scope Boundary)
+### 1.1. Folder (Vocabulary Folder) - Intake Scope Boundary
 
-- **Bản chất**: Là đơn vị nhóm từ vựng cấp cao nhất phục vụ cho việc **giới hạn phạm vi nạp từ mới (Intake Scope)** trong một khoảng thời gian nhất định (ví dụ: Thư mục 600 từ vựng cốt lõi TOEIC, Thư mục CEFR A1/B1, hoặc Thư mục cá nhân do người dùng tạo).
-- **Không tạo ốc đảo cô lập (Anti-Silos)**:
-  - Folder không phải là một "hộp đóng kín" mà chỉ giúp người học khoanh vùng mục tiêu học theo lộ trình.
-  - Sau khi các từ trong Folder được người dùng học và ghi nhận tiến độ (`level >= 1`), các từ này hòa nhập vào vốn từ vựng toàn cục của tài khoản.
-  - Quá trình ôn tập định kỳ (Spaced Repetition) và rèn luyện từ hay sai (Frequently Missed Words) diễn ra liên tục trên toàn bộ vốn từ, không bị cô lập theo folder.
+- **What it is**: The top-level grouping of vocabulary, used to **limit the intake scope for new words** over a given period (for example: the 600 core TOEIC words folder, a CEFR A1/B1 folder, or a personal folder created by the user).
+- **No isolated islands (Anti-Silos)**:
+  - A folder is not a "closed box"; it only helps learners mark out a learning target along their path.
+  - Once the user has studied words in a folder and progress is recorded (`level >= 1`), those words join the account's global vocabulary.
+  - Periodic review (Spaced Repetition) and practice of Frequently Missed Words run continuously over the whole vocabulary and are not isolated by folder.
 
-### 1.2. Topic (Chủ đề) - Đơn vị Hiển thị & Lọc theo Ngữ Cảnh (View/Filter Only)
+### 1.2. Topic - Contextual Display & Filter Unit (View/Filter Only)
 
-- **Bản chất**: Là thuộc tính metadata phân loại được lưu trữ trực tiếp trong cơ sở dữ liệu (`vocab_words.topic`, `vocab_words.topicVi`, `vocab_words.topicImageUrl`).
-- **Mục đích**: **CHỈ PHỤC VỤ MỤC ĐÍCH XEM, LỌC VÀ NẠP THEO CHỦ ĐỀ (View / Filter / Thematic Intake)**:
-  - Cho phép người dùng duyệt từ vựng theo nhóm chuyên đề để tra cứu.
-  - Xem danh sách từ vựng được nhóm theo Topic trong trang chi tiết Folder ([FolderDetailPage]).
-  - Hiển thị avatar tròn minh họa chủ đề kèm vòng tiến độ ghi nhớ (Circular Progress Ring).
-- **Ranh giới nghiêm ngặt**:
-  - Topic **KHÔNG PHẢI** là một Folder.
-  - Không bao giờ hiển thị Topic thành các Folder riêng lẻ trong giao diện "Đổi thư mục" (Switch Folder).
-  - Tất cả tên chủ đề tiếng Anh, tên tiếng Việt và link ảnh minh họa được cung cấp 100% từ Database/API, tuyệt đối không hardcode file mapping ở client.
+- **What it is**: A classification metadata attribute stored directly in the database (`vocab_words.topic`, `vocab_words.topicVi`, `vocab_words.topicImageUrl`).
+- **Purpose**: **ONLY FOR VIEWING, FILTERING AND TAKING IN WORDS BY TOPIC (View / Filter / Thematic Intake)**:
+  - Lets users browse vocabulary by thematic group for reference.
+  - Shows the word list grouped by topic on the folder detail page ([FolderDetailPage]).
+  - Shows a round topic illustration with a retention progress ring (Circular Progress Ring).
+- **Strict boundary**:
+  - A topic is **NOT** a folder.
+  - Never show topics as separate folders in the "Đổi thư mục" (Switch Folder) interface.
+  - All English topic names, Vietnamese names and illustration links come 100% from the Database/API; never hardcode a mapping file on the client.
 
-### 1.3. Vai Trò Của Flashcard vs. Bài Tập Tương Tác
+### 1.3. Role of Flashcards vs. Interactive Exercises
 
-- **Flashcard**: CHỈ xuất hiện khi lần đầu tiên gặp từ mới (`level === 0, learningStep === 0`) nhằm giúp người học làm quen với từ, nghe phát âm US/UK, đọc ví dụ và **tự đánh giá để chọn mức xuất phát điểm** (1: Thông thạo ngay $\rightarrow$ Level 5; 3: Nhớ tạm $\rightarrow$ Level 2; Enter: Chưa biết $\rightarrow$ Level 0).
-- **Bài tập tương tác (Mini-Games/Quizzes)**: Toàn bộ các vòng học tiếp theo, vét hàng đợi, ôn tập từ hay sai và ôn tập Spaced Repetition **100% sử dụng bài tập tương tác** (Trắc nghiệm chọn từ, trắc nghiệm chọn nghĩa, gõ chính tả), TUYỆT ĐỐI KHÔNG dùng Flashcard.
+- **Flashcard**: ONLY appears the first time a new word is met (`level === 0, learningStep === 0`), so the learner can get to know the word, listen to the US/UK pronunciation, read examples and **self-assess to choose a starting level** (1: Mastered immediately $\rightarrow$ Level 5; 3: Temporary memory $\rightarrow$ Level 2; Enter: Unknown $\rightarrow$ Level 0).
+- **Interactive exercises (Mini-Games/Quizzes)**: All later study rounds, queue clearing, practice of frequently missed words and Spaced Repetition review use **100% interactive exercises** (choose the word, choose the meaning, type the spelling). NEVER use flashcards there.
 
 ---
 
-## 2. Quy chuẩn Luồng Học (Study Flow)
+## 2. Study Flow Rules
 
 ```mermaid
 graph TD
-  A[Người dùng truy cập trang Từ vựng] --> B[Thư mục đang nạp từ - Active Pinned Folder]
-  B --> C{Hành động}
-  C -->|Bấm Bắt đầu học| D[Học từ mới: Flashcard lần đầu -> Bài tập trắc nghiệm]
-  C -->|Bấm Luyện từ hay sai| E[Luyện tập 100% Interactive Quizzes toàn cục]
-  C -->|Bấm Đổi thư mục| F[Mở danh sách các FOLDER thực sự]
-  C -->|Bấm Xem chi tiết| G[Mở FolderDetailPage]
-  G --> H[Xem Grid chủ đề tròn - FolderTopicGrid]
-  H -->|Click Topic| I[Xem danh sách từ của Topic - TopicWordsList]
-  G -->|Bấm Bắt đầu học| D
+  A[User opens the Vocabulary page] --> B[Folder currently taking in words - Active Pinned Folder]
+  B --> C{Action}
+  C -->|Click Start learning| D[Learn new words: first-time Flashcard -> Multiple-choice exercises]
+  C -->|Click Practice missed words| E[Practice with 100% Interactive Quizzes, global]
+  C -->|Click Switch folder| F[Open the list of real FOLDERS]
+  C -->|Click View details| G[Open FolderDetailPage]
+  G --> H[View the round topic grid - FolderTopicGrid]
+  H -->|Click Topic| I[View the topic's word list - TopicWordsList]
+  G -->|Click Start learning| D
 ```
 
-### 2.1. Active Pinned Folder (Thư mục ghim đang nạp từ)
+### 2.1. Active Pinned Folder (the pinned folder currently taking in words)
 
-- Người dùng ghim **1 Thư mục trọng tâm** để tập trung nạp từ trong giai đoạn hiện tại.
-- **Hàng nút điều khiển**:
-  - **`[ Học từ mới ]`** (`StudySessionMode.LEARN_NEW`): Nạp từ mới của Pinned Folder.
+- The user pins **1 focus folder** to concentrate on taking in words during the current period.
+- **Action button row**:
+  - **`[ Học từ mới ]`** (`StudySessionMode.LEARN_NEW`): Takes in new words from the Pinned Folder.
   - **`[ Luyện tập ]`** (`StudySessionMode.PRACTICE`):
-    - Khi `dueCount > 0`: Mở bài tập tương tác (100% quizzes) cho các từ đến hạn.
-    - Khi `dueCount === 0`: Tự động chuyển nhãn/trạng thái thành "Học từ mới" để tiếp tục nạp từ.
-  - **`[ Thẻ ghi nhớ ]`** (`StudySessionMode.FLASHCARD`): Ôn lướt flashcard 2 nút [Ôn lại] / [Đã thuộc].
+    - When `dueCount > 0`: Opens interactive exercises (100% quizzes) for the due words.
+    - When `dueCount === 0`: Automatically changes its label/state to "Học từ mới" to continue taking in words.
+  - **`[ Thẻ ghi nhớ ]`** (`StudySessionMode.FLASHCARD`): Quick flashcard review with 2 buttons, [Ôn lại] / [Đã thuộc].
 
-### 2.2. Frequently Missed Words (Từ hay sai toàn cục)
+### 2.2. Frequently Missed Words (global)
 
-- Widget "Từ hay sai" trên Dashboard tổng hợp các từ người dùng học gần đây có tỷ lệ lỗi cao nhất trên **toàn bộ tài khoản**, không giới hạn theo Folder đang ghim.
-- **2 nút hành động song song**:
-  - **`[ Luyện tập ]`** (`StudySessionMode.PRACTICE`): Luyện tập 100% bài tập tương tác (trắc nghiệm, điền từ) không có flashcard.
-  - **`[ Thẻ ghi nhớ ]`** (`StudySessionMode.FLASHCARD`): Ôn lướt thẻ flashcard với 2 nút [Ôn lại] (giảm hoa) và [Đã thuộc] (tăng hoa).
+- The "Từ hay sai" widget on the Dashboard gathers the recently studied words with the highest error rate across the **whole account**, not limited to the pinned folder.
+- **2 parallel action buttons**:
+  - **`[ Luyện tập ]`** (`StudySessionMode.PRACTICE`): Practice with 100% interactive exercises (multiple choice, fill in the word), no flashcards.
+  - **`[ Thẻ ghi nhớ ]`** (`StudySessionMode.FLASHCARD`): Quick flashcard review with 2 buttons, [Ôn lại] (flower shrinks) and [Đã thuộc] (flower grows).
 
-### 2.3. Switch Folder (Đổi thư mục)
+### 2.3. Switch Folder
 
-- Khi bấm "Đổi thư mục": Giao diện **CHỈ HIỂN THỊ CÁC FOLDER LỚN**:
-  1. Các Thư mục hệ thống (ví dụ: Thư mục 600 từ vựng TOEIC, Thư mục CEFR).
-  2. Các Thư mục cá nhân do người dùng tự tạo.
-- **Nghiêm cấm**: Hiển thị danh sách 50 topic con (như Trains, Eating Out, Shipping) trong modal đổi thư mục.
+- When "Đổi thư mục" is clicked, the interface **ONLY SHOWS TOP-LEVEL FOLDERS**:
+  1. System folders (for example: the 600 TOEIC words folder, the CEFR folder).
+  2. Personal folders created by the user.
+- **Strictly forbidden**: Showing the list of 50 sub-topics (such as Trains, Eating Out, Shipping) in the switch folder modal.
 
 ### 2.4. Folder Detail & Topic Viewing
 
-- Trong trang xem chi tiết Folder ([FolderDetailPage]):
-  - Chế độ 1: Grid các chủ đề tròn ([FolderTopicGrid]) với ảnh minh họa, tên Việt/Anh, số từ đã thuộc / tổng số từ, và vòng tiến độ SVG tròn.
-  - Chế độ 2: Danh sách từ vựng ([TopicWordsList]) khi bấm vào 1 chủ đề cụ thể để nghe phát âm US/UK, xem nghĩa và câu ví dụ.
-  - Nút hành động nổi dính đáy ([StudyBottomActionBar]) kích hoạt phiên học nạp từ.
+- On the folder detail page ([FolderDetailPage]):
+  - Mode 1: A grid of round topics ([FolderTopicGrid]) with the illustration, Vietnamese/English name, learned words / total words, and a round SVG progress ring.
+  - Mode 2: The word list ([TopicWordsList]), shown when a specific topic is clicked, to listen to the US/UK pronunciation and see meanings and example sentences.
+  - A floating action bar fixed to the bottom ([StudyBottomActionBar]) starts an intake study session.
 
 ---
 
-## 3. Cấu trúc Dữ liệu & Backend Mapping
+## 3. Data Structure & Backend Mapping
 
 ### 3.1. Database Schema
 
-- `vocab_folders`: Đại diện cho Thư mục học tập (`id`, `name`, `description`, `authorId`, `category`).
-- `vocab_words`: Chứa thông tin từ vựng:
-  - `topic`: Tên chủ đề tiếng Anh (ví dụ: `"Contracts"`, `"Salaries & Benefits"`, `"Banking"`...).
-  - `topicVi`: Tên chủ đề tiếng Việt chuẩn có dấu (ví dụ: `"Hợp đồng & Pháp lý"`, `"Lương bổng & Đãi ngộ"`...).
-  - `topicImageUrl`: Link ảnh minh họa chủ đề được lưu trữ trên Cloudinary CDN.
+- `vocab_folders`: Represents a study folder (`id`, `name`, `description`, `authorId`, `category`).
+- `vocab_words`: Holds the word information:
+  - `topic`: English topic name (for example: `"Contracts"`, `"Salaries & Benefits"`, `"Banking"`...).
+  - `topicVi`: Standard Vietnamese topic name with diacritics (for example: `"Hợp đồng & Pháp lý"`, `"Lương bổng & Đãi ngộ"`...).
+  - `topicImageUrl`: Topic illustration link, stored on the Cloudinary CDN.
   - `phonetic`, `phoneticUs`, `phoneticUk`, `audioUrl`, `audioUsUrl`, `audioUkUrl`, `imageUrl`.
-- `vocab_definitions`: Chứa định nghĩa đa ngôn ngữ (`definition.vi`, `definition.en`) và loại từ (`partOfSpeech`).
-- `vocab_examples`: Chứa câu ví dụ song ngữ (`sentence.en`, `sentence.vi`).
-- `vocab_flashcards`: Khóa ngoại trỏ trực tiếp đến Folder chứa từ vựng đó.
+- `vocab_definitions`: Holds multilingual definitions (`definition.vi`, `definition.en`) and the part of speech (`partOfSpeech`).
+- `vocab_examples`: Holds bilingual example sentences (`sentence.en`, `sentence.vi`).
+- `vocab_flashcards`: Its foreign key points directly to the folder that contains the word.
 
 ### 3.2. Data Seeding Standard
 
-- Toàn bộ từ TOEIC được seed trực tiếp qua script backend (`backend/src/seed-toeic.ts`), lưu trữ toàn bộ metadata (`topic`, `topicVi`, `topicImageUrl`) vào Neon PostgreSQL.
-- Frontend hoàn toàn không chứa bất kỳ file mapping tĩnh nào (đã xóa sạch các file `toeic-topics.ts`, `toeic-topics-vi.ts`, `toeic-topic-images.ts`).
+- All TOEIC words are seeded directly through the backend script (`backend/src/seed-toeic.ts`), which stores all metadata (`topic`, `topicVi`, `topicImageUrl`) in Neon PostgreSQL.
+- The frontend contains no static mapping file at all (the files `toeic-topics.ts`, `toeic-topics-vi.ts`, `toeic-topic-images.ts` have been deleted).
 
 ---
 
-## 4. Kiến trúc Frontend Components & Quy chuẩn AGENTS.md
+## 4. Frontend Component Architecture & AGENTS.md Rules
 
-Tất cả các file component và hook tuân thủ nghiêm ngặt quy định:
+All component and hook files strictly follow these rules:
 
-- **Giới hạn số dòng**: Mỗi file component/page đều **dưới 300 dòng**.
-- **Không dùng kiểu `any`**: 100% sử dụng TypeScript interface / type an toàn.
-- **Tên biến tường minh**: Không dùng biến 1 chữ cái (`e`, `p`, `m`), luôn dùng tên tường minh (`event`, `player`, `index`, `example`).
-- **Portal Stack**: Modal/Dialog/Full-screen view (như `StudyView`, `StudySettingsDialog`, `MasteryFlowerDialog`) mount qua hệ thống Portal stack (`usePortal`, `usePortalWithoutBackdrop`).
+- **Line limit**: Every component/page file is **under 300 lines**.
+- **No `any` type**: 100% type-safe TypeScript interfaces / types.
+- **Explicit variable names**: No single-letter variables (`e`, `p`, `m`); always use explicit names (`event`, `player`, `index`, `example`).
+- **Portal Stack**: Modals/Dialogs/Full-screen views (such as `StudyView`, `StudySettingsDialog`, `MasteryFlowerDialog`) mount through the Portal stack system (`usePortal`, `usePortalWithoutBackdrop`).
 - **Design System Subtle Styling**:
-  - Các nút điều khiển thanh công cụ sử dụng `Button variant="subtle"` không viền.
-  - Thẻ Flashcard sử dụng `bg-card/90 backdrop-blur-md shadow-sm` không dùng border cứng.
-  - Không gian học bổ sung dải sáng ambient glow (`bg-primary/20 blur-[120px]`) đồng nhất với Layout chính.
+  - Toolbar control buttons use `Button variant="subtle"` without a border.
+  - The flashcard uses `bg-card/90 backdrop-blur-md shadow-sm` without a hard border.
+  - The study space adds an ambient glow (`bg-primary/20 blur-[120px]`) consistent with the main Layout.
 
-### 4.1. Cấu trúc thư mục Module Vocabulary
+### 4.1. Vocabulary Module Folder Structure
 
 ```
 src/features/vocabulary/
 ├── components/
-│   ├── cards/                    # Các card widget trên Dashboard
-│   ├── dialogs/                  # Dialog tạo thư mục, cấu hình
-│   ├── folder-detail/            # Component tách nhỏ của trang chi tiết thư mục
-│   │   ├── folder-topic-grid.tsx # Grid các chủ đề tròn & tiến độ (<= 170 dòng)
-│   │   └── topic-words-list.tsx  # Danh sách từ trong chủ đề (<= 160 dòng)
-│   ├── mastery/                  # Widget đo lường độ thông thạo & hoa cúc
-│   └── study/                    # Bộ giao diện phiên học
-│       ├── study-view.tsx        # View toàn màn hình của phiên học
-│       ├── study-flashcard.tsx   # Thẻ flashcard 3D lật 2 mặt chi tiết
+│   ├── cards/                    # Card widgets on the Dashboard
+│   ├── dialogs/                  # Folder creation and settings dialogs
+│   ├── folder-detail/            # Components split out of the folder detail page
+│   │   ├── folder-topic-grid.tsx # Grid of round topics & progress (<= 170 lines)
+│   │   └── topic-words-list.tsx  # Word list of a topic (<= 160 lines)
+│   ├── mastery/                  # Mastery level & daisy widgets
+│   └── study/                    # Study session UI set
+│       ├── study-view.tsx        # Full-screen view of the study session
+│       ├── study-flashcard.tsx   # Detailed two-sided 3D flip flashcard
 │       ├── study-settings-dialog.tsx
 │       └── study-bottom-action-bar.tsx
 ├── hooks/
-│   ├── use-study-session.ts      # Quản lý dynamic queue học (< 300 dòng)
-│   ├── use-study-shortcuts.ts    # Quản lý phím tắt bàn phím độc lập
-│   ├── use-study-session.types.ts# Kiểu dữ liệu phiên học
+│   ├── use-study-session.ts      # Manages the dynamic study queue (< 300 lines)
+│   ├── use-study-shortcuts.ts    # Manages keyboard shortcuts separately
+│   ├── use-study-session.types.ts# Study session types
 │   └── use-study-settings.ts
 └── pages/
-    ├── folder-list-page.tsx      # Trang danh mục thư mục & dashboard học
-    └── folder-detail-page.tsx    # Trang chi tiết thư mục (< 180 dòng)
+    ├── folder-list-page.tsx      # Folder catalog & study dashboard page
+    └── folder-detail-page.tsx    # Folder detail page (< 180 lines)
 ```
