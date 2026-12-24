@@ -80,10 +80,10 @@ export class VocabularyService extends CoreService {
   createFolder(
     payload: CreateFolderPayload,
   ): Promise<BaseResponse<{ id: string }>> {
-    return this._post<{ id: string }>(
-      ApiEndpointEnum.VOCABULARY_FOLDERS,
-      payload,
-    );
+    return this._post<{ id: string }>(ApiEndpointEnum.VOCABULARY_FOLDERS, {
+      name: payload.name,
+      description: payload.description?.trim() || null,
+    });
   }
 
   deleteFolder(id: string): Promise<BaseResponse<void>> {

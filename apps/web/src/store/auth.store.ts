@@ -4,6 +4,8 @@ import { cookieHelper } from '@lumen/utils';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 
+export const AUTH_STORAGE_KEY = 'auth-storage';
+
 interface AuthState {
   user: UserInfo | null;
   accessToken: string | null;
@@ -11,6 +13,7 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   isSessionExpired: boolean;
+  isAccountSwitched: boolean;
 
   setAuth: (
     user: UserInfo,
@@ -34,6 +37,7 @@ export const useAuthStore = create<AuthState>()(
         isAuthenticated: false,
         isLoading: true,
         isSessionExpired: false,
+        isAccountSwitched: false,
 
         setAuth: (user, accessToken, refreshToken) => {
           cookieHelper.set(JWT_ACCESS_TOKEN_KEY, 'true', {
@@ -97,7 +101,7 @@ export const useAuthStore = create<AuthState>()(
         resetSessionExpired: () => set({ isSessionExpired: false }),
       }),
       {
-        name: 'auth-storage',
+        name: AUTH_STORAGE_KEY,
         partialize: (state) => ({
           user: state.user,
           accessToken: state.accessToken,
@@ -109,3 +113,36 @@ export const useAuthStore = create<AuthState>()(
     { name: 'AuthStore' },
   ),
 );
+
+type StoredSession = Pick<
+  AuthState,
+  'user' | 'accessToken' | 'refreshToken' | 'isAuthenticated'
+>;
+
+function readStoredSession(): StoredSession | null {
+  try {
+    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+    return stored ? JSON.parse(stored).state : null;
+  } catch {
+    return null;
+  }
+}
+
+export function syncAuthFromStorage(): void {
+  const stored = readStoredSession();
+  const current = useAuthStore.getState();
+  if (!stored || stored.accessToken === current.accessToken) return;
+
+  useAuthStore.setState({
+    user: stored.user,
+    accessToken: stored.accessToken,
+    refreshToken: stored.refreshToken,
+    isAuthenticated: stored.isAuthenticated,
+    isSessionExpired: current.isAuthenticated && !stored.isAuthenticated,
+    isAccountSwitched:
+      current.isAccountSwitched ||
+      Boolean(
+        current.user && stored.user && current.user.id !== stored.user.id,
+      ),
+  });
+}

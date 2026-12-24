@@ -1,29 +1,10 @@
 import { ApiEndpointEnum } from '@/shared/constants';
 import { useAuthStore } from '@/store/auth.store';
 import { BaseApiService, MapperRegistry } from '@lumen/shared-api';
-import axios from 'axios';
 import { toast } from 'sonner';
-
-interface PendingRequest {
-  resolve: (token: string | null) => void;
-  reject: (error: unknown) => void;
-}
+import { renewAccessToken, syncSession } from './session-refresh';
 
 export abstract class CoreService extends BaseApiService {
-  protected static isRefreshing = false;
-  protected static failedQueue: PendingRequest[] = [];
-
-  protected static processQueue(error: unknown, token: string | null = null) {
-    CoreService.failedQueue.forEach((request) => {
-      if (error) {
-        request.reject(error);
-      } else {
-        request.resolve(token);
-      }
-    });
-    CoreService.failedQueue = [];
-  }
-
   constructor(mappers?: MapperRegistry) {
     super({
       baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
@@ -37,6 +18,7 @@ export abstract class CoreService extends BaseApiService {
     });
 
     this.axiosInstance.interceptors.request.use((reqConfig) => {
+      syncSession();
       const token = useAuthStore.getState().accessToken;
       if (token) {
         reqConfig.headers.Authorization = `Bearer ${token}`;
@@ -74,60 +56,12 @@ export abstract class CoreService extends BaseApiService {
         const authStore = useAuthStore.getState();
 
         if (authStore.isAuthenticated && authStore.refreshToken) {
-          if (CoreService.isRefreshing) {
-            return new Promise<string | null>((resolve, reject) => {
-              CoreService.failedQueue.push({ resolve, reject });
-            })
-              .then((newToken) => {
-                if (newToken) {
-                  originalRequest.headers.Authorization = `Bearer ${newToken}`;
-                }
-                return this.axiosInstance(originalRequest);
-              })
-              .catch((queueError) => Promise.reject(queueError));
-          }
-
           originalRequest._retry = true;
-          CoreService.isRefreshing = true;
-
-          try {
-            const currentRefreshToken = authStore.refreshToken;
-            const { data } = await axios.post(
-              (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000') +
-                ApiEndpointEnum.REFRESH_TOKEN,
-              { refreshToken: currentRefreshToken },
-              {
-                headers: currentRefreshToken
-                  ? { 'x-refresh-token': currentRefreshToken }
-                  : {},
-              },
-            );
-
-            const isSuccess = data?.statusCode === 201 || data?.data;
-            const user = data?.data?.user;
-            const newAccessToken = data?.data?.accessToken;
-            const newRefreshToken = data?.data?.refreshToken;
-
-            if (isSuccess && newAccessToken) {
-              authStore.setAuth(
-                user || authStore.user,
-                newAccessToken,
-                newRefreshToken || authStore.refreshToken,
-              );
-
-              CoreService.processQueue(null, newAccessToken);
-              originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-              return this.axiosInstance(originalRequest);
-            }
-
-            throw new Error('Refresh failed');
-          } catch (refreshError) {
-            CoreService.processQueue(refreshError, null);
-            authStore.expireSession();
-            return Promise.reject(refreshError);
-          } finally {
-            CoreService.isRefreshing = false;
-          }
+          const rejectedToken = String(
+            originalRequest.headers.Authorization ?? '',
+          ).replace('Bearer ', '');
+          await renewAccessToken(rejectedToken);
+          return this.axiosInstance(originalRequest);
         }
 
         if (authStore.accessToken) {

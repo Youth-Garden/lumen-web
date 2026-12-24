@@ -7,7 +7,7 @@ import { useAuthStore } from '@/store/auth.store';
 import { authService } from '@/services/auth';
 
 export function useAuthUpdater() {
-  const { isAuthenticated, clearAuth, setLoading } = useAuthStore();
+  const { isAuthenticated, setLoading } = useAuthStore();
   const isMounted = useIsMounted();
 
   useEffect(() => {
@@ -31,9 +31,7 @@ export function useAuthUpdater() {
           useAuthStore.setState({ user: res.data, isAuthenticated: true });
         }
       } catch {
-        if (isMounted()) {
-          clearAuth();
-        }
+        // CoreService ends the session when the server rejects it.
       } finally {
         if (isMounted()) {
           setLoading(false);

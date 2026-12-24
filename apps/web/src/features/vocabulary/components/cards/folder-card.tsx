@@ -68,7 +68,7 @@ export function FolderCard({
       </div>
 
       {/* black/60 keeps white text above 4.5:1 even over a white cover */}
-      <div className="absolute inset-x-0 bottom-0 z-10 space-y-1.5 bg-black/60 px-3.5 pb-3.5 pt-1 pointer-events-none">
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-1.5 bg-black/60 px-3.5 pb-3.5 pt-1 pointer-events-none">
         <div className="absolute inset-x-0 bottom-full h-8 bg-gradient-to-t from-black/60 to-transparent" />
         <h4 className="text-white font-extrabold text-sm sm:text-base leading-snug line-clamp-2 break-words">
           {folderDisplayName}
