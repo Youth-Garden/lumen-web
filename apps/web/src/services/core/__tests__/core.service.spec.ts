@@ -6,8 +6,6 @@ import {
 } from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
-
 const createUser = (id: string): UserInfo => ({
   id,
   email: `${id}@example.com`,

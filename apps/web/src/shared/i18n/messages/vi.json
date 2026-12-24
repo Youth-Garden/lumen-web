@@ -39,7 +39,19 @@
     "forbidden": "Truy cập bị từ chối.",
     "notFound": "Không tìm thấy dữ liệu yêu cầu.",
     "validationFailed": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại thông tin.",
-    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
+    "emailSendFailed": "Chưa gửi được mã đăng nhập. Hãy thử lại.",
+    "wrongSignInCode": "Mã không đúng hoặc đã hết hạn.",
+    "tooManyRequests": "Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.",
+    "wordNotFound": "Không tìm thấy từ này.",
+    "wordAlreadyExists": "Từ này đã có.",
+    "wordAlreadyInFolder": "Từ này đã có trong thư mục.",
+    "folderNotFound": "Không tìm thấy thư mục này.",
+    "notFolderOwner": "Bạn không thể sửa thư mục này.",
+    "reviewNotUndoable": "Chỉ hoàn tác được lần ôn mới nhất của từ, trong vòng 24 giờ.",
+    "insufficientPoints": "Bạn chưa đủ XP để đổi lượt giữ chuỗi.",
+    "streakFreezeLimitReached": "Bạn đã có số lượt giữ chuỗi tối đa.",
+    "lessonNotFound": "Không tìm thấy bài nghe này."
   },
   "NotFound": {
     "title": "Không tìm thấy trang",

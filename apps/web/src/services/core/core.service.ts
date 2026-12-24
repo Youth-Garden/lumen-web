@@ -7,7 +7,7 @@ import {
   type SessionTokens,
 } from '@lumen/shared-api';
 import { CanceledError } from 'axios';
-import { toast } from 'sonner';
+import { apiErrorChannel } from './core.errors';
 
 interface RefreshedSession extends SessionTokens {
   user: UserInfo;
@@ -41,12 +41,8 @@ export abstract class CoreService extends AuthenticatedApiService<RefreshedSessi
         else if (!isSessionExpired) clearAuth();
       },
       onSignedOut: () => useAuthStore.getState().clearAuth(),
-      onError: (_errors, message) => {
-        toast.error(message, { id: message });
-      },
-      onNetworkError: (message) => {
-        toast.error(message, { id: 'network-error' });
-      },
+      onError: (error) => apiErrorChannel.report(error),
+      onNetworkError: () => apiErrorChannel.report(null),
     });
   }
 }

@@ -19,30 +19,8 @@ export interface BaseApiServiceConfig {
   baseURL: string;
   mappers?: MapperRegistry;
   timeout?: number;
-  onError?: (errors: string[], message: string) => void;
-  onNetworkError?: (message: string) => void;
-}
-
-export function extractApiErrors(
-  errorData?: Partial<BaseResponse<unknown>> | null,
-): string[] {
-  if (!errorData) return [];
-
-  if (Array.isArray(errorData.errors) && errorData.errors.length > 0) {
-    return errorData.errors.map((item) => {
-      if (typeof item === 'string') return item;
-      if (item && typeof item === 'object' && 'message' in item) {
-        return item.field ? `${item.field}: ${item.message}` : item.message;
-      }
-      return String(item);
-    });
-  }
-
-  if (errorData.message) {
-    return [errorData.message];
-  }
-
-  return [];
+  onError?: (error: ApiError) => void;
+  onNetworkError?: () => void;
 }
 
 function formatUrl(
@@ -178,7 +156,6 @@ export abstract class BaseApiService {
         const errorData: Partial<BaseResponse<unknown>> | undefined =
           error.response.data;
         const message = errorData?.message || error.message || 'Unknown Error';
-        const errors = extractApiErrors(errorData);
 
         console.error(
           `API Error: ${describeRequest(method, url)} ${error.response.status} ${errorData?.code ?? 'UNKNOWN'}: ${message}`,
@@ -187,24 +164,21 @@ export abstract class BaseApiService {
         const isCallerHandled = config.callerHandledCodes?.includes(
           errorData?.code ?? '',
         );
-        if (this.config.onError && !isCallerHandled) {
-          this.config.onError(errors, message);
-        }
-
-        throw new ApiError(
+        const apiError = new ApiError(
           message,
           errorData,
           !config.disabledToast,
           error.response.status,
         );
+        if (!isCallerHandled) this.config.onError?.(apiError);
+
+        throw apiError;
       }
       if (!isCancel(error) && !error.isHandled && !config.disabledToast) {
         console.error(
           `Network Error: ${describeRequest(method, url)}: ${error.message}`,
         );
-        if (this.config.onNetworkError) {
-          this.config.onNetworkError(error.message || 'Network Error');
-        }
+        this.config.onNetworkError?.();
       }
       throw error;
     }

@@ -18,7 +18,7 @@ export function useSessionExpiredListener() {
   useEffect(() => {
     if (isSessionExpired) {
       resetSessionExpired();
-      toast.error(t('sessionExpired'), { id: 'session-expired' });
+      toast.error(t('sessionExpired'), { id: 'Error.sessionExpired' });
 
       const { pathname, search } = window.location;
       if (!isPublicPath(pathname)) {
