@@ -35,7 +35,7 @@ function SelectTrigger({
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
-  size?: 'sm' | 'default';
+  size?: 'sm' | 'default' | 'compact';
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -43,7 +43,7 @@ function SelectTrigger({
       render={
         <Button
           variant="outline"
-          size={size === 'sm' ? 'sm' : 'default'}
+          size={size}
           className={cn(
             'w-fit justify-between gap-2 font-normal data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5',
             className,

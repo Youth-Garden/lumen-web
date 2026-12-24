@@ -60,8 +60,8 @@ export class AuthService extends CoreService {
     );
   }
 
-  logout(): Promise<BaseResponse<void>> {
-    return this._post<void>(ApiEndpointEnum.LOGOUT, {});
+  logout(): Promise<void> {
+    return this.endSession();
   }
 }
 

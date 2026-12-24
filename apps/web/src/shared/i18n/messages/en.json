@@ -39,7 +39,19 @@
     "forbidden": "Access denied.",
     "notFound": "Requested resource not found.",
     "validationFailed": "Validation failed. Please check your input.",
-    "unknown": "An unexpected error occurred. Please try again later."
+    "unknown": "An unexpected error occurred. Please try again later.",
+    "emailSendFailed": "Could not send the sign-in code. Try again.",
+    "wrongSignInCode": "The code is wrong or has expired.",
+    "tooManyRequests": "Too many requests. Wait a moment and try again.",
+    "wordNotFound": "This word could not be found.",
+    "wordAlreadyExists": "This word already exists.",
+    "wordAlreadyInFolder": "This word is already in the folder.",
+    "folderNotFound": "This folder could not be found.",
+    "notFolderOwner": "You cannot change this folder.",
+    "reviewNotUndoable": "Only the latest review of a word can be undone, within 24 hours.",
+    "insufficientPoints": "You do not have enough XP for a streak freeze.",
+    "streakFreezeLimitReached": "You already have the maximum number of streak freezes.",
+    "lessonNotFound": "This lesson could not be found."
   },
   "NotFound": {
     "title": "Page Not Found",

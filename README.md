@@ -11,7 +11,7 @@ The Lumen frontend is a monorepo managed by Turborepo and pnpm workspaces. It ho
 ### Packages (`packages/`)
 
 - `uikit` - Custom design system and shared UI components (Tailwind CSS v4, Base UI).
-- `shared-api` - Centralized API bindings, Axios clients, BaseResponse schemas, and typed `extractApiErrors`.
+- `shared-api` - Centralized API bindings, Axios clients, and BaseResponse schemas.
 - `hooks` - Comprehensive React hooks library (`useKeyPress`, `useBreakpoint`, `useNetworkState`, `useLongPress`, `useCountdown`, `useContinuousRetry`, `useDocumentTitle`, `useFavicon`, `usePreferredLanguage`, etc.).
 - `utils` - Generic helpers (timing, string formatting, date utilities).
 - `eslint-config` - Centralized ESLint configuration for consistency.

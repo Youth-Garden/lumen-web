@@ -1,3 +1,4 @@
+export * from './api-error';
 export * from './callback-url';
 export * from './audio';
 export * from './sound';

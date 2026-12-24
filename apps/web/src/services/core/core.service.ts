@@ -7,7 +7,7 @@ import {
   type SessionTokens,
 } from '@lumen/shared-api';
 import { CanceledError } from 'axios';
-import { toast } from 'sonner';
+import { apiErrorChannel } from './core.errors';
 
 interface RefreshedSession extends SessionTokens {
   user: UserInfo;
@@ -29,26 +29,20 @@ export abstract class CoreService extends AuthenticatedApiService<RefreshedSessi
       baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000',
       mappers,
       refreshEndpoint: ApiEndpointEnum.REFRESH_TOKEN,
-      authEndpoints: [
-        ApiEndpointEnum.LOGIN,
-        ApiEndpointEnum.GOOGLE_LOGIN,
-        ApiEndpointEnum.LOGOUT,
-      ],
+      logoutEndpoint: ApiEndpointEnum.LOGOUT,
+      authEndpoints: [ApiEndpointEnum.LOGIN, ApiEndpointEnum.GOOGLE_LOGIN],
       getTokens,
       onTokensRefreshed: ({ user, accessToken, refreshToken }) =>
         useAuthStore.getState().setAuth(user, accessToken, refreshToken),
       onSessionExpired: () => {
-        const { accessToken, expireSession, clearAuth } =
+        const { accessToken, isSessionExpired, expireSession, clearAuth } =
           useAuthStore.getState();
         if (accessToken) expireSession();
-        else clearAuth();
+        else if (!isSessionExpired) clearAuth();
       },
-      onError: (_errors, message) => {
-        toast.error(message, { id: message });
-      },
-      onNetworkError: (message) => {
-        toast.error(message, { id: 'network-error' });
-      },
+      onSignedOut: () => useAuthStore.getState().clearAuth(),
+      onError: (error) => apiErrorChannel.report(error),
+      onNetworkError: () => apiErrorChannel.report(null),
     });
   }
 }

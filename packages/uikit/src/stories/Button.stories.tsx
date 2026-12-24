@@ -70,6 +70,9 @@ export const AllButtons: Story = {
             <Button size="lg" variant="default">
               Size LG
             </Button>
+            <Button size="compact" variant="default">
+              Size Compact
+            </Button>
           </div>
         </div>
 

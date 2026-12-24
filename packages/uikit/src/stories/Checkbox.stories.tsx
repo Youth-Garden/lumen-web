@@ -42,3 +42,7 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+export const Indeterminate: Story = {
+  render: () => <Checkbox indeterminate aria-label="Select page" />,
+};

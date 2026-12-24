@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useApiErrorListener,
   useAuthTabSync,
   useAuthUpdater,
   useCommandPaletteListener,
@@ -8,6 +9,7 @@ import {
 } from './hooks';
 
 export function Updater() {
+  useApiErrorListener();
   useAuthTabSync();
   useAuthUpdater();
   useCommandPaletteListener();

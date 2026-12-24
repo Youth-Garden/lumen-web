@@ -11,6 +11,7 @@ import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { authService } from '@/services/auth';
+import { useApiErrorListener } from '@/shared/components/providers/updater/hooks/use-api-error-listener';
 import en from '@/shared/i18n/messages/en.json';
 import viMessages from '@/shared/i18n/messages/vi.json';
 import { useAuthStore } from '@/store/auth.store';
@@ -55,6 +56,11 @@ const failSignIn = (status: number, code: string, message: string) =>
       : answer(config, status, { code, message }),
   );
 
+function ApiErrors() {
+  useApiErrorListener();
+  return null;
+}
+
 const show = (locale: 'en' | 'vi') =>
   render(
     <NextIntlClientProvider
@@ -62,6 +68,7 @@ const show = (locale: 'en' | 'vi') =>
       messages={locale === 'en' ? en : viMessages}
     >
       <LoginPage />
+      <ApiErrors />
     </NextIntlClientProvider>,
   );
 
@@ -133,13 +140,20 @@ describe('LoginPage', () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it('should only show the toast when the code is wrong', async () => {
-    failSignIn(401, 'AUTH_INVALID_CREDENTIALS', 'Invalid email or OTP');
-    show('en');
+  it.each([
+    ['en', en],
+    ['vi', viMessages],
+  ] as const)(
+    'should only show the toast in %s when the code is wrong',
+    async (locale, texts) => {
+      failSignIn(401, 'AUTH_INVALID_CREDENTIALS', 'Invalid email or OTP');
+      show(locale);
 
-    await signInWithCode(en);
+      await signInWithCode(texts);
 
-    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
-    expect(screen.queryByText(en.Auth.Login.accountLocked)).toBeNull();
-  });
+      await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
+      expect(toastError.mock.calls[0][0]).toBe(texts.Error.wrongSignInCode);
+      expect(screen.queryByText(texts.Auth.Login.accountLocked)).toBeNull();
+    },
+  );
 });
