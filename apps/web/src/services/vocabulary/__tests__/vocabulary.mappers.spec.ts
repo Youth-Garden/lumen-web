@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  folderWordMapper,
   wordMapper,
   wordRelationListMapper,
   wordRelationMapper,
@@ -111,6 +112,19 @@ describe('Vocabulary Mappers Unit Tests', () => {
       expect(word.definitions[0].relations?.[0].targetTerm).toBe('allowance');
       expect(word.relations).toHaveLength(1);
       expect(word.relations?.[0].targetTerm).toBe('budget deficit');
+    });
+
+    it('leaves flashcardId empty when the word is not opened from a folder', () => {
+      expect(wordMapper({ id: 'word-1' }).flashcardId).toBeUndefined();
+    });
+  });
+
+  describe('folderWordMapper', () => {
+    it('uses the item id as the flashcard id', () => {
+      const word = folderWordMapper({ id: 'card-1', wordId: 'word-1' });
+
+      expect(word.flashcardId).toBe('card-1');
+      expect(word.wordId).toBe('word-1');
     });
   });
 });

@@ -4,6 +4,7 @@ import { HttpMethod, MapperRegistry, registryKey } from '@lumen/shared-api';
 import {
   folderMapper,
   folderTopicMapper,
+  folderWordMapper,
   vocabularyOverviewMapper,
   wordMapper,
 } from './vocabulary.mappers';
@@ -21,7 +22,7 @@ export const registry: MapperRegistry = {
   [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_TOPICS)]:
     folderTopicMapper,
   [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_FOLDER_WORDS)]:
-    wordMapper,
+    folderWordMapper,
   [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_OVERVIEW)]:
     vocabularyOverviewMapper,
   [registryKey(HttpMethod.POST, ApiEndpointEnum.VOCABULARY_FOLDERS)]:

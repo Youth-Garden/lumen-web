@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
+import { getHttpStatus } from '@lumen/shared-api';
 import {
   Badge,
   Button,
@@ -17,12 +18,14 @@ import { Icons } from '@lumen/uikit/icons';
 import { usePortal, type PortalProps } from '@lumen/uikit/portal';
 
 import { useReviewFlashcard } from '@/features/study/hooks';
+import type { ReviewedProgress } from '@/features/study/types/study.types';
+import { getReviewedProgress } from '@/features/study/utils/review-cache.utils';
 import {
   SaveToFolderSheet,
   type SaveToFolderData,
 } from '@/features/vocabulary/components/dialogs/save-to-folder-sheet';
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
-import { FlashcardRating } from '@/services/study';
+import type { ReviewFlashcardPayload } from '@/services/study';
 import {
   WordRelationType,
   vocabularyService,
@@ -34,6 +37,8 @@ import { RelationBadge } from './relation-badge';
 import { WordDefinitionItem } from './word-definition-item';
 import { WordPronunciationButtons } from './word-pronunciation-buttons';
 
+const HTTP_NOT_FOUND = 404;
+
 export function WordDetailSheet({
   isOpen,
   onDismiss,
@@ -44,9 +49,9 @@ export function WordDetailSheet({
   const [presentSaveToFolder] = usePortal<SaveToFolderData>(SaveToFolderSheet);
 
   const [historyStack, setHistoryStack] = useState<VocabularyWord[]>([]);
-  const [localLevel, setLocalLevel] = useState<number | null>(null);
-  const [localStep, setLocalStep] = useState<number | null>(null);
-  const [localIsWilted, setLocalIsWilted] = useState<boolean | null>(null);
+  const [reviewedProgress, setReviewedProgress] = useState<
+    Record<string, ReviewedProgress | undefined>
+  >({});
 
   useEffect(() => {
     if (initialWord) {
@@ -56,44 +61,27 @@ export function WordDetailSheet({
 
   const activeWord = historyStack[historyStack.length - 1] || initialWord;
 
-  useEffect(() => {
-    setLocalLevel(null);
-    setLocalStep(null);
-    setLocalIsWilted(null);
-  }, [activeWord?.id, activeWord?.flashcardId]);
-
-  const currentLevel =
-    localLevel !== null ? localLevel : (activeWord?.level ?? 0);
-  const currentStep =
-    localStep !== null ? localStep : (activeWord?.learningStep ?? 0);
-  const currentIsWilted =
-    localIsWilted !== null ? localIsWilted : (activeWord?.isWilted ?? false);
-
-  const flashcardId = activeWord?.flashcardId ?? activeWord?.id ?? '';
-  const hasPassedFirstLevel = currentLevel >= 1;
-
-  const handleMarkKnown = () => {
-    setLocalLevel(6);
-    setLocalStep(6);
-    setLocalIsWilted(false);
-
-    reviewFlashcard({
-      flashcardId,
-      quality: FlashcardRating.FAST_TRACK_KNOWN,
-      isFastTrackKnown: true,
-    });
+  const flashcardId = activeWord?.flashcardId;
+  const displayedWord = {
+    ...activeWord,
+    ...(flashcardId && reviewedProgress[flashcardId]),
   };
+  const hasPassedFirstLevel = (displayedWord.level ?? 0) >= 1;
 
-  const handleMarkUnknown = () => {
-    setLocalLevel(0);
-    setLocalStep(0);
-    setLocalIsWilted(false);
+  const submitReview = (payload: ReviewFlashcardPayload) => {
+    const previousProgress = reviewedProgress[payload.flashcardId];
+    const setProgress = (progress?: ReviewedProgress) =>
+      setReviewedProgress((current) => ({
+        ...current,
+        [payload.flashcardId]: progress,
+      }));
 
-    reviewFlashcard({
-      flashcardId,
-      quality: FlashcardRating.WRONG,
-      isCorrect: false,
-      isResetToUnlearned: true,
+    setProgress(getReviewedProgress(payload) ?? previousProgress);
+    reviewFlashcard(payload, {
+      onError: (error) => {
+        setProgress(previousProgress);
+        if (getHttpStatus(error) === HTTP_NOT_FOUND) onDismiss?.();
+      },
     });
   };
 
@@ -147,9 +135,9 @@ export function WordDetailSheet({
               </IconButton>
             )}
             <MasteryFlowerBadge
-              level={currentLevel}
-              learningStep={currentStep}
-              isWilted={currentIsWilted}
+              level={displayedWord.level ?? 0}
+              learningStep={displayedWord.learningStep}
+              isWilted={displayedWord.isWilted}
               size={48}
             />
             <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground font-heading">
@@ -183,27 +171,37 @@ export function WordDetailSheet({
             <div className="flex justify-between gap-4 px-6 pt-2 pb-4">
               <WordPronunciationButtons word={activeWord} />
 
-              <div>
-                {hasPassedFirstLevel ? (
+              {flashcardId &&
+                (hasPassedFirstLevel ? (
                   <Button
                     variant="secondary"
                     size="sm"
-                    onClick={handleMarkUnknown}
+                    onClick={() =>
+                      submitReview({
+                        flashcardId,
+                        isCorrect: false,
+                        isResetToUnlearned: true,
+                      })
+                    }
                     disabled={isPending}
                   >
                     {t('markUnknown')}
                   </Button>
                 ) : (
                   <Button
-                    variant="default"
                     size="sm"
-                    onClick={handleMarkKnown}
+                    onClick={() =>
+                      submitReview({
+                        flashcardId,
+                        isCorrect: true,
+                        isFastTrackKnown: true,
+                      })
+                    }
                     disabled={isPending}
                   >
                     {t('markKnown')}
                   </Button>
-                )}
-              </div>
+                ))}
             </div>
           )}
 

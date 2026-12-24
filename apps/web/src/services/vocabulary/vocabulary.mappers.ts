@@ -1,9 +1,8 @@
-import { pagingMapper, toI18nString } from '@/services/core';
+import { toI18nString } from '@/services/core';
 import {
   VocabularyWord,
   Folder,
   FolderTopic,
-  FolderWordsPage,
   VocabularyOverview,
   MemoryStageLevel,
   WordRelation,
@@ -56,7 +55,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
       learningStep: 0,
       masteryScore: 0,
       isWilted: false,
-      flashcardId: '',
+      flashcardId: undefined,
       wordId: undefined,
       definitions: [],
       relations: [],
@@ -80,7 +79,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
     learningStep: raw.learningStep || 0,
     masteryScore: raw.masteryScore || 0,
     isWilted: Boolean(raw.isWilted),
-    flashcardId: raw.flashcardId || raw.id,
+    flashcardId: raw.flashcardId,
     wordId: raw.wordId,
     definitions: Array.isArray(raw.definitions)
       ? raw.definitions
@@ -103,6 +102,11 @@ export const wordMapper = (raw: any): VocabularyWord => {
     relations: wordRelationListMapper(raw.relations),
   };
 };
+
+export const folderWordMapper = (raw: any): VocabularyWord => ({
+  ...wordMapper(raw),
+  flashcardId: raw.id,
+});
 
 export const folderMapper = (folder: any): Folder => ({
   id: folder?.id || '',
@@ -145,9 +149,6 @@ export const folderTopicListMapper = (raw: any): FolderTopic[] => {
   return raw.map(folderTopicMapper);
 };
 
-export const folderWordsPageMapper = (raw: any): FolderWordsPage =>
-  pagingMapper(raw, wordMapper);
-
 export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
   const memoryLevels: MemoryStageLevel[] = Array.isArray(raw.memoryLevels)
     ? raw.memoryLevels.map((item: any) => ({
@@ -167,7 +168,7 @@ export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
   )
     ? raw.frequentlyMissedWords.map((item: any): VocabularyWord => ({
         id: item.flashcardId || item.id || '',
-        flashcardId: item.flashcardId || item.id || '',
+        flashcardId: item.flashcardId,
         wordId: item.wordId || '',
         term: item.term || '',
         phonetic: item.phonetic,

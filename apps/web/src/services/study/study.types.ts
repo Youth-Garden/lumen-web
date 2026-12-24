@@ -51,6 +51,14 @@ export interface ReviewFlashcardPayload {
   isResetToUnlearned?: boolean;
 }
 
+export interface ReviewFlashcardRequest {
+  flashcardId: string;
+  isCorrect: boolean;
+  isFastTrackKnown?: boolean;
+  isFastTrackTempMemory?: boolean;
+  isResetToUnlearned?: boolean;
+}
+
 export interface BatchReviewFlashcardsPayload {
   reviews: ReviewFlashcardPayload[];
 }
