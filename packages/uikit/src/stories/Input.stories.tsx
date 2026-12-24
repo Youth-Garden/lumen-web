@@ -92,3 +92,7 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+export const Compact: Story = {
+  render: () => <Input size="compact" placeholder="Search" />,
+};

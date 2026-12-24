@@ -9,6 +9,8 @@ export * from './ui/command';
 export * from './ui/radial-progress';
 export * from './ui/card';
 export * from './ui/checkbox';
+export * from './ui/empty-state';
+export * from './ui/pagination';
 export * from './ui/dialog';
 export * from './ui/dropdown-menu';
 export * from './ui/input';
