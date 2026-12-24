@@ -12,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@lumen/uikit/components';
-import { Icons } from '@lumen/uikit/icons';
 import type { PortalProps } from '@lumen/uikit/portal';
 
 export interface ConfirmDeleteFolderData {
@@ -30,10 +29,15 @@ export function ConfirmDeleteFolderDialog({
   const { mutateAsync: deleteFolder, isPending } = useDeleteFolder();
 
   const handleDelete = async () => {
-    await deleteFolder(data.folderId);
-    toast.success(t('deleteSuccess'));
-    data.onSuccess?.();
-    onDismiss?.();
+    try {
+      await deleteFolder(data.folderId);
+      toast.success(t('deleteSuccess'));
+      data.onSuccess?.();
+    } catch {
+      // CoreService already shows the error toast.
+    } finally {
+      onDismiss?.();
+    }
   };
 
   return (
@@ -51,11 +55,8 @@ export function ConfirmDeleteFolderDialog({
             type="button"
             variant="destructive"
             onClick={handleDelete}
-            disabled={isPending}
+            loading={isPending}
           >
-            {isPending && (
-              <Icons name="loader-2" className="mr-2 h-4 w-4 animate-spin" />
-            )}
             {t('delete')}
           </Button>
         </div>

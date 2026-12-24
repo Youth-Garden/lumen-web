@@ -6,7 +6,9 @@ import {
   vocabularyService,
   type Folder,
 } from '@/services/vocabulary';
+import { progressKeys } from '@/services/progress';
 import { studyKeys } from '@/services/study';
+import type { BaseResponse } from '@lumen/shared-api';
 import {
   useInfiniteQuery,
   useMutation,
@@ -28,19 +30,24 @@ export const useCreateFolder = () => {
 
 export const useDeleteFolder = () => {
   const queryClient = useQueryClient();
+  const foldersFilter = { queryKey: vocabularyKeys.folders(), exact: true };
 
   return useMutation({
     mutationFn: (id: string) => vocabularyService.deleteFolder(id),
     onMutate: async (id: string) => {
-      await queryClient.cancelQueries({ queryKey: vocabularyKeys.folders() });
-      const previousFolders = queryClient.getQueryData<Folder[]>(
+      await queryClient.cancelQueries(foldersFilter);
+      const previousFolders = queryClient.getQueryData<BaseResponse<Folder[]>>(
         vocabularyKeys.folders(),
       );
 
-      queryClient.setQueryData<Folder[]>(vocabularyKeys.folders(), (old) => {
-        if (!Array.isArray(old)) return old;
-        return old.filter((f) => f.id !== id);
-      });
+      queryClient.setQueryData<BaseResponse<Folder[]>>(
+        vocabularyKeys.folders(),
+        (old) =>
+          old && {
+            ...old,
+            data: old.data?.filter((folder) => folder.id !== id),
+          },
+      );
 
       return { previousFolders };
     },
@@ -52,10 +59,17 @@ export const useDeleteFolder = () => {
         );
       }
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: vocabularyKeys.folders() });
+    onSuccess: (_data, id) => {
+      // The deleted folder's page may still be mounted; refetching it would 404.
+      queryClient.invalidateQueries({
+        queryKey: vocabularyKeys.folderDetail(id),
+        refetchType: 'none',
+      });
+      queryClient.invalidateQueries({ queryKey: vocabularyKeys.overview() });
       queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+      queryClient.invalidateQueries({ queryKey: progressKeys.all });
     },
+    onSettled: () => queryClient.invalidateQueries(foldersFilter),
   });
 };
 
