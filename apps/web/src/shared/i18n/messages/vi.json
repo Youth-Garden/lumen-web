@@ -712,7 +712,8 @@
       "addedToFolderSuccess": "Đã thêm từ vào thư mục thành công",
       "alreadyInFolder": "Từ này đã có trong thư mục",
       "inspectWordDetail": "Xem chi tiết từ vựng",
-      "noWordsToStudy": "Ở đây chưa có từ nào để học."
+      "noWordsToStudy": "Ở đây chưa có từ nào để học.",
+      "backToFolder": "Về thư mục"
     },
     "Mastery": {
       "dialogTitle": "Hành trình Tri thức & Lặp lại Ngắt quãng",

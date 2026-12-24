@@ -712,7 +712,8 @@
       "addedToFolderSuccess": "Word added to folder successfully",
       "alreadyInFolder": "Word is already in this folder",
       "inspectWordDetail": "View word detail",
-      "noWordsToStudy": "There are no words to study here yet."
+      "noWordsToStudy": "There are no words to study here yet.",
+      "backToFolder": "Back to folder"
     },
     "Mastery": {
       "dialogTitle": "Knowledge Journey & Spaced Repetition",

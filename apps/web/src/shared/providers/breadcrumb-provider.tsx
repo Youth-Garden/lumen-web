@@ -2,6 +2,7 @@
 
 import React, {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -37,17 +38,16 @@ export function BreadcrumbProvider({
   );
   const [, startTransition] = useTransition();
 
-  const setBreadcrumbs = (items: BreadcrumbConfigItem[]) => {
+  const setBreadcrumbs = useCallback((items: BreadcrumbConfigItem[]) => {
     startTransition(() => {
       setBreadcrumbsState(items);
     });
-  };
+  }, []);
 
-  const clearBreadcrumbs = () => {
-    startTransition(() => {
-      setBreadcrumbsState([]);
-    });
-  };
+  const clearBreadcrumbs = useCallback(
+    () => setBreadcrumbs([]),
+    [setBreadcrumbs],
+  );
 
   return (
     <BreadcrumbContext.Provider

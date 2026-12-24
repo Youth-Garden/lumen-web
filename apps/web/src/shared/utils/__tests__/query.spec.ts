@@ -2,7 +2,7 @@ import { ApiError } from '@lumen/shared-api';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { describe, expect, it } from 'vitest';
 
-import { shouldRetryQuery } from '../query';
+import { isMissingPageError, shouldRetryQuery } from '../query';
 
 const createAxiosError = (status: number) => {
   const config = { headers: new AxiosHeaders() };
@@ -34,5 +34,18 @@ describe('shouldRetryQuery', () => {
     expect(shouldRetryQuery(0, error)).toBe(true);
     expect(shouldRetryQuery(1, error)).toBe(true);
     expect(shouldRetryQuery(2, error)).toBe(false);
+  });
+});
+
+describe('isMissingPageError', () => {
+  it.each([
+    [400, true],
+    [404, true],
+    [403, false],
+    [500, false],
+    [undefined, false],
+  ])('should treat status %s as missing: %s', (status, expected) => {
+    const error = new ApiError('failed', null, true, status);
+    expect(isMissingPageError(error)).toBe(expected);
   });
 });

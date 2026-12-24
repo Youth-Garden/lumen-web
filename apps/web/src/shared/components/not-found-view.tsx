@@ -9,7 +9,12 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-export function NotFoundView() {
+export interface NotFoundViewProps {
+  backLabel?: string;
+  onBack?: () => void;
+}
+
+export function NotFoundView({ backLabel, onBack }: NotFoundViewProps = {}) {
   const t = useTranslations('NotFound');
   const router = useRouter();
   const { clearBreadcrumbs } = useBreadcrumb();
@@ -45,9 +50,13 @@ export function NotFoundView() {
 
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-2 w-full sm:w-auto">
-          <Button variant="outline" size="lg" onClick={() => router.back()}>
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={onBack ?? (() => router.back())}
+          >
             <Icons name="arrow-left" />
-            {t('goBack')}
+            {backLabel ?? t('goBack')}
           </Button>
           <Button
             variant="default"
