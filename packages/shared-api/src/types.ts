@@ -44,11 +44,18 @@ export enum HttpMethod {
 export class ApiError extends Error {
   public response: { data: any };
   public isHandled: boolean;
+  public status?: number;
 
-  constructor(message: string, data: any, isHandled: boolean = false) {
+  constructor(
+    message: string,
+    data: any,
+    isHandled: boolean = false,
+    status?: number,
+  ) {
     super(message);
     this.name = 'ApiError';
     this.response = { data };
     this.isHandled = isHandled;
+    this.status = status;
   }
 }

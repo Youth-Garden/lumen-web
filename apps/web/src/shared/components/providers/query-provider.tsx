@@ -3,6 +3,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PropsWithChildren, useState } from 'react';
 
+import { shouldRetryQuery } from '@/shared/utils';
+
 const MINUTE = 60 * 1000;
 
 export function QueryProvider({ children }: PropsWithChildren) {
@@ -12,13 +14,7 @@ export function QueryProvider({ children }: PropsWithChildren) {
         defaultOptions: {
           queries: {
             refetchOnWindowFocus: false,
-            retry: (failureCount, error: any) => {
-              const status = error?.response?.status ?? error?.status;
-              if (status === 401 || status === 403) {
-                return false;
-              }
-              return failureCount < 2;
-            },
+            retry: shouldRetryQuery,
             staleTime: MINUTE * 5,
             gcTime: MINUTE * 10,
           },

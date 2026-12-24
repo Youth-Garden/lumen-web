@@ -188,7 +188,12 @@ export abstract class BaseApiService {
           this.config.onError(errors, message);
         }
 
-        throw new ApiError(message, errorData, !config.disabledToast);
+        throw new ApiError(
+          message,
+          errorData,
+          !config.disabledToast,
+          error.response.status,
+        );
       }
       if (!isCancel(error) && !error.isHandled && !config.disabledToast) {
         console.error('Network Error:', error?.message);

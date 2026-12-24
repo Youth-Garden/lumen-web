@@ -22,8 +22,6 @@ export const registry: MapperRegistry = {
     folderTopicMapper,
   [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_FOLDER_WORDS)]:
     wordMapper,
-  [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_FOLDER_FLASHCARDS)]:
-    wordMapper,
   [registryKey(HttpMethod.GET, ApiEndpointEnum.VOCABULARY_OVERVIEW)]:
     vocabularyOverviewMapper,
   [registryKey(HttpMethod.POST, ApiEndpointEnum.VOCABULARY_FOLDERS)]:

@@ -1,4 +1,11 @@
-import { HttpMethod } from './types';
+import { isAxiosError } from 'axios';
+import { ApiError, HttpMethod } from './types';
+
+export function getHttpStatus(error: unknown): number | undefined {
+  if (error instanceof ApiError) return error.status;
+  if (isAxiosError(error)) return error.response?.status;
+  return undefined;
+}
 
 export function registryKey(method: HttpMethod, endpoint: string): string {
   return `${method}:${endpoint}`;
