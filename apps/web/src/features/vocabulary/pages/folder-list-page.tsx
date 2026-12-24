@@ -139,9 +139,9 @@ export function FolderListPage() {
   };
 
   return (
-    <div className="h-full max-h-full flex flex-col lg:flex-row items-stretch gap-7 lg:gap-8 w-full min-h-0">
+    <div className="h-full max-h-full flex flex-col lg:flex-row items-stretch gap-5 lg:gap-8 w-full min-h-0 overflow-y-auto lg:overflow-visible">
       {/* LEFT COLUMN: Independent scroll, Mastery Overview, Notifications, Sentence Practice, Pinned Folder */}
-      <div className="w-full lg:w-[360px] xl:w-[380px] shrink-0 h-full max-h-full min-h-0 overflow-y-auto space-y-4 pr-1.5 scrollbar-thin overscroll-contain pb-10">
+      <div className="w-full lg:w-[360px] xl:w-[380px] shrink-0 lg:h-full lg:max-h-full lg:min-h-0 lg:overflow-y-auto space-y-4 lg:pr-1.5 scrollbar-thin overscroll-contain lg:pb-10">
         {isLoading ? (
           <Skeleton className="h-64 w-full rounded-3xl" />
         ) : (
@@ -192,7 +192,7 @@ export function FolderListPage() {
       </div>
 
       {/* RIGHT COLUMN: Independent scroll, Spaced Repetition Banner, Missed Words, Folder Catalog */}
-      <div className="flex-1 w-full h-full max-h-full min-h-0 overflow-y-auto space-y-5 pr-2 min-w-0 scrollbar-thin overscroll-contain pb-10">
+      <div className="lg:flex-1 w-full lg:h-full lg:max-h-full lg:min-h-0 lg:overflow-y-auto space-y-5 lg:pr-2 min-w-0 scrollbar-thin overscroll-contain pb-10">
         <SpacedRepetitionCard />
 
         <FrequentlyMissedWordsCard

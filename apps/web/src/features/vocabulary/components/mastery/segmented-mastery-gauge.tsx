@@ -41,7 +41,7 @@ export function SegmentedMasteryGauge({
         </span>
       </PlantMasteryRing>
 
-      <span className="text-[11px] font-medium text-muted-foreground text-center line-clamp-1 select-none">
+      <span className="text-[11px] font-medium text-muted-foreground text-center line-clamp-2 select-none">
         {label}
       </span>
     </div>

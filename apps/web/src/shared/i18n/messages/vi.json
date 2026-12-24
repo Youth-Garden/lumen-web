@@ -365,7 +365,8 @@
       "profile": "Hồ sơ",
       "logout": "Đăng xuất",
       "expandSidebar": "Mở rộng thanh bên",
-      "collapseSidebar": "Thu gọn thanh bên"
+      "collapseSidebar": "Thu gọn thanh bên",
+      "navigation": "Điều hướng"
     },
     "Header": {
       "search": "Tìm kiếm...",
@@ -373,7 +374,8 @@
       "searchTooltip": "Tìm kiếm (Ctrl + K)",
       "profile": "Hồ sơ cá nhân",
       "logout": "Đăng xuất",
-      "language": "Ngôn ngữ"
+      "language": "Ngôn ngữ",
+      "openMenu": "Mở menu"
     }
   },
   "Gamification": {
