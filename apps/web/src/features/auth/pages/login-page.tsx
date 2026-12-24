@@ -5,12 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { getSafeCallbackUrl } from '@/features/auth/utils/callback-url.utils';
 import {
   VerifyEmailOtpFormData,
   getVerifyEmailOtpSchema,
 } from '@/features/auth/validations/auth';
 import { authService } from '@/services/auth';
-import { RouteEnum } from '@/shared/constants';
+import { CALLBACK_URL_PARAM } from '@/shared/constants';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
 import {
@@ -52,6 +53,11 @@ export default function LoginPage() {
     },
   );
 
+  function redirectAfterLogin() {
+    router.push(getSafeCallbackUrl(searchParams.get(CALLBACK_URL_PARAM)));
+    router.refresh();
+  }
+
   const handleGoogleLogin = useGoogleLogin({
     prompt: 'select_account',
     onSuccess: async (tokenResponse) => {
@@ -61,9 +67,7 @@ export default function LoginPage() {
         const tokens = res.data;
         setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-        const callbackUrl = searchParams.get('callbackUrl');
-        router.push(callbackUrl || RouteEnum.DASHBOARD);
-        router.refresh();
+        redirectAfterLogin();
       } catch {
         // Handled by CoreService toast
       } finally {
@@ -97,9 +101,7 @@ export default function LoginPage() {
       const tokens = res.data;
       setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-      const callbackUrl = searchParams.get('callbackUrl');
-      router.push(callbackUrl || RouteEnum.DASHBOARD);
-      router.refresh();
+      redirectAfterLogin();
     } catch {
       // Errors handled globally
     } finally {

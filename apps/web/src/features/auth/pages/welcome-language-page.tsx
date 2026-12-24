@@ -1,6 +1,10 @@
 'use client';
 
-import { NATIVE_LANGUAGE_STORAGE_KEY, RouteEnum } from '@/shared/constants';
+import {
+  CALLBACK_URL_PARAM,
+  NATIVE_LANGUAGE_STORAGE_KEY,
+  RouteEnum,
+} from '@/shared/constants';
 import { useRouter } from '@/shared/i18n/routing';
 import { Locale } from '@/shared/types';
 import { useLocalStorage } from '@lumen/hooks';
@@ -9,6 +13,7 @@ import { Icons } from '@lumen/uikit/icons';
 import { cn } from '@lumen/uikit/utils';
 import { cookieHelper } from '@lumen/utils';
 import { useLocale, useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 interface LanguageOption {
@@ -37,6 +42,7 @@ export const WelcomeLanguagePage = () => {
   const currentLocale = useLocale() as Locale;
   const t = useTranslations('Auth.Welcome');
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [storedLanguage, setStoredLanguage] = useLocalStorage<string | null>(
     NATIVE_LANGUAGE_STORAGE_KEY,
@@ -80,7 +86,14 @@ export const WelcomeLanguagePage = () => {
       });
     }
 
-    router.push(RouteEnum.LOGIN, { locale: selectedLanguage });
+    const callbackUrl = searchParams.get(CALLBACK_URL_PARAM);
+    router.push(
+      {
+        pathname: RouteEnum.LOGIN,
+        query: callbackUrl ? { [CALLBACK_URL_PARAM]: callbackUrl } : undefined,
+      },
+      { locale: selectedLanguage },
+    );
   };
 
   return (
