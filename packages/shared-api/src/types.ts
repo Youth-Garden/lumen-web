@@ -2,6 +2,8 @@ import { AxiosRequestConfig } from 'axios';
 
 export interface RequestConfig<T = any> extends AxiosRequestConfig {
   disabledToast?: boolean;
+  /** Error codes that the caller shows itself, so `onError` is not called. */
+  callerHandledCodes?: string[];
   mapperKey?: string;
   mapper?: ResponseMapper<T>;
   pathParams?: Record<string, string | number>;

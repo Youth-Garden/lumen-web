@@ -403,7 +403,8 @@
       "resend": "Gửi lại mã",
       "resendIn": "Gửi lại mã sau {seconds}s",
       "backToEmail": "Dùng email khác",
-      "orContinueWith": "Hoặc tiếp tục với"
+      "orContinueWith": "Hoặc tiếp tục với",
+      "accountLocked": "Tài khoản này đã bị khóa."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -904,8 +905,6 @@
       "fullName": "Họ và tên",
       "phone": "Số điện thoại",
       "avatarUrl": "URL ảnh đại diện",
-      "roleUser": "Người dùng",
-      "roleAdmin": "Quản trị viên",
       "fullNamePlaceholder": "Nhập họ và tên",
       "phonePlaceholder": "+84901234567",
       "avatarUrlPlaceholder": "https://example.com/photo.jpg",

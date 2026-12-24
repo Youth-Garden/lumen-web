@@ -1,7 +1,10 @@
+export enum AuthErrorCode {
+  ACCOUNT_LOCKED = 'AUTH_ACCOUNT_LOCKED',
+}
+
 export interface UserInfo {
   id: string;
   email: string;
-  role: string;
   fullName: string | null;
   avatarUrl: string | null;
   phone: string | null;

@@ -3,7 +3,6 @@ import { AuthTokens, UserInfo } from './auth.types';
 export const userMapper = (raw: any): UserInfo => ({
   id: raw.id,
   email: raw.email,
-  role: raw.role,
   fullName: raw.fullName,
   avatarUrl: raw.avatarUrl,
   phone: raw.phone,

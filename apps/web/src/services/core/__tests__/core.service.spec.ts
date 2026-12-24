@@ -11,7 +11,6 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 const createUser = (id: string): UserInfo => ({
   id,
   email: `${id}@example.com`,
-  role: 'USER',
   fullName: id,
   avatarUrl: null,
   phone: null,

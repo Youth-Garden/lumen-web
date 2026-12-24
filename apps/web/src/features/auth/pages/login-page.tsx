@@ -9,11 +9,12 @@ import {
   VerifyEmailOtpFormData,
   getVerifyEmailOtpSchema,
 } from '@/features/auth/validations/auth';
-import { authService } from '@/services/auth';
+import { AuthErrorCode, authService } from '@/services/auth';
 import { CALLBACK_URL_PARAM } from '@/shared/constants';
 import { getSafeCallbackUrl } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
+import { getApiErrorCode } from '@lumen/shared-api';
 import {
   Button,
   Form,
@@ -41,6 +42,7 @@ export default function LoginPage() {
 
   const [step, setStep] = useState<Step>('email');
   const [isLoading, setIsLoading] = useState(false);
+  const [isAccountLocked, setIsAccountLocked] = useState(false);
   const { secondsRemaining, start: startResendTimer } = useCountdown({
     initialSeconds: 30,
     autoStart: false,
@@ -58,18 +60,24 @@ export default function LoginPage() {
     router.refresh();
   }
 
+  function handleSignInError(error: unknown) {
+    // CoreService already reports every other error.
+    setIsAccountLocked(getApiErrorCode(error) === AuthErrorCode.ACCOUNT_LOCKED);
+  }
+
   const handleGoogleLogin = useGoogleLogin({
     prompt: 'select_account',
     onSuccess: async (tokenResponse) => {
       try {
         setIsLoading(true);
+        setIsAccountLocked(false);
         const res = await authService.googleLogin(tokenResponse.access_token);
         const tokens = res.data;
         setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
         redirectAfterLogin();
-      } catch {
-        // Handled by CoreService toast
+      } catch (error) {
+        handleSignInError(error);
       } finally {
         setIsLoading(false);
       }
@@ -95,6 +103,7 @@ export default function LoginPage() {
   async function onVerify(data: VerifyEmailOtpFormData) {
     try {
       setIsLoading(true);
+      setIsAccountLocked(false);
       const [res] = await Promise.all([
         authService.verifyEmailOtp({ email: data.email, otp: data.otp }),
         new Promise((resolve) => setTimeout(resolve, 500)),
@@ -104,8 +113,8 @@ export default function LoginPage() {
       setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
       redirectAfterLogin();
-    } catch {
-      // Errors handled globally
+    } catch (error) {
+      handleSignInError(error);
     } finally {
       setIsLoading(false);
     }
@@ -131,6 +140,12 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
+
+      {isAccountLocked && (
+        <p role="alert" className="text-center text-sm text-destructive">
+          {t('accountLocked')}
+        </p>
+      )}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onVerify)} className="space-y-4">
@@ -221,7 +236,10 @@ export default function LoginPage() {
                 variant="ghost"
                 className="w-full"
                 disabled={isLoading}
-                onClick={() => setStep('email')}
+                onClick={() => {
+                  setIsAccountLocked(false);
+                  setStep('email');
+                }}
               >
                 {t('backToEmail')}
               </Button>

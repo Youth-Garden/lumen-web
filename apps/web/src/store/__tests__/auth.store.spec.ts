@@ -8,7 +8,6 @@ import { useAuthStore } from '../auth.store';
 const mockUser: UserInfo = {
   id: 'u1',
   email: 'user@test.com',
-  role: 'USER',
   fullName: 'Old Name',
   avatarUrl: null,
   phone: null,

@@ -403,7 +403,8 @@
       "resend": "Resend code",
       "resendIn": "Resend code in {seconds}s",
       "backToEmail": "Use a different email",
-      "orContinueWith": "Or continue with"
+      "orContinueWith": "Or continue with",
+      "accountLocked": "This account is locked."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -904,8 +905,6 @@
       "fullName": "Full Name",
       "phone": "Phone Number",
       "avatarUrl": "Avatar URL",
-      "roleUser": "User",
-      "roleAdmin": "Administrator",
       "fullNamePlaceholder": "Enter your full name",
       "phonePlaceholder": "+84901234567",
       "avatarUrlPlaceholder": "https://example.com/photo.jpg",

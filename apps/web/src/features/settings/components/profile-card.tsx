@@ -69,11 +69,6 @@ export function ProfileCard({ user }: ProfileCardProps) {
             {user?.phone && (
               <p className="text-sm text-muted-foreground">{user.phone}</p>
             )}
-            <p className="text-xs text-muted-foreground">
-              {user?.role?.toUpperCase() === 'ADMIN'
-                ? t('profile.roleAdmin')
-                : t('profile.roleUser')}
-            </p>
           </div>
         </div>
 
