@@ -915,7 +915,15 @@
       "description": "Protect your study streak from breaking when you miss a study day.",
       "available": "available",
       "dailyRewardHint": "Completing study activities each day rewards 1 streak freeze (up to 5 max).",
-      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day."
+      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day.",
+      "balance": "You have {points, number} XP",
+      "buyHint": "Get 1 more freeze for days you cannot study.",
+      "buy": "Buy for {cost, number} XP",
+      "buySuccess": "You bought 1 streak freeze.",
+      "notEnoughXp": "You need {missing, number} more XP to buy a freeze.",
+      "limitReached": "You already have the maximum of {max} freezes.",
+      "loadFailed": "Could not load your XP balance.",
+      "retry": "Try again"
     },
     "tabs": {
       "profile": "Profile",

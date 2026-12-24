@@ -915,7 +915,15 @@
       "description": "Bảo vệ chuỗi ngày học của bạn không bị mất khi lỡ quên hoặc không kịp học.",
       "available": "lượt khả dụng",
       "dailyRewardHint": "Mỗi ngày hoàn thành bài học, bạn sẽ nhận được 1 lượt đóng băng (tối đa 5 lượt).",
-      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày."
+      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày.",
+      "balance": "Bạn có {points, number} XP",
+      "buyHint": "Thêm 1 lượt đóng băng cho ngày bạn không học được.",
+      "buy": "Mua với {cost, number} XP",
+      "buySuccess": "Bạn đã mua 1 lượt đóng băng.",
+      "notEnoughXp": "Bạn cần thêm {missing, number} XP để mua lượt đóng băng.",
+      "limitReached": "Bạn đã có tối đa {max} lượt đóng băng.",
+      "loadFailed": "Không tải được số XP của bạn.",
+      "retry": "Thử lại"
     },
     "tabs": {
       "profile": "Hồ sơ",
