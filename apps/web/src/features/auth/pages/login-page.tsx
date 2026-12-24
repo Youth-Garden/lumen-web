@@ -5,13 +5,13 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
-import { getSafeCallbackUrl } from '@/features/auth/utils/callback-url.utils';
 import {
   VerifyEmailOtpFormData,
   getVerifyEmailOtpSchema,
 } from '@/features/auth/validations/auth';
 import { authService } from '@/services/auth';
 import { CALLBACK_URL_PARAM } from '@/shared/constants';
+import { getSafeCallbackUrl } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
 import {

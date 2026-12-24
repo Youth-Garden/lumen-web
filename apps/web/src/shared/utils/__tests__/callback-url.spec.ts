@@ -1,6 +1,11 @@
 import { RouteEnum } from '@/shared/constants';
 import { describe, expect, it } from 'vitest';
-import { getSafeCallbackUrl } from '../callback-url.utils';
+import { Locale } from '../../types/i18n';
+import {
+  getLocalizedCallbackUrl,
+  getLoginUrl,
+  getSafeCallbackUrl,
+} from '../callback-url';
 
 describe('getSafeCallbackUrl', () => {
   it.each([
@@ -11,6 +16,7 @@ describe('getSafeCallbackUrl', () => {
     '/vocabulary/folders/1/topics/Food%20%2F%20Drink',
     '/vocabulary/folders/1/topics/%C4%90%E1%BB%93%20%C4%83n',
     '/settings#audio',
+    '/login-help',
   ])('should keep %s when it is a path inside the app', (callbackUrl) => {
     expect(getSafeCallbackUrl(callbackUrl)).toBe(callbackUrl);
   });
@@ -48,7 +54,31 @@ describe('getSafeCallbackUrl', () => {
     '/%252Fevil.com%',
     '/vi/%2Fevil.com',
     '/%2e%2F%2Fevil.com',
+    '/login',
+    '/en/login?callbackUrl=/settings',
+    '/vi/welcome',
+    '/%6Cogin',
   ])('should fall back to the dashboard when given %j', (callbackUrl) => {
     expect(getSafeCallbackUrl(callbackUrl)).toBe(RouteEnum.DASHBOARD);
+  });
+});
+
+describe('getLocalizedCallbackUrl', () => {
+  it.each([
+    ['/vi/vocabulary/due?x=1', Locale.EN, '/en/vocabulary/due?x=1'],
+    ['/vocabulary/due?x=1', Locale.EN, '/en/vocabulary/due?x=1'],
+    ['/en/settings#audio', Locale.VI, '/vi/settings#audio'],
+    ['/vietnam', Locale.VI, '/vi/vietnam'],
+    ['//evil.com', Locale.EN, '/en/'],
+  ])('should turn %s into the %s page', (callbackUrl, locale, expected) => {
+    expect(getLocalizedCallbackUrl(callbackUrl, locale)).toBe(expected);
+  });
+});
+
+describe('getLoginUrl', () => {
+  it('should escape the query of the return address', () => {
+    expect(getLoginUrl('/vocabulary/due?x=1&y=2')).toBe(
+      '/login?callbackUrl=%2Fvocabulary%2Fdue%3Fx%3D1%26y%3D2',
+    );
   });
 });

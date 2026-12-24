@@ -4,10 +4,10 @@ import {
   CALLBACK_URL_PARAM,
   JWT_ACCESS_TOKEN_KEY,
   NATIVE_LANGUAGE_STORAGE_KEY,
-  PUBLIC_ROUTES,
   RouteEnum,
 } from './shared/constants';
 import { routing } from './shared/i18n/routing';
+import { isPublicPath, stripLocale } from './shared/utils/callback-url';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -16,17 +16,9 @@ export default function proxy(req: NextRequest) {
   const nativeLanguage = req.cookies.get(NATIVE_LANGUAGE_STORAGE_KEY)?.value;
   const path = req.nextUrl.pathname;
 
-  let normalizedPath = path;
-  for (const locale of routing.locales) {
-    if (path.startsWith(`/${locale}/`) || path === `/${locale}`) {
-      normalizedPath = path.substring(locale.length + 1) || '/';
-      break;
-    }
-  }
+  const normalizedPath = stripLocale(path);
 
-  const isPublic = PUBLIC_ROUTES.some((route) =>
-    normalizedPath.startsWith(route),
-  );
+  const isPublic = isPublicPath(path);
   const callbackUrl = isPublic
     ? req.nextUrl.searchParams.get(CALLBACK_URL_PARAM)
     : `${path}${req.nextUrl.search}`;

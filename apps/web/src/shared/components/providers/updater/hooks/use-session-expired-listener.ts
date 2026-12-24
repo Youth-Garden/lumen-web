@@ -1,6 +1,6 @@
 'use client';
 
-import { RouteEnum } from '@/shared/constants';
+import { getLoginUrl, isPublicPath } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -19,7 +19,11 @@ export function useSessionExpiredListener() {
     if (isSessionExpired) {
       resetSessionExpired();
       toast.error(t('sessionExpired'), { id: 'session-expired' });
-      router.replace(RouteEnum.LOGIN);
+
+      const { pathname, search } = window.location;
+      if (!isPublicPath(pathname)) {
+        router.replace(getLoginUrl(`${pathname}${search}`));
+      }
     }
   }, [isSessionExpired, resetSessionExpired, router, t]);
 }

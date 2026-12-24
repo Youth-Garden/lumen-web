@@ -7,6 +7,7 @@ import {
 } from '@/shared/constants';
 import { useRouter } from '@/shared/i18n/routing';
 import { Locale } from '@/shared/types';
+import { getLocalizedCallbackUrl } from '@/shared/utils';
 import { useLocalStorage } from '@lumen/hooks';
 import { Button, Logo } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
@@ -90,7 +91,14 @@ export const WelcomeLanguagePage = () => {
     router.push(
       {
         pathname: RouteEnum.LOGIN,
-        query: callbackUrl ? { [CALLBACK_URL_PARAM]: callbackUrl } : undefined,
+        query: callbackUrl
+          ? {
+              [CALLBACK_URL_PARAM]: getLocalizedCallbackUrl(
+                callbackUrl,
+                selectedLanguage,
+              ),
+            }
+          : undefined,
       },
       { locale: selectedLanguage },
     );
