@@ -241,7 +241,6 @@
       "allCaughtUp": "You've reviewed all due cards for today!",
       "masteredWordsRate": "Deep Retention Rate",
       "noWordsLearnedYet": "No vocabulary learned yet",
-      "reminderTitle": "Study Reminders",
       "startReviewNow": "Start Review Now",
       "exploreNewWords": "Explore New Words",
       "recentFoldersTitle": "Active Study Decks",
@@ -655,9 +654,6 @@
       "comingSoonBadge": "Coming Soon",
       "sentencePracticeDesc": "{used}/{total} words have been applied in practical sentence examples",
       "sentencePracticeAction": "Write Sentences",
-      "notificationPromptDesc": "Enable notifications so Lumen can remind you to review words at the optimal memory moment!",
-      "notificationEnabled": "Notifications enabled",
-      "notificationEnableAction": "Enable notifications",
       "learnedCountSummary": "{learned}/{total} learned",
       "dueCountSummary": "{count} due",
       "backToFolders": "Back to folders",
@@ -707,7 +703,7 @@
       "step3Title": "Lesson completed → Step 1: Learning (1/5)",
       "step3Desc": "Upon completing the lesson, the flower blooms and enters the memory garden.",
       "stage2Title": "Worried about forgetting after learning? Don't worry!",
-      "stage2Desc": "Lumen uses Spaced Repetition algorithms to automatically remind you of words when they need practice.",
+      "stage2Desc": "Lumen uses Spaced Repetition algorithms to bring words back when they need practice.",
       "waterPlantTitle": "Water your plant by tapping the Practice button",
       "waterPlantDesc": "When review is due, the flower wilts. Tap Practice to water the flower, revive it, and level up your memory!",
       "stage3Title": "2. 5 Memory Levels during Word Reviews",
@@ -887,7 +883,15 @@
       "description": "Protect your study streak from breaking when you miss a study day.",
       "available": "available",
       "dailyRewardHint": "Completing study activities each day rewards 1 streak freeze (up to 5 max).",
-      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day."
+      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day.",
+      "balance": "You have {points, number} XP",
+      "buyHint": "Get 1 more freeze for days you cannot study.",
+      "buy": "Buy for {cost, number} XP",
+      "buySuccess": "You bought 1 streak freeze.",
+      "notEnoughXp": "You need {missing, number} more XP to buy a freeze.",
+      "limitReached": "You already have the maximum of {max} freezes.",
+      "loadFailed": "Could not load your XP balance.",
+      "retry": "Try again"
     },
     "tabs": {
       "profile": "Profile",
@@ -1029,5 +1033,44 @@
     "statusModerate": "Moderate",
     "statusPractice": "Critical Focus",
     "drillCompleted": "Drill completed!"
+  },
+  "Metadata": {
+    "description": "Learn English vocabulary and remember it for the long term.",
+    "overview": {
+      "title": "Overview",
+      "description": "Track your daily learning progress, reviews, and vocabulary mastery."
+    },
+    "vocabulary": {
+      "title": "Vocabulary",
+      "description": "Explore folders, organize words, and practice them."
+    },
+    "dueWords": {
+      "title": "Words to review",
+      "description": "Review the words that are due today."
+    },
+    "folders": {
+      "title": "Select a folder",
+      "description": "Explore system folders or create your own."
+    },
+    "folderDetail": {
+      "title": "Folder details",
+      "description": "Browse the words in this folder and practice them."
+    },
+    "topicDetail": {
+      "title": "Topic words",
+      "description": "Learn and review the words in this topic."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your profile, appearance, language, and study goals."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in to your Lumen account."
+    },
+    "welcome": {
+      "title": "Welcome",
+      "description": "Choose your language to start learning with Lumen."
+    }
   }
 }

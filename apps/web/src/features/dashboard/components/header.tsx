@@ -108,7 +108,6 @@ export function Header() {
             <Avatar className="h-8 w-8 shadow-xs after:border-none">
               <AvatarImage
                 src={user?.avatarUrl}
-                seed={user?.email}
                 alt={user?.fullName || user?.email || 'User'}
               />
               <AvatarFallback className="text-xs">

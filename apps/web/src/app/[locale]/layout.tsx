@@ -1,6 +1,5 @@
 import { Providers } from '@/shared/components/providers';
-import { DEFAULT_ROOT_METADATA } from '@/shared/constants';
-import type { Metadata } from 'next';
+import { getRootMetadata } from '@/shared/i18n/metadata';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { Be_Vietnam_Pro } from 'next/font/google';
@@ -14,7 +13,7 @@ const beVietnamPro = Be_Vietnam_Pro({
   display: 'swap',
 });
 
-export const metadata: Metadata = DEFAULT_ROOT_METADATA;
+export const generateMetadata = getRootMetadata;
 
 export default async function RootLayout({
   children,

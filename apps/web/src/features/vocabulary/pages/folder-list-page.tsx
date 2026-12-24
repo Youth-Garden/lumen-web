@@ -12,7 +12,6 @@ import { StudySessionMode } from '@/features/study/types/study.types';
 import { CurrentLearningFolderCard } from '@/features/vocabulary/components/cards/current-learning-folder-card';
 import { FolderCatalogSection } from '@/features/vocabulary/components/cards/folder-catalog-section';
 import { FrequentlyMissedWordsCard } from '@/features/vocabulary/components/cards/frequently-missed-words-card';
-import { NotificationPromptCard } from '@/features/vocabulary/components/cards/notification-prompt-card';
 import { SentencePracticeCard } from '@/features/vocabulary/components/cards/sentence-practice-card';
 import { SpacedRepetitionCard } from '@/features/vocabulary/components/cards/spaced-repetition-card';
 import { CreateFolderDialog } from '@/features/vocabulary/components/dialogs/create-folder-dialog';
@@ -159,8 +158,6 @@ export function FolderListPage() {
             onFlashcards={handleGlobalFlashcards}
           />
         )}
-
-        <NotificationPromptCard />
 
         <SentencePracticeCard
           usedCount={0}

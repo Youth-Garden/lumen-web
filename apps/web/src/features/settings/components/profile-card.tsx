@@ -55,7 +55,6 @@ export function ProfileCard({ user }: ProfileCardProps) {
           <Avatar className="h-16 w-16">
             <AvatarImage
               src={user?.avatarUrl}
-              seed={user?.email}
               alt={user?.fullName ?? 'Avatar'}
             />
             <AvatarFallback className="text-xl font-bold bg-primary/10 text-primary">

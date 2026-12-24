@@ -10,7 +10,8 @@ import {
   getVerifyEmailOtpSchema,
 } from '@/features/auth/validations/auth';
 import { authService } from '@/services/auth';
-import { RouteEnum } from '@/shared/constants';
+import { CALLBACK_URL_PARAM } from '@/shared/constants';
+import { getSafeCallbackUrl } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
 import {
@@ -52,6 +53,11 @@ export default function LoginPage() {
     },
   );
 
+  function redirectAfterLogin() {
+    router.push(getSafeCallbackUrl(searchParams.get(CALLBACK_URL_PARAM)));
+    router.refresh();
+  }
+
   const handleGoogleLogin = useGoogleLogin({
     prompt: 'select_account',
     onSuccess: async (tokenResponse) => {
@@ -61,9 +67,7 @@ export default function LoginPage() {
         const tokens = res.data;
         setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-        const callbackUrl = searchParams.get('callbackUrl');
-        router.push(callbackUrl || RouteEnum.DASHBOARD);
-        router.refresh();
+        redirectAfterLogin();
       } catch {
         // Handled by CoreService toast
       } finally {
@@ -81,6 +85,8 @@ export default function LoginPage() {
       setStep('otp');
       toast.success(t('otpSent'));
       startResendTimer();
+    } catch {
+      // Handled by CoreService toast
     } finally {
       setIsLoading(false);
     }
@@ -97,9 +103,7 @@ export default function LoginPage() {
       const tokens = res.data;
       setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-      const callbackUrl = searchParams.get('callbackUrl');
-      router.push(callbackUrl || RouteEnum.DASHBOARD);
-      router.refresh();
+      redirectAfterLogin();
     } catch {
       // Errors handled globally
     } finally {
@@ -109,9 +113,13 @@ export default function LoginPage() {
 
   async function handleResend() {
     if (secondsRemaining > 0) return;
-    await authService.sendEmailOtp({ email: form.getValues('email') });
-    toast.success(t('otpSent'));
-    startResendTimer();
+    try {
+      await authService.sendEmailOtp({ email: form.getValues('email') });
+      toast.success(t('otpSent'));
+      startResendTimer();
+    } catch {
+      // Handled by CoreService toast
+    }
   }
 
   return (

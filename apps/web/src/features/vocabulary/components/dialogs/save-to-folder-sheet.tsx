@@ -160,7 +160,7 @@ export function SaveToFolderSheet({
                             alt={folderName}
                             fill
                             sizes="44px"
-                            className="object-cover"
+                            className="object-cover object-right"
                           />
                         </div>
                         <div className="truncate">

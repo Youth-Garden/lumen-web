@@ -1,6 +1,7 @@
 import { OverviewPage } from '@/features/dashboard/pages/overview-page';
-import { RouteEnum, getRouteMetadata } from '@/shared/constants';
+import { RouteEnum } from '@/shared/constants';
+import { createRouteMetadata } from '@/shared/i18n/metadata';
 
-export const metadata = getRouteMetadata(RouteEnum.DASHBOARD);
+export const generateMetadata = createRouteMetadata(RouteEnum.DASHBOARD);
 
 export default OverviewPage;

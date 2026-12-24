@@ -1,6 +1,7 @@
 import WelcomeLanguagePage from '@/features/auth/pages/welcome-language-page';
-import { RouteEnum, getRouteMetadata } from '@/shared/constants';
+import { RouteEnum } from '@/shared/constants';
+import { createRouteMetadata } from '@/shared/i18n/metadata';
 
-export const metadata = getRouteMetadata(RouteEnum.WELCOME);
+export const generateMetadata = createRouteMetadata(RouteEnum.WELCOME);
 
 export default WelcomeLanguagePage;

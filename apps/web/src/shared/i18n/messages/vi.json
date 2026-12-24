@@ -241,7 +241,6 @@
       "allCaughtUp": "Bạn đã hoàn thành tất cả thẻ cần ôn hôm nay!",
       "masteredWordsRate": "Tỉ lệ nhớ sâu",
       "noWordsLearnedYet": "Chưa có từ vựng nào",
-      "reminderTitle": "Lịch nhắc ôn tập",
       "startReviewNow": "Bắt đầu ôn tập ngay",
       "exploreNewWords": "Khám phá từ mới",
       "recentFoldersTitle": "Thư mục đang học",
@@ -655,9 +654,6 @@
       "comingSoonBadge": "Sắp ra mắt",
       "sentencePracticeDesc": "{used}/{total} từ vựng đã được ứng dụng trong mẫu câu thực tế",
       "sentencePracticeAction": "Luyện viết câu",
-      "notificationPromptDesc": "Bật thông báo để Lumen nhắc nhở bạn ôn tập từ vựng đúng thời điểm vàng ghi nhớ!",
-      "notificationEnabled": "Đã bật thông báo",
-      "notificationEnableAction": "Bật thông báo",
       "learnedCountSummary": "{learned}/{total} đã học",
       "dueCountSummary": "{count} cần ôn",
       "backToFolders": "Quay lại danh mục thư mục",
@@ -707,7 +703,7 @@
       "step3Title": "Từ đã học xong → Đạt nấc 1: Mới học (1/5)",
       "step3Desc": "Khi hoàn thành bài học, hoa nở và từ vựng chính thức bước vào nấc đầu tiên của khu vườn ghi nhớ.",
       "stage2Title": "Bạn học xong mà sợ quên? Đừng lo!",
-      "stage2Desc": "Lumen sử dụng phương pháp Lặp lại Ngắt Quãng (Spaced Repetition) và các thuật toán thông minh để tự động nhắc lại những từ bạn cần luyện tập.",
+      "stage2Desc": "Lumen sử dụng phương pháp Lặp lại Ngắt Quãng (Spaced Repetition) và các thuật toán thông minh để đưa từ trở lại phiên học đúng lúc bạn cần luyện tập.",
       "waterPlantTitle": "Tưới nước cho cây bằng cách nhấn nút Luyện tập",
       "waterPlantDesc": "Khi đến hạn ôn tập, hoa sẽ ở trạng thái héo. Nhấn Luyện tập để tưới nước giúp hoa hồi sinh và thăng cấp ghi nhớ!",
       "stage3Title": "2. 5 Cấp độ ghi nhớ khi Ôn lại từ đã học",
@@ -887,7 +883,15 @@
       "description": "Bảo vệ chuỗi ngày học của bạn không bị mất khi lỡ quên hoặc không kịp học.",
       "available": "lượt khả dụng",
       "dailyRewardHint": "Mỗi ngày hoàn thành bài học, bạn sẽ nhận được 1 lượt đóng băng (tối đa 5 lượt).",
-      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày."
+      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày.",
+      "balance": "Bạn có {points, number} XP",
+      "buyHint": "Thêm 1 lượt đóng băng cho ngày bạn không học được.",
+      "buy": "Mua với {cost, number} XP",
+      "buySuccess": "Bạn đã mua 1 lượt đóng băng.",
+      "notEnoughXp": "Bạn cần thêm {missing, number} XP để mua lượt đóng băng.",
+      "limitReached": "Bạn đã có tối đa {max} lượt đóng băng.",
+      "loadFailed": "Không tải được số XP của bạn.",
+      "retry": "Thử lại"
     },
     "tabs": {
       "profile": "Hồ sơ",
@@ -1029,5 +1033,44 @@
     "statusModerate": "Ká",
     "statusPractice": "Cần tập trung",
     "drillCompleted": "Hoàn thành bài luyện tập!"
+  },
+  "Metadata": {
+    "description": "Học từ vựng tiếng Anh và ghi nhớ lâu dài.",
+    "overview": {
+      "title": "Tổng quan",
+      "description": "Theo dõi tiến độ học, ôn tập và mức độ ghi nhớ từ vựng mỗi ngày."
+    },
+    "vocabulary": {
+      "title": "Từ vựng",
+      "description": "Khám phá thư mục, sắp xếp từ và luyện tập."
+    },
+    "dueWords": {
+      "title": "Từ cần ôn",
+      "description": "Ôn các từ đến hạn hôm nay."
+    },
+    "folders": {
+      "title": "Chọn thư mục",
+      "description": "Khám phá thư mục có sẵn hoặc tạo thư mục của bạn."
+    },
+    "folderDetail": {
+      "title": "Chi tiết thư mục",
+      "description": "Xem và luyện tập các từ trong thư mục này."
+    },
+    "topicDetail": {
+      "title": "Từ trong chủ đề",
+      "description": "Học và ôn các từ trong chủ đề này."
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "description": "Quản lý hồ sơ, giao diện, ngôn ngữ và mục tiêu học tập."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập vào tài khoản Lumen."
+    },
+    "welcome": {
+      "title": "Chào mừng",
+      "description": "Chọn ngôn ngữ để bắt đầu học cùng Lumen."
+    }
   }
 }
