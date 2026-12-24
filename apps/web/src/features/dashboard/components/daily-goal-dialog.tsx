@@ -13,7 +13,7 @@ import {
   IconButton,
   Input,
 } from '@lumen/uikit/components';
-import { Icons } from '@lumen/uikit/icons';
+import { Icons, type IconName } from '@lumen/uikit/icons';
 import { PortalProps } from '@lumen/uikit/portal';
 import { cn } from '@lumen/uikit/utils';
 import { useTranslations } from 'next-intl';
@@ -32,7 +32,7 @@ interface GoalTierConfig {
     | 'goalStandardDesc'
     | 'goalAcceleratedDesc'
     | 'goalIntensiveDesc';
-  iconName: string;
+  iconName: IconName;
   isPopular?: boolean;
 }
 
