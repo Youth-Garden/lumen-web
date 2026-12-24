@@ -7,6 +7,7 @@ import {
 } from '@testing-library/react';
 import { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { NextIntlClientProvider } from 'next-intl';
+import type { PropsWithChildren } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { authService } from '@/services/auth';
@@ -28,6 +29,7 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
 vi.mock('@react-oauth/google', () => ({
+  GoogleOAuthProvider: ({ children }: PropsWithChildren) => children,
   useGoogleLogin:
     ({ onSuccess }: { onSuccess: (response: object) => void }) =>
     () =>

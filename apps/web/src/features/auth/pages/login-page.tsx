@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { GoogleLoginButton } from '@/features/auth/components/google-login-button';
 import {
   VerifyEmailOtpFormData,
   getVerifyEmailOtpSchema,
@@ -27,9 +28,6 @@ import {
   Logo,
   useZodForm,
 } from '@lumen/uikit/components';
-
-import { Icons } from '@lumen/uikit/icons';
-import { useGoogleLogin } from '@react-oauth/google';
 
 type Step = 'email' | 'otp';
 
@@ -65,24 +63,21 @@ export default function LoginPage() {
     setIsAccountLocked(getApiErrorCode(error) === AuthErrorCode.ACCOUNT_LOCKED);
   }
 
-  const handleGoogleLogin = useGoogleLogin({
-    prompt: 'select_account',
-    onSuccess: async (tokenResponse) => {
-      try {
-        setIsLoading(true);
-        setIsAccountLocked(false);
-        const res = await authService.googleLogin(tokenResponse.access_token);
-        const tokens = res.data;
-        setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
+  async function handleGoogleLogin(accessToken: string) {
+    try {
+      setIsLoading(true);
+      setIsAccountLocked(false);
+      const res = await authService.googleLogin(accessToken);
+      const tokens = res.data;
+      setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-        redirectAfterLogin();
-      } catch (error) {
-        handleSignInError(error);
-      } finally {
-        setIsLoading(false);
-      }
-    },
-  });
+      redirectAfterLogin();
+    } catch (error) {
+      handleSignInError(error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   async function handleSendOtp() {
     const valid = await form.trigger('email');
@@ -259,16 +254,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <Button
-        variant="outline"
-        type="button"
-        disabled={isLoading}
-        className="w-full"
-        onClick={() => handleGoogleLogin()}
-      >
-        <Icons name="google" className="h-4 w-4" />
-        Google
-      </Button>
+      <GoogleLoginButton disabled={isLoading} onSuccess={handleGoogleLogin} />
     </div>
   );
 }
