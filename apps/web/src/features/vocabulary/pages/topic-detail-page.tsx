@@ -184,6 +184,7 @@ export function TopicDetailPage() {
     <div className="w-full py-2 pb-36">
       <TopicWordsList
         words={words}
+        canRemoveWords={folderDetail?.isSystem === false}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         onFetchNextPage={fetchNextPage}

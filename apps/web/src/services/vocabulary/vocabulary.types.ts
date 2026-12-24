@@ -87,6 +87,11 @@ export interface CreateFolderPayload {
   description?: string;
 }
 
+export interface UpdateFolderPayload {
+  name?: string;
+  description?: string | null;
+}
+
 export interface CreateFlashcardPayload {
   folderId: string;
   wordId: string;

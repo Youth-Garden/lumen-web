@@ -27,7 +27,6 @@ describe('AuthService.updateProfile', () => {
         data: {
           id: 'user-1',
           email: 'lan@example.com',
-          role: 'USER',
           fullName: 'Lan',
           avatarUrl: null,
           phone: '+84901234567',
@@ -54,7 +53,6 @@ describe('AuthService.updateProfile', () => {
     expect(response.data).toEqual({
       id: 'user-1',
       email: 'lan@example.com',
-      role: 'USER',
       fullName: 'Lan',
       avatarUrl: null,
       phone: '+84901234567',

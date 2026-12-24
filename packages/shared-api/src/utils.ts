@@ -7,6 +7,10 @@ export function getHttpStatus(error: unknown): number | undefined {
   return undefined;
 }
 
+export function getApiErrorCode(error: unknown): string | undefined {
+  return error instanceof ApiError ? error.response.data?.code : undefined;
+}
+
 export function getInvalidFields(error: unknown): string[] {
   if (!(error instanceof ApiError)) return [];
   const { errors }: Partial<BaseResponse<unknown>> = error.response.data ?? {};

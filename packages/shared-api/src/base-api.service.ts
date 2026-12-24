@@ -183,7 +183,10 @@ export abstract class BaseApiService {
           `API Error: ${describeRequest(method, url)} ${error.response.status} ${errorData?.code ?? 'UNKNOWN'}: ${message}`,
         );
 
-        if (this.config.onError) {
+        const isCallerHandled = config.callerHandledCodes?.includes(
+          errorData?.code ?? '',
+        );
+        if (this.config.onError && !isCallerHandled) {
           this.config.onError(errors, message);
         }
 

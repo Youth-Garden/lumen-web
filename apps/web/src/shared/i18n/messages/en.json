@@ -403,7 +403,8 @@
       "resend": "Resend code",
       "resendIn": "Resend code in {seconds}s",
       "backToEmail": "Use a different email",
-      "orContinueWith": "Or continue with"
+      "orContinueWith": "Or continue with",
+      "accountLocked": "This account is locked."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -569,6 +570,19 @@
       "createFolderDescription": "Create a new folder to organize your flashcards.",
       "createSuccess": "Folder created successfully",
       "createError": "Failed to create folder",
+      "editFolder": "Edit Folder",
+      "updateSuccess": "Folder saved.",
+      "addWords": "Add words",
+      "removeWord": "Remove from folder",
+      "removeWordDesc": "\"{term}\" will leave this folder. The word stays in the Lumen library.",
+      "removeWordConfirm": "Remove",
+      "removeWordSuccess": "Removed \"{term}\" from the folder.",
+      "validation": {
+        "nameRequired": "Enter a folder name.",
+        "nameTooLong": "The name can have at most {max} characters.",
+        "descriptionTooLong": "The description can have at most {max} characters.",
+        "rejected": "This value was not accepted. Check it and try again."
+      },
       "deleteFolder": "Delete Folder",
       "folderActions": "Folder options",
       "confirmDeleteFolderTitle": "Delete Folder",
@@ -904,8 +918,6 @@
       "fullName": "Full Name",
       "phone": "Phone Number",
       "avatarUrl": "Avatar URL",
-      "roleUser": "User",
-      "roleAdmin": "Administrator",
       "fullNamePlaceholder": "Enter your full name",
       "phonePlaceholder": "+84901234567",
       "avatarUrlPlaceholder": "https://example.com/photo.jpg",

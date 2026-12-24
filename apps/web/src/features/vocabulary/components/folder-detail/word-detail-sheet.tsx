@@ -21,6 +21,10 @@ import { useReviewFlashcard } from '@/features/study/hooks';
 import type { ReviewedProgress } from '@/features/study/types/study.types';
 import { getReviewedProgress } from '@/features/study/utils/review-cache.utils';
 import {
+  ConfirmRemoveWordDialog,
+  type ConfirmRemoveWordData,
+} from '@/features/vocabulary/components/dialogs/confirm-remove-word-dialog';
+import {
   SaveToFolderSheet,
   type SaveToFolderData,
 } from '@/features/vocabulary/components/dialogs/save-to-folder-sheet';
@@ -39,16 +43,24 @@ import { WordPronunciationButtons } from './word-pronunciation-buttons';
 
 const HTTP_NOT_FOUND = 404;
 
+export interface WordDetailData extends VocabularyWord {
+  /** The word was opened from a folder that the learner can edit. */
+  isRemovable?: boolean;
+}
+
 export function WordDetailSheet({
   isOpen,
   onDismiss,
   data: initialWord,
-}: PortalProps<VocabularyWord>) {
+}: PortalProps<WordDetailData>) {
   const t = useTranslations('Vocabulary.Folders');
   const { mutate: reviewFlashcard, isPending } = useReviewFlashcard();
   const [presentSaveToFolder] = usePortal<SaveToFolderData>(SaveToFolderSheet);
+  const [presentRemoveWord] = usePortal<ConfirmRemoveWordData>(
+    ConfirmRemoveWordDialog,
+  );
 
-  const [historyStack, setHistoryStack] = useState<VocabularyWord[]>([]);
+  const [historyStack, setHistoryStack] = useState<WordDetailData[]>([]);
   const [reviewedProgress, setReviewedProgress] = useState<
     Record<string, ReviewedProgress | undefined>
   >({});
@@ -163,6 +175,22 @@ export function WordDetailSheet({
               >
                 <Icons name="folder-plus" className="h-4 w-4" />
               </IconButton>
+              {activeWord?.isRemovable && flashcardId && (
+                <IconButton
+                  type="button"
+                  className="shrink-0"
+                  onClick={() =>
+                    presentRemoveWord({
+                      flashcardId,
+                      term: activeWord.term,
+                      onSuccess: onDismiss,
+                    })
+                  }
+                  title={t('removeWord')}
+                >
+                  <Icons name="trash-2" className="h-4 w-4" />
+                </IconButton>
+              )}
               <SheetClose />
             </div>
           </div>

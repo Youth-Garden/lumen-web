@@ -1,4 +1,4 @@
-import type { UserInfo } from '@/services/auth';
+import { TimeZoneMode, type UserInfo } from '@/services/auth';
 import {
   AxiosError,
   type AxiosAdapter,
@@ -11,11 +11,12 @@ vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 const createUser = (id: string): UserInfo => ({
   id,
   email: `${id}@example.com`,
-  role: 'USER',
   fullName: id,
   avatarUrl: null,
   phone: null,
   createdAt: '2026-01-01T00:00:00.000Z',
+  timeZone: 'Asia/Ho_Chi_Minh',
+  timeZoneMode: TimeZoneMode.AUTO,
 });
 
 class FakeServer {

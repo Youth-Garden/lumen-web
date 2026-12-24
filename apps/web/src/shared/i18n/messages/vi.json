@@ -403,7 +403,8 @@
       "resend": "Gửi lại mã",
       "resendIn": "Gửi lại mã sau {seconds}s",
       "backToEmail": "Dùng email khác",
-      "orContinueWith": "Hoặc tiếp tục với"
+      "orContinueWith": "Hoặc tiếp tục với",
+      "accountLocked": "Tài khoản này đã bị khóa."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -569,6 +570,19 @@
       "createFolderDescription": "Tạo một thư mục mới để sắp xếp từ vựng của bạn.",
       "createSuccess": "Tạo thư mục thành công",
       "createError": "Tạo thư mục thất bại",
+      "editFolder": "Sửa thư mục",
+      "updateSuccess": "Đã lưu thư mục.",
+      "addWords": "Thêm từ vựng",
+      "removeWord": "Bỏ khỏi thư mục",
+      "removeWordDesc": "\"{term}\" sẽ rời khỏi thư mục này. Từ vẫn còn trong kho từ vựng của Lumen.",
+      "removeWordConfirm": "Bỏ từ",
+      "removeWordSuccess": "Đã bỏ \"{term}\" khỏi thư mục.",
+      "validation": {
+        "nameRequired": "Hãy nhập tên thư mục.",
+        "nameTooLong": "Tên dài tối đa {max} ký tự.",
+        "descriptionTooLong": "Mô tả dài tối đa {max} ký tự.",
+        "rejected": "Giá trị này không được chấp nhận. Vui lòng kiểm tra lại."
+      },
       "deleteFolder": "Xóa thư mục",
       "folderActions": "Tùy chọn thư mục",
       "confirmDeleteFolderTitle": "Xác nhận xóa thư mục",
@@ -904,8 +918,6 @@
       "fullName": "Họ và tên",
       "phone": "Số điện thoại",
       "avatarUrl": "URL ảnh đại diện",
-      "roleUser": "Người dùng",
-      "roleAdmin": "Quản trị viên",
       "fullNamePlaceholder": "Nhập họ và tên",
       "phonePlaceholder": "+84901234567",
       "avatarUrlPlaceholder": "https://example.com/photo.jpg",

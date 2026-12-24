@@ -11,32 +11,23 @@ import {
 } from '@/features/study/components/study-view';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import {
-  ConfirmDeleteFolderDialog,
-  type ConfirmDeleteFolderData,
-} from '@/features/vocabulary/components/dialogs/confirm-delete-folder-dialog';
-import {
   useFolderTopics,
   useFolderWordsInfinite,
   useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
+import { CommandPalette } from '@/shared/components/command-palette';
 import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { RouteEnum } from '@/shared/constants';
 import { useGoBack, useLocale, useSetBreadcrumb } from '@/shared/hooks';
 import { i18nText } from '@lumen/utils';
 import { formatUrl, isMissingPageError } from '@lumen/shared-api';
-import {
-  Badge,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  Skeleton,
-} from '@lumen/uikit/components';
+import { Badge, Button, Skeleton } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal, usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 
+import { FolderActionsMenu } from '../components/folder-detail/folder-actions-menu';
 import { FolderTopicGrid } from '../components/folder-detail/folder-topic-grid';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';
 
@@ -95,20 +86,9 @@ export function FolderDetailPage({
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
   const startStudy = useStartStudy(presentStudyView);
-  const [presentDeleteConfirm] = usePortal<ConfirmDeleteFolderData>(
-    ConfirmDeleteFolderDialog,
-  );
-
-  const handleDeleteFolder = () => {
-    if (!folderDetail) return;
-    presentDeleteConfirm({
-      folderId: folderDetail.id,
-      folderName: folderDisplayName,
-      onSuccess: () => {
-        router.push(RouteEnum.VOCABULARY);
-      },
-    });
-  };
+  const [presentCommandPalette] = usePortal(CommandPalette, {
+    key: 'command_palette',
+  });
 
   const handleTopicClick = (topicIdentifier: string) => {
     if (!topicIdentifier || !topicIdentifier.trim()) return;
@@ -191,6 +171,14 @@ export function FolderDetailPage({
   const descriptionText = i18nText(folderDetail.description, locale);
   const totalWordCount = hasTopics ? folderDetail.wordCount || 0 : words.length;
 
+  const actionsMenu = isCustomFolder && (
+    <FolderActionsMenu
+      folderId={folderDetail.id}
+      name={folderDisplayName}
+      description={descriptionText}
+    />
+  );
+
   const handleStudy = (mode: StudySessionMode) =>
     startStudy({
       folderId,
@@ -210,7 +198,7 @@ export function FolderDetailPage({
           topics={topics}
           onSelectTopic={handleTopicClick}
           onGoBack={goBack}
-          onDeleteFolder={isCustomFolder ? handleDeleteFolder : undefined}
+          actions={actionsMenu}
         />
       ) : (
         <div className="space-y-8">
@@ -228,26 +216,7 @@ export function FolderDetailPage({
                 )}
               </div>
 
-              {isCustomFolder && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                    aria-label={t('folderActions')}
-                  >
-                    <Icons name="more-horizontal" className="h-4 w-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="min-w-40">
-                    <DropdownMenuItem
-                      variant="destructive"
-                      onClick={handleDeleteFolder}
-                      className="cursor-pointer"
-                    >
-                      <Icons name="trash-2" className="mr-2 h-4 w-4" />
-                      <span>{t('deleteFolder')}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
+              {actionsMenu}
             </div>
 
             <p className="text-sm text-muted-foreground mt-1">
@@ -258,6 +227,7 @@ export function FolderDetailPage({
           {words.length > 0 ? (
             <TopicWordsList
               words={words}
+              canRemoveWords={isCustomFolder}
               hasNextPage={hasNextPage}
               isFetchingNextPage={isFetchingNextPage}
               onFetchNextPage={fetchNextPage}
@@ -273,6 +243,12 @@ export function FolderDetailPage({
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {t('noFoldersYet')}
               </p>
+              {isCustomFolder && (
+                <Button onClick={() => presentCommandPalette()}>
+                  <Icons name="plus" className="h-4 w-4" />
+                  {t('addWords')}
+                </Button>
+              )}
             </div>
           )}
         </div>
