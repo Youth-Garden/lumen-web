@@ -46,7 +46,7 @@ export function StudyChartTooltip({
         value={formatDuration(targetMinutes)}
       />
       {item.isGoalMet ? (
-        <div className="flex items-center gap-1 pt-0.5 text-[10px] font-bold text-primary">
+        <div className="flex items-center gap-1 pt-0.5 text-[10px] font-bold text-primary-strong">
           <Icons name="check" className="h-3 w-3" />
           <span>{t('goalsMet')}</span>
         </div>

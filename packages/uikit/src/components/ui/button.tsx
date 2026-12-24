@@ -18,7 +18,13 @@ const buttonVariants = cva(
         ghost:
           'hover:bg-muted/80 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         destructive:
-          'bg-gradient-to-b from-[#ff529e] to-[#e62678] text-white shadow-xs shadow-[#ff4395]/30 hover:shadow-md hover:shadow-[#ff4395]/40 hover:brightness-105 active:brightness-95 focus-visible:ring-destructive/40',
+          'bg-destructive text-destructive-foreground hover:bg-destructive/90 focus-visible:ring-destructive/40',
+        'success-soft':
+          'bg-success/10 text-success hover:bg-success/15 active:bg-success/20',
+        'warning-soft':
+          'bg-warning/10 text-warning hover:bg-warning/15 active:bg-warning/20',
+        'destructive-soft':
+          'bg-destructive/10 text-destructive hover:bg-destructive/15 active:bg-destructive/20',
         text: 'bg-transparent text-muted-foreground',
       },
       size: {

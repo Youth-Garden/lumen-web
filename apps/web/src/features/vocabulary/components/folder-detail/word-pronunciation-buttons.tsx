@@ -34,7 +34,10 @@ export function WordPronunciationButtons({
         }
         className="justify-start gap-2 h-8 px-2 text-muted-foreground hover:text-foreground"
       >
-        <Icons name="volume-2" className="h-4 w-4 text-primary shrink-0" />
+        <Icons
+          name="volume-2"
+          className="h-4 w-4 text-primary-strong shrink-0"
+        />
         <span className="font-bold text-xs text-foreground/80">US</span>
         <span className="font-sans text-sm">
           {word.phoneticUs || word.phonetic || ''}

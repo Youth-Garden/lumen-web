@@ -67,7 +67,7 @@ export function LessonQuotaDialog({ isOpen, onDismiss }: PortalProps) {
                   <span
                     className={`text-sm ${
                       isSelected
-                        ? 'text-primary'
+                        ? 'text-primary-strong'
                         : 'text-foreground font-medium'
                     }`}
                   >
@@ -76,7 +76,7 @@ export function LessonQuotaDialog({ isOpen, onDismiss }: PortalProps) {
                   <span
                     className={`text-xs ml-2 ${
                       isSelected
-                        ? 'text-primary font-semibold'
+                        ? 'text-primary-strong font-semibold'
                         : 'text-muted-foreground'
                     }`}
                   >

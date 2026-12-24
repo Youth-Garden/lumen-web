@@ -22,7 +22,7 @@ function renderHighlightedSentence(sentence: string, term: string) {
 
   return parts.map((part, index) =>
     regex.test(part) ? (
-      <span key={index} className="font-bold text-primary">
+      <span key={index} className="font-bold text-primary-strong">
         {part}
       </span>
     ) : (
@@ -66,7 +66,7 @@ export function WordDefinitionItem({
       )}
 
       {primaryText && (
-        <p className="text-base font-bold text-primary leading-snug">
+        <p className="text-base font-bold text-primary-strong leading-snug">
           {primaryText}
         </p>
       )}

@@ -25,7 +25,7 @@ export function HeatmapInsightsSidebar({
     <div className="hidden lg:flex flex-col justify-between w-60 xl:w-64 border-l border-border/40 pl-5 py-0.5 shrink-0 space-y-3">
       <div>
         <p className="text-xs font-semibold text-foreground mb-3 flex items-center gap-1.5">
-          <Icons name="sparkles" className="h-3.5 w-3.5 text-primary" />
+          <Icons name="sparkles" className="h-3.5 w-3.5 text-primary-strong" />
           {t('statsTitleYear', { year: activeYear })}
         </p>
 
@@ -68,7 +68,7 @@ export function HeatmapInsightsSidebar({
 
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted-foreground">{t('avgPerDay')}:</span>
-            <span className="font-bold text-primary">
+            <span className="font-bold text-primary-strong">
               {t('activitiesValue', { count: averagePerDay })}
             </span>
           </div>

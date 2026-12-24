@@ -40,6 +40,12 @@ export const mixWithBlack = (color: Rgb, ratio: number): Rgb =>
 export const brightness = (color: Rgb, amount: number): Rgb =>
   color.map((channel) => Math.min(255, channel * amount)) as Rgb;
 
+/** `front` at `alpha` opacity painted over `back`. */
+export const overlay = (front: Rgb, back: Rgb, alpha: number): Rgb =>
+  front.map(
+    (channel, index) => channel * alpha + (back[index] ?? 0) * (1 - alpha),
+  ) as Rgb;
+
 const luminance = (color: Rgb) => {
   const [red, green, blue] = color.map(toLinear);
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;

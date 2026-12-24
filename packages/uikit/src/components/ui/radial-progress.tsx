@@ -23,7 +23,7 @@ export function RadialProgress({
   showValue = true,
   valueSuffix = '',
   valuePrefix = '',
-  colorClass = 'text-primary',
+  colorClass = 'text-primary-strong',
   trackColorClass = 'text-muted/20',
   className,
   ...props

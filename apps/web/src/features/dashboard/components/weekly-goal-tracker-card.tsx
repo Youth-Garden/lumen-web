@@ -160,7 +160,7 @@ export function WeeklyGoalTrackerCard({
                       <div className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-primary/50 dark:border-primary/60 animate-pulse" />
                       <Icons
                         name="flame"
-                        className="h-3.5 w-3.5 text-primary stroke-[2.2] fill-primary/15 shrink-0"
+                        className="h-3.5 w-3.5 text-primary-strong stroke-[2.2] fill-primary/15 shrink-0"
                       />
                     </div>
                   ) : isMissed ? (
@@ -182,7 +182,7 @@ export function WeeklyGoalTrackerCard({
                   className={cn(
                     'text-xs font-semibold tracking-tight transition-colors mt-1',
                     item.isToday
-                      ? 'text-primary font-bold'
+                      ? 'text-primary-strong font-bold'
                       : isCompleted || isFrozen || isMissed
                         ? 'text-foreground'
                         : 'text-muted-foreground',

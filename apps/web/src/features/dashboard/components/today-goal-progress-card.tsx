@@ -96,7 +96,7 @@ export function TodayGoalProgressCard({
       <div
         className={cn(
           'absolute -top-16 -right-16 w-36 h-36 rounded-full blur-3xl opacity-20 pointer-events-none transition-all duration-700',
-          isTimeMet ? 'bg-emerald-500' : 'bg-primary',
+          isTimeMet ? 'bg-emerald-500' : 'bg-primary-strong',
         )}
       />
 

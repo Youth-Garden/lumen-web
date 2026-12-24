@@ -99,7 +99,7 @@ export function FolderSelectionView({
       <div className="flex flex-col space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Icons name="folder" className="h-5 w-5 text-primary" />
+            <Icons name="folder" className="h-5 w-5 text-primary-strong" />
             <h2 className="text-lg font-bold tracking-tight text-foreground">
               {t('myFolders')}
             </h2>
@@ -154,7 +154,7 @@ export function FolderSelectionView({
       {Array.from(categoryMap.entries()).map(([categoryName, folderList]) => (
         <div key={categoryName} className="flex flex-col space-y-4 pt-2">
           <div className="flex items-center gap-2">
-            <Icons name="sparkles" className="h-5 w-5 text-primary" />
+            <Icons name="sparkles" className="h-5 w-5 text-primary-strong" />
             <h2 className="text-lg font-bold tracking-tight text-foreground">
               {categoryName}
             </h2>

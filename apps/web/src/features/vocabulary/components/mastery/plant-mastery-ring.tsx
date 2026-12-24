@@ -155,7 +155,7 @@ export function PlantMasteryRing({
                 className={
                   isWilted && isSolidlyFilled
                     ? 'stroke-amber-500 dark:stroke-amber-400'
-                    : 'stroke-primary'
+                    : 'stroke-primary-strong'
                 }
                 initial={false}
                 animate={{

@@ -122,7 +122,7 @@ export function VocabularyListPage() {
                       {word.audioUrl && (
                         <AudioButton
                           url={word.audioUrl}
-                          className="h-8 w-8 text-muted-foreground hover:text-primary"
+                          className="h-8 w-8 text-muted-foreground hover:text-primary-strong"
                           iconClassName="h-4 w-4"
                         />
                       )}

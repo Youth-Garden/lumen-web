@@ -75,7 +75,7 @@ export function AudioButton({
 
   return (
     <IconButton
-      className={cn(isPlaying && 'text-primary bg-muted', className)}
+      className={cn(isPlaying && 'text-primary-strong bg-muted', className)}
       onClick={handlePlay}
       {...props}
     >
