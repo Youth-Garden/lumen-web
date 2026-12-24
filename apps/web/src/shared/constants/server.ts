@@ -24,6 +24,7 @@ export enum ApiEndpointEnum {
   VOCABULARY_TOPICS = '/api/vocabulary/words/topics',
   VOCABULARY_FOLDER_WORDS = '/api/vocabulary/words/folders/:id/words',
   VOCABULARY_FLASHCARDS = '/api/vocabulary/words/flashcards',
+  VOCABULARY_FLASHCARD_DETAIL = '/api/vocabulary/words/flashcards/:id',
   VOCABULARY_OVERVIEW = '/api/vocabulary/words/overview',
 
   STUDY_WORDS_DUE = '/api/vocabulary/words/due',

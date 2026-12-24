@@ -7,15 +7,10 @@ import { PageTitle } from '@/shared/components/page-title';
 import type { FolderTopic } from '@/services/vocabulary';
 import { Locale, i18nText } from '@lumen/utils';
 
-import {
-  Badge,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@lumen/uikit/components';
+import { Badge } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 
 export interface FolderTopicGridProps {
   folderName: string;
@@ -26,7 +21,7 @@ export interface FolderTopicGridProps {
   topicStats?: FolderTopic[];
   onSelectTopic: (topicName: string) => void;
   onGoBack?: () => void;
-  onDeleteFolder?: () => void;
+  actions?: ReactNode;
 }
 
 export function FolderTopicGrid({
@@ -37,7 +32,7 @@ export function FolderTopicGrid({
   topics,
   topicStats,
   onSelectTopic,
-  onDeleteFolder,
+  actions,
 }: FolderTopicGridProps) {
   const t = useTranslations('Vocabulary.Folders');
   const locale = useLocale();
@@ -56,28 +51,7 @@ export function FolderTopicGrid({
           ) : undefined
         }
         description={description || t('defaultFolderDescription')}
-        actions={
-          onDeleteFolder && (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                aria-label={t('folderActions')}
-              >
-                <Icons name="more-horizontal" className="h-4 w-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-40">
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={onDeleteFolder}
-                  className="cursor-pointer"
-                >
-                  <Icons name="trash-2" className="mr-2 h-4 w-4" />
-                  <span>{t('deleteFolder')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )
-        }
+        actions={actions}
       />
 
       {/* Grid of Circular Topic Cards */}

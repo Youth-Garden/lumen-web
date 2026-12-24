@@ -2,6 +2,7 @@ import { EMPTY_PAGING } from '@/services/core';
 import {
   CreateFolderPayload,
   CreateFlashcardPayload,
+  UpdateFolderPayload,
   vocabularyKeys,
   vocabularyService,
   type Folder,
@@ -25,6 +26,18 @@ export const useCreateFolder = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: vocabularyKeys.folders() });
     },
+  });
+};
+
+export const useUpdateFolder = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, ...payload }: UpdateFolderPayload & { id: string }) =>
+      vocabularyService.updateFolder(id, payload),
+    // Waiting for the reload shows the new values as soon as the dialog closes.
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: vocabularyKeys.folders() }),
   });
 };
 
@@ -85,6 +98,22 @@ export const useCreateFlashcard = () => {
         queryKey: studyKeys.dueWords(),
       });
     },
+  });
+};
+
+export const useDeleteFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => vocabularyService.deleteFlashcard(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: vocabularyKeys.overview() });
+      queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+      queryClient.invalidateQueries({ queryKey: progressKeys.all });
+    },
+    // A failure can mean that the word was already removed somewhere else.
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: vocabularyKeys.folders() }),
   });
 };
 
