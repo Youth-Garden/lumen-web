@@ -72,9 +72,9 @@ export function TopicDetailPage() {
     : topicName;
   const words = useMemo(
     () =>
-      (wordsInfiniteData?.pages.flatMap((page) => page?.items ?? []) ?? []).filter(
-        (word) => Boolean(word && word.id),
-      ),
+      (
+        wordsInfiniteData?.pages.flatMap((page) => page?.items ?? []) ?? []
+      ).filter((word) => Boolean(word && word.id)),
     [wordsInfiniteData?.pages],
   );
 
