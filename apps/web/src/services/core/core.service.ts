@@ -35,10 +35,10 @@ export abstract class CoreService extends AuthenticatedApiService<RefreshedSessi
       onTokensRefreshed: ({ user, accessToken, refreshToken }) =>
         useAuthStore.getState().setAuth(user, accessToken, refreshToken),
       onSessionExpired: () => {
-        const { accessToken, expireSession, clearAuth } =
+        const { accessToken, isSessionExpired, expireSession, clearAuth } =
           useAuthStore.getState();
         if (accessToken) expireSession();
-        else clearAuth();
+        else if (!isSessionExpired) clearAuth();
       },
       onSignedOut: () => useAuthStore.getState().clearAuth(),
       onError: (_errors, message) => {

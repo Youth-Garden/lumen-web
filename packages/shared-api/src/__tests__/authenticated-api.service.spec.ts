@@ -1,10 +1,15 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
+import axios, {
+  AxiosError,
+  type AxiosAdapter,
+  type InternalAxiosRequestConfig,
+} from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   AuthenticatedApiService,
   type SessionTokens,
 } from '../authenticated-api.service';
+import { getHttpStatus } from '../utils';
 
 const respond = (
   config: InternalAxiosRequestConfig,
@@ -31,6 +36,8 @@ class TestService extends AuthenticatedApiService {
 describe('AuthenticatedApiService', () => {
   const defaultAdapter = axios.defaults.adapter;
   const onSessionExpired = vi.fn();
+  const onError = vi.fn();
+  const onNetworkError = vi.fn();
   const onSignedOut = vi.fn(() => {
     tokens = { accessToken: null, refreshToken: null };
   });
@@ -53,12 +60,16 @@ describe('AuthenticatedApiService', () => {
       },
       onSessionExpired,
       onSignedOut,
+      onError,
+      onNetworkError,
     });
 
   beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     onSessionExpired.mockClear();
     onSignedOut.mockClear();
+    onError.mockClear();
+    onNetworkError.mockClear();
     logout = async () => 201;
     revokedTokens = [];
     tokens = { accessToken: 'old', refreshToken: 'refresh-1' };
@@ -106,6 +117,46 @@ describe('AuthenticatedApiService', () => {
     expect(onSessionExpired).toHaveBeenCalledTimes(1);
   });
 
+  it('should report only the end of the session when several requests meet a rejected refresh', async () => {
+    refreshStatus = 401;
+    onSessionExpired.mockImplementationOnce(() => {
+      tokens = { accessToken: null, refreshToken: null };
+    });
+    const service = createService();
+
+    const results = await Promise.allSettled([
+      service.load(),
+      service.load(),
+      createService().load(),
+    ]);
+
+    expect(
+      results.map(
+        (result) =>
+          result.status === 'rejected' && getHttpStatus(result.reason),
+      ),
+    ).toEqual([401, 401, 401]);
+    expect(refreshCalls).toBe(1);
+    expect(onError).not.toHaveBeenCalled();
+    expect(onNetworkError).not.toHaveBeenCalled();
+  });
+
+  it('should report the connection and keep the session when the refresh gets no answer', async () => {
+    const answer = axios.defaults.adapter as AxiosAdapter;
+    axios.defaults.adapter = async (config) => {
+      if (config.url?.endsWith('/refresh')) {
+        throw new AxiosError('Network Error', AxiosError.ERR_NETWORK, config);
+      }
+      return answer(config);
+    };
+
+    await expect(createService().load()).rejects.toThrow('Network Error');
+
+    expect(onNetworkError).toHaveBeenCalledTimes(1);
+    expect(onError).not.toHaveBeenCalled();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+
   it('should keep the session when the refresh fails for another reason', async () => {
     refreshStatus = 503;
 
@@ -119,6 +170,7 @@ describe('AuthenticatedApiService', () => {
 
     expect(refreshCalls).toBe(0);
     expect(onSessionExpired).not.toHaveBeenCalled();
+    expect(onError).toHaveBeenCalledTimes(1);
   });
 
   it('should end the session without a refresh when there is no refresh token', async () => {

@@ -1,5 +1,6 @@
 import axios, { CanceledError } from 'axios';
 import { BaseApiService, type BaseApiServiceConfig } from './base-api.service';
+import { ApiError } from './types';
 import { getHttpStatus } from './utils';
 
 const REFRESH_LOCK = 'lumen-session-refresh';
@@ -25,6 +26,16 @@ export interface AuthenticatedApiServiceConfig<
   onSessionExpired: () => void;
   /** Removes the session from this device. */
   onSignedOut: () => void;
+}
+
+/** The end of the session is reported on its own, so this failure is not. */
+function toSessionEndedError(error: any): ApiError {
+  return new ApiError(
+    'The session has ended',
+    error.response?.data,
+    true,
+    UNAUTHORIZED,
+  );
 }
 
 // Shared by every service of the app, so that they refresh once together.
@@ -76,7 +87,7 @@ export abstract class AuthenticatedApiService<
 
     if (!getTokens().refreshToken) {
       onSessionExpired();
-      throw error;
+      throw request.headers.Authorization ? toSessionEndedError(error) : error;
     }
 
     request._retry = true;
@@ -177,13 +188,9 @@ export abstract class AuthenticatedApiService<
       onTokensRefreshed(data.data);
       return data.data.accessToken;
     } catch (error) {
-      if (
-        getHttpStatus(error) === UNAUTHORIZED &&
-        getTokens().refreshToken === refreshToken
-      ) {
-        onSessionExpired();
-      }
-      throw error;
+      if (getHttpStatus(error) !== UNAUTHORIZED) throw error;
+      if (getTokens().refreshToken === refreshToken) onSessionExpired();
+      throw toSessionEndedError(error);
     }
   }
 }

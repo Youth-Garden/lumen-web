@@ -173,6 +173,7 @@ export abstract class BaseApiService {
 
       return result.data;
     } catch (error: any) {
+      if (error instanceof ApiError) throw error;
       if (error.response && !config.disabledToast) {
         const errorData: Partial<BaseResponse<unknown>> | undefined =
           error.response.data;
