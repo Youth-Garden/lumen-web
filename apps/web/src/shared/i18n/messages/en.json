@@ -1064,5 +1064,44 @@
     "statusModerate": "Moderate",
     "statusPractice": "Critical Focus",
     "drillCompleted": "Drill completed!"
+  },
+  "Metadata": {
+    "description": "Learn English vocabulary and remember it for the long term.",
+    "overview": {
+      "title": "Overview",
+      "description": "Track your daily learning progress, reviews, and vocabulary mastery."
+    },
+    "vocabulary": {
+      "title": "Vocabulary",
+      "description": "Explore folders, organize words, and practice them."
+    },
+    "dueWords": {
+      "title": "Words to review",
+      "description": "Review the words that are due today."
+    },
+    "folders": {
+      "title": "Select a folder",
+      "description": "Explore system folders or create your own."
+    },
+    "folderDetail": {
+      "title": "Folder details",
+      "description": "Browse the words in this folder and practice them."
+    },
+    "topicDetail": {
+      "title": "Topic words",
+      "description": "Learn and review the words in this topic."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your profile, appearance, language, and study goals."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in to your Lumen account."
+    },
+    "welcome": {
+      "title": "Welcome",
+      "description": "Choose your language to start learning with Lumen."
+    }
   }
 }

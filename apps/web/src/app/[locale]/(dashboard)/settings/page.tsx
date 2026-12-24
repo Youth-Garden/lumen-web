@@ -1,6 +1,7 @@
 import { SettingsPage } from '@/features/settings/pages/settings-page';
-import { RouteEnum, getRouteMetadata } from '@/shared/constants';
+import { RouteEnum } from '@/shared/constants';
+import { createRouteMetadata } from '@/shared/i18n/metadata';
 
-export const metadata = getRouteMetadata(RouteEnum.SETTINGS);
+export const generateMetadata = createRouteMetadata(RouteEnum.SETTINGS);
 
 export default SettingsPage;

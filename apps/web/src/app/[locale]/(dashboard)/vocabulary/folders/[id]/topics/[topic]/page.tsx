@@ -1,6 +1,9 @@
 import { TopicDetailPage } from '@/features/vocabulary/pages/topic-detail-page';
-import { RouteEnum, getRouteMetadata } from '@/shared/constants';
+import { RouteEnum } from '@/shared/constants';
+import { createRouteMetadata } from '@/shared/i18n/metadata';
 
-export const metadata = getRouteMetadata(RouteEnum.FOLDER_TOPIC_DETAIL);
+export const generateMetadata = createRouteMetadata(
+  RouteEnum.FOLDER_TOPIC_DETAIL,
+);
 
 export default TopicDetailPage;

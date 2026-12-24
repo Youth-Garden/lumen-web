@@ -1,6 +1,7 @@
 import { FolderListPage } from '@/features/vocabulary/pages/folder-list-page';
-import { RouteEnum, getRouteMetadata } from '@/shared/constants';
+import { RouteEnum } from '@/shared/constants';
+import { createRouteMetadata } from '@/shared/i18n/metadata';
 
-export const metadata = getRouteMetadata(RouteEnum.VOCABULARY);
+export const generateMetadata = createRouteMetadata(RouteEnum.VOCABULARY);
 
 export default FolderListPage;

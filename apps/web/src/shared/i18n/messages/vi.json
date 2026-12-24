@@ -1064,5 +1064,44 @@
     "statusModerate": "Ká",
     "statusPractice": "Cần tập trung",
     "drillCompleted": "Hoàn thành bài luyện tập!"
+  },
+  "Metadata": {
+    "description": "Học từ vựng tiếng Anh và ghi nhớ lâu dài.",
+    "overview": {
+      "title": "Tổng quan",
+      "description": "Theo dõi tiến độ học, ôn tập và mức độ ghi nhớ từ vựng mỗi ngày."
+    },
+    "vocabulary": {
+      "title": "Từ vựng",
+      "description": "Khám phá thư mục, sắp xếp từ và luyện tập."
+    },
+    "dueWords": {
+      "title": "Từ cần ôn",
+      "description": "Ôn các từ đến hạn hôm nay."
+    },
+    "folders": {
+      "title": "Chọn thư mục",
+      "description": "Khám phá thư mục có sẵn hoặc tạo thư mục của bạn."
+    },
+    "folderDetail": {
+      "title": "Chi tiết thư mục",
+      "description": "Xem và luyện tập các từ trong thư mục này."
+    },
+    "topicDetail": {
+      "title": "Từ trong chủ đề",
+      "description": "Học và ôn các từ trong chủ đề này."
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "description": "Quản lý hồ sơ, giao diện, ngôn ngữ và mục tiêu học tập."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập vào tài khoản Lumen."
+    },
+    "welcome": {
+      "title": "Chào mừng",
+      "description": "Chọn ngôn ngữ để bắt đầu học cùng Lumen."
+    }
   }
 }
