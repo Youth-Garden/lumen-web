@@ -54,7 +54,7 @@ async function refreshSession(rejectedToken: string | null): Promise<string> {
   }
 }
 
-function runAcrossTabs(task: () => Promise<string>): Promise<string> {
+async function runAcrossTabs(task: () => Promise<string>): Promise<string> {
   // Web Locks only exist in secure contexts.
   return navigator.locks ? navigator.locks.request(REFRESH_LOCK, task) : task();
 }
