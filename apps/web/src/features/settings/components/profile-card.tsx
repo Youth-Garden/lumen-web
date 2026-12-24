@@ -57,7 +57,7 @@ export function ProfileCard({ user }: ProfileCardProps) {
               src={user?.avatarUrl}
               alt={user?.fullName ?? 'Avatar'}
             />
-            <AvatarFallback className="text-xl font-bold bg-primary/10 text-primary">
+            <AvatarFallback className="text-xl font-bold bg-primary/10 text-primary-strong">
               {initials}
             </AvatarFallback>
           </Avatar>

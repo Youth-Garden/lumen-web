@@ -17,7 +17,9 @@ const Toaster = ({ ...props }: ToasterProps) => {
         success: (
           <Icons name="check" className="h-4 w-4 text-emerald-500 shrink-0" />
         ),
-        info: <Icons name="info" className="h-4 w-4 text-primary shrink-0" />,
+        info: (
+          <Icons name="info" className="h-4 w-4 text-primary-strong shrink-0" />
+        ),
         warning: (
           <Icons
             name="alert-triangle"

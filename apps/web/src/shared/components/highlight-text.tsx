@@ -11,7 +11,7 @@ export const HighlightText: React.FC<HighlightTextProps> = ({
   text,
   query,
   className = '',
-  highlightClassName = 'bg-primary/20 text-primary rounded-sm font-semibold',
+  highlightClassName = 'bg-primary/20 text-primary-strong rounded-sm font-semibold',
 }) => {
   if (!query) {
     return <span className={className}>{text}</span>;

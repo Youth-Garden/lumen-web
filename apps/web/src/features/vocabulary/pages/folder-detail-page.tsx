@@ -264,7 +264,7 @@ export function FolderDetailPage({
             />
           ) : (
             <div className="flex flex-col items-center justify-center py-16 px-4 text-center max-w-md mx-auto space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary-strong flex items-center justify-center">
                 <Icons name="sparkles" className="h-6 w-6" />
               </div>
               <h3 className="text-base font-bold text-foreground">

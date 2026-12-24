@@ -177,7 +177,7 @@ export function SaveToFolderSheet({
                         {isSaving ? (
                           <Icons
                             name="loader-2"
-                            className="h-4 w-4 animate-spin text-primary"
+                            className="h-4 w-4 animate-spin text-primary-strong"
                           />
                         ) : (
                           <Icons

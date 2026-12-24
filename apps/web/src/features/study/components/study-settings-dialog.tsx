@@ -103,7 +103,7 @@ export function StudySettingsDialog({ isOpen, onDismiss }: PortalProps) {
               <p className="text-xs text-muted-foreground">
                 {t('autoPlayAudioDesc')}
               </p>
-              <p className="text-xs font-semibold text-primary pt-0.5">
+              <p className="text-xs font-semibold text-primary-strong pt-0.5">
                 {quotaPresetName} ({quotaRangeText})
               </p>
             </div>
@@ -127,7 +127,7 @@ export function StudySettingsDialog({ isOpen, onDismiss }: PortalProps) {
               <p className="text-xs text-muted-foreground">
                 {t('autoPlayAudioDesc')}
               </p>
-              <p className="text-xs font-semibold text-primary pt-0.5">
+              <p className="text-xs font-semibold text-primary-strong pt-0.5">
                 {currentAccentLabel}
               </p>
             </div>

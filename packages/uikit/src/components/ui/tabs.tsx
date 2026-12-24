@@ -57,7 +57,7 @@ function TabsList({
           'w-[var(--active-tab-width)] left-[var(--active-tab-left)]',
           variant === 'default'
             ? 'inset-y-1 rounded-lg bg-background shadow-xs border border-border/40'
-            : 'bottom-0 h-[2px] bg-primary',
+            : 'bottom-0 h-[2px] bg-primary-strong',
         )}
       />
       {children}

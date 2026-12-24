@@ -114,7 +114,7 @@ export function FrequentlyMissedWordsCard({
                 </div>
 
                 <p className="text-xs text-muted-foreground line-clamp-2">
-                  <span className="font-semibold italic text-primary mr-1">
+                  <span className="font-semibold italic text-primary-strong mr-1">
                     ({partOfSpeech})
                   </span>
                   {meaning}

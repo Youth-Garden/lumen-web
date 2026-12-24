@@ -97,7 +97,10 @@ export function HeroActionCard({
             size="sm"
             className="flex-row items-center gap-1.5 px-3 py-1.5 shrink-0"
           >
-            <Icons name="book-open" className="h-3.5 w-3.5 text-primary" />
+            <Icons
+              name="book-open"
+              className="h-3.5 w-3.5 text-primary-strong"
+            />
             <span className="text-[11px] font-bold text-foreground">
               {t('totalWordsCount', { count: totalLearnedWords })}
             </span>

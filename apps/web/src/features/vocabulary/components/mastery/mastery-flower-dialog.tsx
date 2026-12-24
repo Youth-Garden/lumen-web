@@ -63,7 +63,7 @@ export function MasteryFlowerDialog({
                   <>
                     <p className="text-xs text-muted-foreground">
                       {t('currentStatus')}{' '}
-                      <span className="font-bold text-primary">
+                      <span className="font-bold text-primary-strong">
                         {t('notLearnedSeed')}
                       </span>
                     </p>
@@ -156,7 +156,7 @@ export function MasteryFlowerDialog({
           </div>
 
           <div className="space-y-2 pt-1">
-            <div className="flex items-center gap-2 text-primary font-bold text-xs sm:text-sm">
+            <div className="flex items-center gap-2 text-primary-strong font-bold text-xs sm:text-sm">
               <Icons name="sparkles" className="w-4 h-4" />
               <span>{t('stage2Title')}</span>
             </div>
@@ -209,7 +209,7 @@ export function MasteryFlowerDialog({
                     <span
                       className={`text-[10px] leading-tight text-center ${
                         isCurrent
-                          ? 'font-bold text-primary'
+                          ? 'font-bold text-primary-strong'
                           : 'font-medium text-muted-foreground'
                       }`}
                     >

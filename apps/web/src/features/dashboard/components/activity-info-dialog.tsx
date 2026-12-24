@@ -27,7 +27,7 @@ export function ActivityInfoDialog({ isOpen, onDismiss }: PortalProps) {
       icon: 'vocabulary' as const,
       title: t('vocabLearnTitle'),
       description: t('vocabLearnDesc'),
-      className: 'bg-primary/10 text-primary',
+      className: 'bg-primary/10 text-primary-strong',
     },
     {
       icon: 'clock' as const,
@@ -79,7 +79,7 @@ export function ActivityInfoDialog({ isOpen, onDismiss }: PortalProps) {
             <div className="flex items-center gap-2">
               <Icons
                 name="activity"
-                className="h-5 w-5 text-primary shrink-0"
+                className="h-5 w-5 text-primary-strong shrink-0"
               />
 
               <div>
@@ -125,7 +125,7 @@ export function ActivityInfoDialog({ isOpen, onDismiss }: PortalProps) {
             <div className="flex items-center gap-2">
               <Icons
                 name="sparkles"
-                className="h-5 w-5 text-primary shrink-0"
+                className="h-5 w-5 text-primary-strong shrink-0"
               />
 
               <div>

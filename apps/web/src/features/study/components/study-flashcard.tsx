@@ -78,7 +78,10 @@ export function StudyFlashcard({
                 title={t('listenUsHint')}
               >
                 <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
-                  <Icons name="volume-2" className="w-3.5 h-3.5 text-primary" />
+                  <Icons
+                    name="volume-2"
+                    className="w-3.5 h-3.5 text-primary-strong"
+                  />
                 </div>
                 <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
                   <span className="font-sans font-bold text-foreground mr-1">
@@ -98,7 +101,10 @@ export function StudyFlashcard({
                 title={t('listenUkHint')}
               >
                 <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
-                  <Icons name="volume-2" className="w-3.5 h-3.5 text-primary" />
+                  <Icons
+                    name="volume-2"
+                    className="w-3.5 h-3.5 text-primary-strong"
+                  />
                 </div>
                 <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
                   <span className="font-sans font-bold text-foreground mr-1">

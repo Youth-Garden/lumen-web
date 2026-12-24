@@ -6,6 +6,7 @@ import {
   brightness,
   contrastRatio,
   mixWithBlack,
+  overlay,
   parseHex,
   readThemeTokens,
 } from './contrast';
@@ -40,4 +41,36 @@ describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
   ])('should keep primary button text readable: %s', (_name, front, back) => {
     expect(contrastRatio(front, back)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
   });
+
+  const surfaces = {
+    card: tokens.card,
+    background: tokens.background,
+    popover: tokens.popover,
+    muted: tokens.muted,
+    'muted 50%': overlay(tokens.muted, tokens.card, 0.5),
+  };
+
+  it.each(Object.entries(surfaces))(
+    'should keep primary text readable on %s',
+    (_name, surface) => {
+      expect(
+        contrastRatio(tokens['primary-strong'], surface),
+      ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+    },
+  );
+
+  it.each([0.1, 0.2])(
+    'should keep primary text readable on a %s tint',
+    (alpha) => {
+      const { muted: _muted, ...tinted } = surfaces;
+      for (const surface of Object.values(tinted)) {
+        expect(
+          contrastRatio(
+            tokens['primary-strong'],
+            overlay(tokens.primary, surface, alpha),
+          ),
+        ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+      }
+    },
+  );
 });

@@ -75,7 +75,7 @@ export function Header() {
         <span className="flex min-w-0 items-center gap-2.5">
           <Icons
             name="search"
-            className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0"
+            className="h-4 w-4 text-muted-foreground group-hover:text-primary-strong transition-colors shrink-0"
           />
           <span className="truncate font-medium text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
             {t('searchPlaceholder')}

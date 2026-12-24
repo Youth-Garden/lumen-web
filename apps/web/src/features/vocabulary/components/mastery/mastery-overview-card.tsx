@@ -102,7 +102,7 @@ export function MasteryOverviewCard({
         )}
       >
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-black text-primary">
+          <span className="text-2xl font-black text-primary-strong">
             {learnedWords}
           </span>
           <span className="text-base font-bold text-foreground">
@@ -139,7 +139,7 @@ export function MasteryOverviewCard({
       </div>
 
       {/* Needs Review Alert Row */}
-      <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-primary/10 text-primary text-xs font-semibold">
+      <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-primary/10 text-primary-strong text-xs font-semibold">
         <div className="flex items-center gap-2">
           <PlantGrowthStage
             isWilted={dueCount > 0}
@@ -153,7 +153,7 @@ export function MasteryOverviewCard({
               : tMastery('practiceCompletedToday')}
           </span>
         </div>
-        <Icons name="info" className="h-3.5 w-3.5 text-primary/70" />
+        <Icons name="info" className="h-3.5 w-3.5 text-primary-strong" />
       </div>
 
       {/* 2 CTA Buttons - Standard Button variants, no custom roundings */}

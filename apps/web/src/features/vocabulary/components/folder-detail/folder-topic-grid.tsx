@@ -112,7 +112,7 @@ export function FolderTopicGrid({
                 <Icons
                   name="progress-ring"
                   percent={Math.round(progressRatio * 100)}
-                  className="w-22 h-22 sm:w-24 sm:h-24 absolute inset-0 pointer-events-none text-primary"
+                  className="w-22 h-22 sm:w-24 sm:h-24 absolute inset-0 pointer-events-none text-primary-strong"
                 />
 
                 <div className="w-16 h-16 sm:w-17 sm:h-17 rounded-full overflow-hidden relative bg-muted/40">
@@ -125,7 +125,7 @@ export function FolderTopicGrid({
                       className="object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
+                    <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary-strong">
                       <Icons name="layers" className="w-7 h-7" />
                     </div>
                   )}

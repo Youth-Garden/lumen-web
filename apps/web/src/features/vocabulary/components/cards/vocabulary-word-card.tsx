@@ -37,7 +37,7 @@ export function VocabularyWordCard({ word, onClick }: VocabularyWordCardProps) {
       />
 
       <div className="w-full min-w-0 px-1">
-        <p className="text-sm sm:text-base font-bold text-primary truncate">
+        <p className="text-sm sm:text-base font-bold text-foreground truncate">
           {word.term}
         </p>
         <p className="text-xs text-muted-foreground truncate mt-0.5">
