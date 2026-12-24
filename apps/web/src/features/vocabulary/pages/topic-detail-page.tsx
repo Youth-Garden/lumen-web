@@ -1,5 +1,6 @@
 'use client';
 
+import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
@@ -20,7 +21,7 @@ import {
 } from '@/features/vocabulary/hooks';
 import { RouteEnum } from '@/shared/constants';
 import { useSetBreadcrumb, type BreadcrumbConfigItem } from '@/shared/hooks';
-import { i18nText, includesI18n } from '@/shared/utils';
+import { i18nText, isMissingPageError } from '@/shared/utils';
 import { formatUrl } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';
 import { usePortalWithoutBackdrop } from '@lumen/uikit/portal';
@@ -39,19 +40,20 @@ export function TopicDetailPage() {
     [rawTopic],
   );
 
-  const { data: folderDetail, isLoading: isLoadingFolder } =
-    useVocabularyFolderDetail(folderId);
-  const { data: topics = [], isLoading: isLoadingTopics } =
-    useFolderTopics(folderId);
+  const folderQuery = useVocabularyFolderDetail(folderId);
+  const topicsQuery = useFolderTopics(folderId);
+  const wordsQuery = useFolderWordsInfinite(folderId, topicName, {
+    enabled: Boolean(folderId) && Boolean(topicName),
+  });
+  const { data: folderDetail, isLoading: isLoadingFolder } = folderQuery;
+  const { data: topics = [], isLoading: isLoadingTopics } = topicsQuery;
   const {
     data: wordsInfiniteData,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
     isLoading: isLoadingWords,
-  } = useFolderWordsInfinite(folderId, topicName, {
-    enabled: Boolean(folderId) && Boolean(topicName),
-  });
+  } = wordsQuery;
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
   const startStudy = useStartStudy(presentStudyView);
@@ -61,7 +63,7 @@ export function TopicDetailPage() {
       topics.find(
         (item) =>
           item.id === topicName ||
-          includesI18n(item.name || item.topic, topicName),
+          Object.values(item.name || item.topic).includes(topicName),
       ),
     [topics, topicName],
   );
@@ -151,8 +153,31 @@ export function TopicDetailPage() {
     );
   }
 
-  if (!folderDetail) {
+  const failedQueries = [folderQuery, topicsQuery, wordsQuery].filter(
+    (query) => query.isLoadingError,
+  );
+
+  if (failedQueries.some((query) => isMissingPageError(query.error))) {
     return <NotFoundView />;
+  }
+
+  if (failedQueries.length > 0) {
+    return (
+      <ErrorView
+        onReset={() => failedQueries.forEach((query) => query.refetch())}
+      />
+    );
+  }
+
+  if (!topicInfo && !words.length) {
+    return (
+      <NotFoundView
+        backLabel={t('backToFolder')}
+        onBack={() =>
+          router.push(formatUrl(RouteEnum.FOLDER_DETAIL, { id: folderId }))
+        }
+      />
+    );
   }
 
   return (

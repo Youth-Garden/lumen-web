@@ -20,10 +20,11 @@ import {
   useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
+import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { RouteEnum } from '@/shared/constants';
 import { useGoBack, useLocale, useSetBreadcrumb } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText, isMissingPageError } from '@/shared/utils';
 import { formatUrl } from '@lumen/shared-api';
 import {
   Badge,
@@ -54,8 +55,12 @@ export function FolderDetailPage({
   const folderId = propFolderId || routeId;
 
   const goBack = useGoBack(RouteEnum.VOCABULARY);
-  const { data: folderDetail, isLoading: isLoadingFolder } =
-    useVocabularyFolderDetail(folderId);
+  const {
+    data: folderDetail,
+    isLoading: isLoadingFolder,
+    error: folderError,
+    refetch: refetchFolder,
+  } = useVocabularyFolderDetail(folderId);
   const { data: topics = [], isLoading: isLoadingTopics } =
     useFolderTopics(folderId);
 
@@ -168,7 +173,11 @@ export function FolderDetailPage({
   }
 
   if (!folderDetail) {
-    return <NotFoundView />;
+    return folderError && !isMissingPageError(folderError) ? (
+      <ErrorView onReset={refetchFolder} />
+    ) : (
+      <NotFoundView />
+    );
   }
 
   const categoryText = i18nText(folderDetail.category, locale);

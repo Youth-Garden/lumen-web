@@ -170,7 +170,7 @@ export function StudyView({
           />
 
           {/* 2. CENTER CONTENT */}
-          <main className="flex-1 flex flex-col items-center justify-start pt-6 sm:px-4 pb-16 w-full overflow-y-auto">
+          <main className="flex-1 flex flex-col items-center justify-start pt-6 px-4 pb-16 w-full overflow-y-auto">
             {!isFinished && currentItem && currentCard ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
                 {/* Exercise Type 1: Flashcard (Brand new words) */}

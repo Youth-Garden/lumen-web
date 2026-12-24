@@ -365,7 +365,8 @@
       "profile": "Profile",
       "logout": "Log Out",
       "expandSidebar": "Expand sidebar",
-      "collapseSidebar": "Collapse sidebar"
+      "collapseSidebar": "Collapse sidebar",
+      "navigation": "Navigation"
     },
     "Header": {
       "search": "Search...",
@@ -373,7 +374,8 @@
       "searchTooltip": "Search (Ctrl + K)",
       "profile": "Profile",
       "logout": "Log out",
-      "language": "Language"
+      "language": "Language",
+      "openMenu": "Open menu"
     }
   },
   "Gamification": {
@@ -712,7 +714,8 @@
       "addedToFolderSuccess": "Word added to folder successfully",
       "alreadyInFolder": "Word is already in this folder",
       "inspectWordDetail": "View word detail",
-      "noWordsToStudy": "There are no words to study here yet."
+      "noWordsToStudy": "There are no words to study here yet.",
+      "backToFolder": "Back to folder"
     },
     "Mastery": {
       "dialogTitle": "Knowledge Journey & Spaced Repetition",

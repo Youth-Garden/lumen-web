@@ -19,11 +19,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  IconButton,
 } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal } from '@lumen/uikit/portal';
 import { useTranslations } from 'next-intl';
 import { useProgressDashboard } from '../hooks/use-progress-dashboard';
+import { MobileNavSheet, type MobileNavSheetData } from './mobile-nav-sheet';
 
 export function Header() {
   const t = useTranslations('Dashboard.Header');
@@ -31,6 +33,7 @@ export function Header() {
   const [presentCommandPalette] = usePortal(CommandPalette, {
     key: 'command_palette',
   });
+  const [presentMobileNav] = usePortal<MobileNavSheetData>(MobileNavSheet);
   const { logout } = useLogout();
   const router = useRouter();
   const { data: progressData } = useProgressDashboard();
@@ -51,31 +54,40 @@ export function Header() {
   return (
     <header
       id="header"
-      className="relative z-30 flex items-center justify-between w-full px-6 md:px-10 pt-4 pb-2.5 shrink-0"
+      className="relative z-30 flex items-center justify-between gap-2 w-full px-4 md:px-10 pt-4 pb-2.5 shrink-0"
     >
+      <IconButton
+        type="button"
+        onClick={(event) => presentMobileNav({ opener: event.currentTarget })}
+        aria-label={t('openMenu')}
+        className="md:hidden"
+      >
+        <Icons name="menu" className="h-5 w-5" />
+      </IconButton>
+
       <Button
         variant="secondary"
         type="button"
         onClick={() => presentCommandPalette()}
-        className="w-60 sm:w-72 md:w-84 justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
+        className="min-w-0 flex-1 md:w-84 md:flex-none justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
         title={t('searchTooltip')}
       >
-        <span className="flex items-center gap-2.5">
+        <span className="flex min-w-0 items-center gap-2.5">
           <Icons
             name="search"
             className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0"
           />
-          <span className="font-medium text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
+          <span className="truncate font-medium text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
             {t('searchPlaceholder')}
           </span>
         </span>
-        <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-2xs">
+        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-2xs">
           <span>Ctrl</span>
           <span>K</span>
         </kbd>
       </Button>
 
-      <div className="flex items-center gap-2 bg-card/90 backdrop-blur-md rounded-full p-1 pl-2">
+      <div className="flex shrink-0 items-center gap-2 bg-card/90 backdrop-blur-md rounded-full p-1 pl-2">
         {progressData && (
           <Badge
             variant="warning"

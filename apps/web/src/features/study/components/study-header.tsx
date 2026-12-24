@@ -38,6 +38,7 @@ export function StudyHeader({
           size="xs"
           type="button"
           onClick={onToggleShortcuts}
+          className="hidden sm:inline-flex"
         >
           {showShortcuts ? t('hideShortcuts') : t('showShortcuts')}
         </Button>
