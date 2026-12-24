@@ -1,7 +1,19 @@
 import { act } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import type { UserInfo } from '@/services/auth';
+
 import { useAuthStore } from '../auth.store';
+
+const mockUser: UserInfo = {
+  id: 'u1',
+  email: 'user@test.com',
+  role: 'USER',
+  fullName: 'Old Name',
+  avatarUrl: null,
+  phone: null,
+  createdAt: '2026-01-01T00:00:00.000Z',
+};
 
 describe('useAuthStore', () => {
   beforeEach(() => {
@@ -18,8 +30,6 @@ describe('useAuthStore', () => {
   });
 
   it('should set authenticated user and tokens on setAuth', () => {
-    const mockUser = { id: 'u1', email: 'user@test.com', role: 'USER' };
-
     act(() => {
       useAuthStore.getState().setAuth(mockUser, 'access-123', 'refresh-456');
     });
@@ -32,13 +42,6 @@ describe('useAuthStore', () => {
   });
 
   it('should update user fields partially with updateUser', () => {
-    const mockUser = {
-      id: 'u1',
-      email: 'user@test.com',
-      role: 'USER',
-      fullName: 'Old Name',
-    };
-
     act(() => {
       useAuthStore.getState().setAuth(mockUser, 'token');
       useAuthStore.getState().updateUser({ fullName: 'New Name' });
@@ -49,8 +52,6 @@ describe('useAuthStore', () => {
   });
 
   it('should reset state on clearAuth and expireSession', () => {
-    const mockUser = { id: 'u1', email: 'user@test.com', role: 'USER' };
-
     act(() => {
       useAuthStore.getState().setAuth(mockUser, 'token');
       useAuthStore.getState().expireSession();

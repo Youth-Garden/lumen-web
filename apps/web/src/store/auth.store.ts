@@ -1,28 +1,23 @@
+import type { UserInfo } from '@/services/auth';
 import { JWT_ACCESS_TOKEN_KEY } from '@/shared/constants';
 import { cookieHelper } from '@lumen/utils';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 
-export interface User {
-  id: string;
-  email: string;
-  role: string;
-  fullName?: string;
-  avatarUrl?: string;
-  phone?: string;
-  createdAt?: string | Date;
-}
-
 interface AuthState {
-  user: User | null;
+  user: UserInfo | null;
   accessToken: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   isSessionExpired: boolean;
 
-  setAuth: (user: User, accessToken?: string, refreshToken?: string) => void;
-  updateUser: (user: Partial<User>) => void;
+  setAuth: (
+    user: UserInfo,
+    accessToken?: string,
+    refreshToken?: string,
+  ) => void;
+  updateUser: (user: Partial<UserInfo>) => void;
   setLoading: (isLoading: boolean) => void;
   clearAuth: () => void;
   expireSession: () => void;

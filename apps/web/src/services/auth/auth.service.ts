@@ -32,7 +32,7 @@ export class AuthService extends CoreService {
   updateProfile(
     payload: UpdateProfilePayload,
   ): Promise<BaseResponse<UserInfo>> {
-    return this._post<UserInfo>(ApiEndpointEnum.UPDATE_PROFILE, payload);
+    return this._put<UserInfo>(ApiEndpointEnum.UPDATE_PROFILE, payload);
   }
 
   logout(): Promise<BaseResponse<void>> {

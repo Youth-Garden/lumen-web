@@ -2,10 +2,10 @@ export interface UserInfo {
   id: string;
   email: string;
   role: string;
-  fullName?: string;
-  avatarUrl?: string;
-  phone?: string;
-  createdAt?: string | Date;
+  fullName: string | null;
+  avatarUrl: string | null;
+  phone: string | null;
+  createdAt: string;
 }
 
 export interface AuthTokens {
@@ -25,6 +25,6 @@ export interface VerifyEmailOtpPayload {
 
 export interface UpdateProfilePayload {
   fullName?: string;
-  avatarUrl?: string;
-  phone?: string;
+  avatarUrl?: string | null;
+  phone?: string | null;
 }

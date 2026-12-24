@@ -2,7 +2,7 @@ import { AxiosError, type AxiosAdapter } from 'axios';
 import { describe, expect, it, vi } from 'vitest';
 import { BaseApiService } from '../base-api.service';
 import { ApiError } from '../types';
-import { getHttpStatus } from '../utils';
+import { getHttpStatus, getInvalidFields } from '../utils';
 
 class TestService extends BaseApiService {
   constructor(adapter: AxiosAdapter) {
@@ -56,5 +56,20 @@ describe('getHttpStatus', () => {
   it('should return undefined when the error is not an API error', () => {
     expect(getHttpStatus(new Error('boom'))).toBeUndefined();
     expect(getHttpStatus(new ApiError('failed', null))).toBeUndefined();
+  });
+});
+
+describe('getInvalidFields', () => {
+  it('should list the fields rejected by the API', () => {
+    const error = new ApiError('failed', {
+      errors: [{ field: 'phone', message: 'invalid' }, { message: 'general' }],
+    });
+
+    expect(getInvalidFields(error)).toEqual(['phone']);
+  });
+
+  it('should return an empty list when there are no field errors', () => {
+    expect(getInvalidFields(new ApiError('failed', null))).toEqual([]);
+    expect(getInvalidFields(new Error('boom'))).toEqual([]);
   });
 });

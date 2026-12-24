@@ -9,17 +9,14 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  Input,
-  Label,
 } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { useTranslations } from 'next-intl';
 import { useToggle } from '@lumen/hooks';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 
-import { useUpdateProfile } from '@/features/auth/hooks/use-update-profile';
 import { UserInfo } from '@/services/auth';
+
+import { ProfileForm } from './profile-form';
 
 interface ProfileCardProps {
   user: UserInfo | null;
@@ -28,23 +25,6 @@ interface ProfileCardProps {
 export function ProfileCard({ user }: ProfileCardProps) {
   const t = useTranslations('Settings');
   const [isEditing, , setIsEditing] = useToggle(false);
-  const { mutate: updateProfile, isPending } = useUpdateProfile();
-
-  const form = useForm({
-    defaultValues: {
-      fullName: user?.fullName ?? '',
-      avatarUrl: user?.avatarUrl ?? '',
-    },
-  });
-
-  const handleSubmit = form.handleSubmit((data) => {
-    updateProfile(data, {
-      onSuccess: () => {
-        toast.success(t('profileUpdateSuccess'));
-        setIsEditing(false);
-      },
-    });
-  });
 
   const initials = user?.fullName
     ? user.fullName
@@ -87,6 +67,9 @@ export function ProfileCard({ user }: ProfileCardProps) {
               {user?.fullName ?? '—'}
             </p>
             <p className="text-sm text-muted-foreground">{user?.email}</p>
+            {user?.phone && (
+              <p className="text-sm text-muted-foreground">{user.phone}</p>
+            )}
             <p className="text-xs text-muted-foreground">
               {user?.role?.toUpperCase() === 'ADMIN'
                 ? t('profile.roleAdmin')
@@ -95,39 +78,8 @@ export function ProfileCard({ user }: ProfileCardProps) {
           </div>
         </div>
 
-        {isEditing && (
-          <form
-            onSubmit={handleSubmit}
-            className="mt-6 space-y-4 border-t pt-4"
-          >
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="fullName">{t('profile.fullName')}</Label>
-                <Input id="fullName" {...form.register('fullName')} />
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="avatarUrl">{t('profile.avatarUrl')}</Label>
-                <Input
-                  id="avatarUrl"
-                  placeholder="https://..."
-                  {...form.register('avatarUrl')}
-                />
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <Button type="submit" size="sm" disabled={isPending}>
-                {isPending ? t('buttons.saving') : t('buttons.saveChanges')}
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => setIsEditing(false)}
-              >
-                {t('buttons.cancel')}
-              </Button>
-            </div>
-          </form>
+        {isEditing && user && (
+          <ProfileForm user={user} onClose={() => setIsEditing(false)} />
         )}
       </CardContent>
     </Card>
