@@ -9,11 +9,13 @@ export interface PronunciationOptions {
   audioUsUrl?: string;
   audioUkUrl?: string;
   accent?: PronunciationAccent;
+  allowSpeechFallback?: boolean;
 }
 
 export function usePronunciation() {
   const [playingAccent, setPlayingAccent] =
     useState<PronunciationAccent | null>(null);
+  const [failedAudioUrl, setFailedAudioUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lastPlayTimeRef = useRef<number>(0);
   const lastKeyRef = useRef<string>('');
@@ -87,6 +89,7 @@ export function usePronunciation() {
   const playPronunciation = useCallback(
     (options: PronunciationOptions) => {
       const selectedAccent = options.accent || PronunciationAccent.US;
+      const allowSpeechFallback = options.allowSpeechFallback !== false;
       const remoteAudioUrl =
         selectedAccent === PronunciationAccent.UK
           ? options.audioUkUrl
@@ -105,9 +108,12 @@ export function usePronunciation() {
       lastKeyRef.current = currentKey;
 
       stopPronunciation();
+      setFailedAudioUrl(null);
 
       if (!remoteAudioUrl) {
-        speakWithSynthesis(options.term, selectedAccent);
+        if (allowSpeechFallback) {
+          speakWithSynthesis(options.term, selectedAccent);
+        }
         return;
       }
 
@@ -120,23 +126,27 @@ export function usePronunciation() {
 
       // One failure is reported by both `onerror` and `play()`, possibly after
       // the audio was stopped; only the first report for the current audio counts.
-      const speakInstead = () => {
+      const handleFailure = () => {
         if (audioRef.current !== audio) return;
         audioRef.current = null;
         setPlayingAccent(null);
-        speakWithSynthesis(options.term, selectedAccent);
+        if (allowSpeechFallback) {
+          speakWithSynthesis(options.term, selectedAccent);
+        } else {
+          setFailedAudioUrl(remoteAudioUrl);
+        }
       };
 
       audio.onended = () => {
         if (audioRef.current === audio) setPlayingAccent(null);
       };
-      audio.onerror = speakInstead;
+      audio.onerror = handleFailure;
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch((err: unknown) => {
           const errorName = (err as Error)?.name;
-          if (errorName !== 'AbortError') speakInstead();
+          if (errorName !== 'AbortError') handleFailure();
         });
       }
     },
@@ -148,5 +158,6 @@ export function usePronunciation() {
     stopPronunciation,
     isPlaying: Boolean(playingAccent),
     playingAccent,
+    failedAudioUrl,
   };
 }

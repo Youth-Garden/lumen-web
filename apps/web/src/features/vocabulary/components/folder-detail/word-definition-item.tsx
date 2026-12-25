@@ -11,6 +11,7 @@ import { useLocale } from '@/shared/hooks';
 import { Locale, getSecondaryI18nText, i18nText } from '@lumen/utils';
 import { normalizePartOfSpeech } from '@/shared/utils';
 
+import { DefinitionPronunciationRow } from './definition-pronunciation-row';
 import { RelationBadge } from './relation-badge';
 
 function renderHighlightedSentence(sentence: string, term: string) {
@@ -63,6 +64,13 @@ export function WordDefinitionItem({
         <p className="text-xs font-semibold italic text-muted-foreground uppercase tracking-wide">
           {partOfSpeech}
         </p>
+      )}
+
+      {definition.pronunciation && (
+        <DefinitionPronunciationRow
+          term={term}
+          pronunciation={definition.pronunciation}
+        />
       )}
 
       {primaryText && (

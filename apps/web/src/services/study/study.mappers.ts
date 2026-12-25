@@ -1,5 +1,8 @@
 import { toI18nString } from '@lumen/shared-api';
-import type { VocabularyWord } from '../vocabulary';
+import {
+  definitionPronunciationMapper,
+  type VocabularyWord,
+} from '../vocabulary';
 import {
   FlashcardRating,
   type DueWord,
@@ -32,6 +35,7 @@ export const dueWordMapper = (raw: any): DueWord => ({
         id: def?.id ?? '',
         partOfSpeech: def?.partOfSpeech,
         definition: toI18nString(def?.definition),
+        pronunciation: definitionPronunciationMapper(def?.pronunciation),
         examples: [],
       }))
     : [],

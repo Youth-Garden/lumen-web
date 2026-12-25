@@ -29,6 +29,7 @@ const createMockWord = (
       id: `def-${id}`,
       partOfSpeech: 'noun',
       definition: { en: `${term} meaning`, vi: `${term} meaning` },
+      pronunciation: null,
       examples: [],
     },
   ],

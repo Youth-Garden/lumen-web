@@ -22,10 +22,18 @@ export interface VocabularyExample {
   sentence: I18nString;
 }
 
+export interface DefinitionPronunciation {
+  phoneticUs: string | null;
+  phoneticUk: string | null;
+  audioUsUrl: string | null;
+  audioUkUrl: string | null;
+}
+
 export interface VocabularyDefinition {
   id: string;
   partOfSpeech: string;
   definition: I18nString;
+  pronunciation: DefinitionPronunciation | null;
   examples: VocabularyExample[];
   relations?: WordRelation[];
 }

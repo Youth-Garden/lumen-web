@@ -3,10 +3,11 @@
 import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
 
-import type {
-  VocabularyDefinition,
-  VocabularyWord,
+import {
+  hasDefinitionPronunciation,
+  type VocabularyWord,
 } from '@/services/vocabulary';
+import { DefinitionPronunciationRow } from '@/features/vocabulary/components/folder-detail/definition-pronunciation-row';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
 import { normalizePartOfSpeech } from '@/shared/utils';
 import { i18nText } from '@lumen/utils';
@@ -19,6 +20,7 @@ interface StudyFlashcardProps {
   card: VocabularyWord;
   isFlipped: boolean;
   showShortcuts: boolean;
+  failedAudioUrl?: string | null;
   onFlip: () => void;
   onPlayUsAudio: (event: React.MouseEvent) => void;
   onPlayUkAudio: (event: React.MouseEvent) => void;
@@ -29,6 +31,7 @@ export function StudyFlashcard({
   card,
   isFlipped,
   showShortcuts,
+  failedAudioUrl = null,
   onFlip,
   onPlayUsAudio,
   onPlayUkAudio,
@@ -37,8 +40,17 @@ export function StudyFlashcard({
   const t = useTranslations('Vocabulary.Study');
   const locale = useLocale();
   const definitions = card.definitions || [];
+  const strictAudio = hasDefinitionPronunciation(card);
+  const usAudioUrl = card.audioUsUrl || card.audioUrl || null;
+  const ukAudioUrl = card.audioUkUrl || null;
   const phoneticUs = card.phoneticUs || card.phonetic || '';
-  const phoneticUk = card.phoneticUk || card.phonetic || '';
+  const phoneticUk = strictAudio
+    ? card.phoneticUk || ''
+    : card.phoneticUk || card.phonetic || '';
+  const usFailed =
+    strictAudio && Boolean(usAudioUrl) && failedAudioUrl === usAudioUrl;
+  const ukFailed =
+    strictAudio && Boolean(ukAudioUrl) && failedAudioUrl === ukAudioUrl;
 
   return (
     <div
@@ -70,50 +82,82 @@ export function StudyFlashcard({
               onClick={(event) => event.stopPropagation()}
             >
               {/* US Audio */}
-              <Button
-                variant="ghost"
-                type="button"
-                onClick={onPlayUsAudio}
-                size="sm"
-                className="h-auto py-1 px-2.5 gap-2.5 group"
-                title={t('listenUsHint')}
-              >
-                <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
-                  <Icons
-                    name="volume-2"
-                    className="w-3.5 h-3.5 text-primary-strong"
-                  />
-                </div>
-                <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
+              {!strictAudio || usAudioUrl ? (
+                <Button
+                  variant="ghost"
+                  type="button"
+                  onClick={onPlayUsAudio}
+                  size="sm"
+                  className="h-auto py-1 px-2.5 gap-2.5 group"
+                  title={t('listenUsHint')}
+                >
+                  <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
+                    <Icons
+                      name="volume-2"
+                      className="w-3.5 h-3.5 text-primary-strong"
+                    />
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
+                    <span className="font-sans font-bold text-foreground mr-1">
+                      US
+                    </span>
+                    {phoneticUs
+                      ? `/${phoneticUs.replace(/^\/|\/$/g, '')}/`
+                      : ''}
+                  </span>
+                  {usFailed && (
+                    <span className="text-xs text-destructive">
+                      {t('audioLoadFailed')}
+                    </span>
+                  )}
+                </Button>
+              ) : phoneticUs ? (
+                <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground py-1 px-2.5">
                   <span className="font-sans font-bold text-foreground mr-1">
                     US
                   </span>
-                  {phoneticUs ? `/${phoneticUs.replace(/^\/|\/$/g, '')}/` : ''}
+                  {`/${phoneticUs.replace(/^\/|\/$/g, '')}/`}
                 </span>
-              </Button>
+              ) : null}
 
               {/* UK Audio */}
-              <Button
-                variant="ghost"
-                type="button"
-                onClick={onPlayUkAudio}
-                size="sm"
-                className="h-auto py-1 px-2.5 gap-2.5 group"
-                title={t('listenUkHint')}
-              >
-                <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
-                  <Icons
-                    name="volume-2"
-                    className="w-3.5 h-3.5 text-primary-strong"
-                  />
-                </div>
-                <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
+              {!strictAudio || ukAudioUrl ? (
+                <Button
+                  variant="ghost"
+                  type="button"
+                  onClick={onPlayUkAudio}
+                  size="sm"
+                  className="h-auto py-1 px-2.5 gap-2.5 group"
+                  title={t('listenUkHint')}
+                >
+                  <div className="w-7 h-7 rounded-md bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
+                    <Icons
+                      name="volume-2"
+                      className="w-3.5 h-3.5 text-primary-strong"
+                    />
+                  </div>
+                  <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground">
+                    <span className="font-sans font-bold text-foreground mr-1">
+                      UK
+                    </span>
+                    {phoneticUk
+                      ? `/${phoneticUk.replace(/^\/|\/$/g, '')}/`
+                      : ''}
+                  </span>
+                  {ukFailed && (
+                    <span className="text-xs text-destructive">
+                      {t('audioLoadFailed')}
+                    </span>
+                  )}
+                </Button>
+              ) : phoneticUk ? (
+                <span className="text-xs sm:text-sm font-medium font-mono text-muted-foreground py-1 px-2.5">
                   <span className="font-sans font-bold text-foreground mr-1">
                     UK
                   </span>
-                  {phoneticUk ? `/${phoneticUk.replace(/^\/|\/$/g, '')}/` : ''}
+                  {`/${phoneticUk.replace(/^\/|\/$/g, '')}/`}
                 </span>
-              </Button>
+              ) : null}
             </div>
           </div>
 
@@ -168,6 +212,13 @@ export function StudyFlashcard({
                         <p className="italic text-xs sm:text-sm text-muted-foreground underline underline-offset-4 decoration-muted-foreground/30">
                           {pos}
                         </p>
+                      )}
+                      {def.pronunciation && (
+                        <DefinitionPronunciationRow
+                          term={card.term}
+                          pronunciation={def.pronunciation}
+                          centered
+                        />
                       )}
                       <p className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                         {meaning}

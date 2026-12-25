@@ -94,4 +94,32 @@ describe('usePronunciation', () => {
 
     expect(speak).not.toHaveBeenCalled();
   });
+
+  it('should never use browser speech when fallback is disabled and no file exists', () => {
+    const { result } = renderHook(() => usePronunciation());
+    act(() => {
+      result.current.playPronunciation({
+        term: 'object',
+        allowSpeechFallback: false,
+      });
+    });
+
+    expect(speak).not.toHaveBeenCalled();
+    expect(result.current.failedAudioUrl).toBeNull();
+  });
+
+  it('should record failure without browser speech when fallback is disabled and audio fails', async () => {
+    const { result } = renderHook(() => usePronunciation());
+    act(() => {
+      result.current.playPronunciation({
+        term: 'object',
+        audioUsUrl: '/audio/object-verb-us.mp3',
+        allowSpeechFallback: false,
+      });
+    });
+    await failAudio(FakeAudio.last);
+
+    expect(speak).not.toHaveBeenCalled();
+    expect(result.current.failedAudioUrl).toBe('/audio/object-verb-us.mp3');
+  });
 });

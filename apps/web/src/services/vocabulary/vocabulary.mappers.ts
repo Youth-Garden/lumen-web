@@ -1,5 +1,6 @@
 import { toI18nString } from '@lumen/shared-api';
 import {
+  DefinitionPronunciation,
   VocabularyWord,
   Folder,
   FolderTopic,
@@ -8,6 +9,27 @@ import {
   WordRelation,
   WordRelationType,
 } from './vocabulary.types';
+
+const toNullableString = (value: unknown): string | null =>
+  typeof value === 'string' && value.trim() ? value.trim() : null;
+
+export const definitionPronunciationMapper = (
+  raw: unknown,
+): DefinitionPronunciation | null => {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const record = raw as Record<string, unknown>;
+  return {
+    phoneticUs: toNullableString(record.phoneticUs),
+    phoneticUk: toNullableString(record.phoneticUk),
+    audioUsUrl: toNullableString(record.audioUsUrl),
+    audioUkUrl: toNullableString(record.audioUkUrl),
+  };
+};
+
+export const hasDefinitionPronunciation = (
+  word: Pick<VocabularyWord, 'definitions'> | null | undefined,
+): boolean =>
+  Boolean(word?.definitions?.some((def) => def.pronunciation !== null));
 
 const RELATION_TYPES = new Set<string>(Object.values(WordRelationType));
 
@@ -88,6 +110,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
             id: def.id || '',
             partOfSpeech: def.partOfSpeech || '',
             definition: toI18nString(def.definition),
+            pronunciation: definitionPronunciationMapper(def.pronunciation),
             examples: Array.isArray(def.examples)
               ? def.examples
                   .filter((ex: any) => Boolean(ex && typeof ex === 'object'))
@@ -183,6 +206,7 @@ export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
             id: `${item.wordId || item.flashcardId || 'def'}-0`,
             partOfSpeech: item.partOfSpeech || '',
             definition: toI18nString(item.definition),
+            pronunciation: null,
             examples: [],
           },
         ],
