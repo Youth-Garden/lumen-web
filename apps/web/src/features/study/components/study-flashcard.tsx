@@ -118,11 +118,8 @@ export function StudyFlashcard({
           </div>
 
           {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground/50 font-normal select-none pointer-events-none">
-            <Icons
-              name="rotate-cw"
-              className="w-3 h-3 text-muted-foreground/40"
-            />
+          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
+            <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
             <span>
               {t('flip')}
               {showShortcuts ? ` - ${t('pressSpace')}` : ''}
@@ -184,11 +181,8 @@ export function StudyFlashcard({
           </div>
 
           {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground/50 font-normal select-none pointer-events-none">
-            <Icons
-              name="rotate-cw"
-              className="w-3 h-3 text-muted-foreground/40"
-            />
+          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
+            <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
             <span>
               {t('flip')}
               {showShortcuts ? ` - ${t('pressSpace')}` : ''}

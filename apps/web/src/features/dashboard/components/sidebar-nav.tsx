@@ -73,7 +73,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
             )}
           >
             <div className="overflow-hidden min-w-0 whitespace-nowrap">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground/60 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
                 {t(group.groupKey)}
               </span>
             </div>
@@ -98,7 +98,7 @@ export function SidebarNav({ collapsed = false, onNavigate }: SidebarNavProps) {
                   onClick={onNavigate}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'flex items-center h-11 w-full rounded-xl transition-colors duration-200 outline-none text-sm font-medium overflow-hidden',
+                    'flex items-center h-11 w-full rounded-xl transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background text-sm font-medium overflow-hidden',
                     isActive
                       ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
                       : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',

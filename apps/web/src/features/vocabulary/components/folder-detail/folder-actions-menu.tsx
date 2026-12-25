@@ -36,7 +36,7 @@ export function FolderActionsMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={t('folderActions')}
       >
         <Icons name="more-horizontal" className="h-4 w-4" />

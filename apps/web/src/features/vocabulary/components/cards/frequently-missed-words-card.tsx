@@ -127,7 +127,7 @@ export function FrequentlyMissedWordsCard({
                 <div className="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-muted/40">
                   <Image
                     src={card.imageUrl}
-                    alt={card.term}
+                    alt=""
                     fill
                     sizes="48px"
                     className="object-cover"

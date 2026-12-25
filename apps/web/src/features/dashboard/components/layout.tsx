@@ -103,7 +103,7 @@ function DashboardContent({
                               )}
                             </BreadcrumbItem>
                             {!isLast && (
-                              <BreadcrumbSeparator className="text-muted-foreground/40 [&>svg]:size-3 mx-0 px-0" />
+                              <BreadcrumbSeparator className="text-muted-foreground [&>svg]:size-3 mx-0 px-0" />
                             )}
                           </React.Fragment>
                         );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale } from '@/shared/hooks';
+import { Link } from '@/shared/i18n/routing';
 import { useTranslations } from 'next-intl';
 
 import { PageTitle } from '@/shared/components/page-title';
@@ -19,7 +20,8 @@ export interface FolderTopicGridProps {
   selectedTopic: string | null;
   topics?: FolderTopic[];
   topicStats?: FolderTopic[];
-  onSelectTopic: (topicName: string) => void;
+  onSelectTopic?: (topicName: string) => void;
+  getTopicHref?: (topicIdentifier: string) => string;
   onGoBack?: () => void;
   actions?: ReactNode;
 }
@@ -32,6 +34,7 @@ export function FolderTopicGrid({
   topics,
   topicStats,
   onSelectTopic,
+  getTopicHref,
   actions,
 }: FolderTopicGridProps) {
   const t = useTranslations('Vocabulary.Folders');
@@ -62,6 +65,7 @@ export function FolderTopicGrid({
             topicItem.name || topicItem.topic,
             Locale.EN,
           );
+          const topicIdentifier = topicItem.id || topicRawEn;
           const isSelected =
             selectedTopic === topicItem.id || selectedTopic === topicRawEn;
           const title = i18nText(topicItem.name || topicItem.topic, locale);
@@ -73,14 +77,12 @@ export function FolderTopicGrid({
               ? Math.min(1, learnedCount / topicItem.count)
               : 0;
 
-          return (
-            <div
-              key={topicItem.id}
-              onClick={() => onSelectTopic(topicItem.id || topicRawEn)}
-              className={`flex flex-col items-center justify-between text-center select-none cursor-pointer transition-all duration-200 p-2.5 rounded-2xl w-36 sm:w-40 ${
-                isSelected ? 'bg-primary/10 shadow-sm' : 'hover:bg-muted/40'
-              }`}
-            >
+          const tileClassName = `flex flex-col items-center justify-between text-center select-none cursor-pointer transition-all duration-200 p-2.5 rounded-2xl w-36 sm:w-40 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+            isSelected ? 'bg-primary/10 shadow-sm' : 'hover:bg-muted/40'
+          }`;
+
+          const tileContent = (
+            <>
               {/* Circular Avatar with Circular Progress Ring */}
               <div className="relative w-22 h-22 sm:w-24 sm:h-24 flex items-center justify-center">
                 <Icons
@@ -93,7 +95,7 @@ export function FolderTopicGrid({
                   {topicImg ? (
                     <Image
                       src={topicImg}
-                      alt={title}
+                      alt=""
                       fill
                       sizes="72px"
                       className="object-cover"
@@ -127,7 +129,33 @@ export function FolderTopicGrid({
                   <span>{dueCount}</span>
                 </div>
               </div>
-            </div>
+            </>
+          );
+
+          const topicHref = getTopicHref?.(topicIdentifier);
+
+          if (topicHref) {
+            return (
+              <Link
+                key={topicItem.id}
+                href={topicHref}
+                className={tileClassName}
+              >
+                {tileContent}
+              </Link>
+            );
+          }
+
+          return (
+            <button
+              key={topicItem.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onSelectTopic?.(topicIdentifier)}
+              className={tileClassName}
+            >
+              {tileContent}
+            </button>
           );
         })}
       </div>

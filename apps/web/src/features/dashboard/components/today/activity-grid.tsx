@@ -38,7 +38,7 @@ export function ActivityGrid({ calendar, isFullYear }: ActivityGridProps) {
       role="group"
       aria-label={t('activityTitle')}
       tabIndex={isFullYear ? 0 : undefined}
-      className="overflow-x-auto p-0.5"
+      className="overflow-x-auto p-0.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className={cn(isFullYear && 'min-w-155')}>
         <div

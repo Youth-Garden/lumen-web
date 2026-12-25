@@ -238,7 +238,7 @@ export function WordDetailSheet({
               <div className="relative w-44 h-44 rounded-2xl overflow-hidden shadow-xs border border-border/40">
                 <Image
                   src={activeWord.imageUrl}
-                  alt={activeWord.term}
+                  alt=""
                   fill
                   sizes="176px"
                   className="object-cover"

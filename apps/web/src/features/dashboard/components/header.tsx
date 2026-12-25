@@ -74,7 +74,7 @@ export function Header() {
             name="search"
             className="h-4 w-4 text-muted-foreground group-hover:text-primary-strong transition-colors shrink-0"
           />
-          <span className="truncate font-medium text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
+          <span className="truncate font-medium text-xs text-muted-foreground group-hover:text-foreground transition-colors">
             {t('searchPlaceholder')}
           </span>
         </span>
@@ -90,7 +90,7 @@ export function Header() {
         <NotificationDropdown />
 
         <DropdownMenu>
-          <DropdownMenuTrigger className="h-8 w-8 rounded-full outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+          <DropdownMenuTrigger className="h-8 w-8 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             <Avatar className="h-8 w-8 shadow-xs after:border-none">
               <AvatarImage
                 src={user?.avatarUrl}

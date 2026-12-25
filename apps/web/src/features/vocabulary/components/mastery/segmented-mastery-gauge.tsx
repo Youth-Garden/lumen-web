@@ -31,7 +31,7 @@ export function SegmentedMasteryGauge({
           : undefined
       }
       className={cn(
-        'flex flex-col items-center space-y-1 outline-none focus:outline-none focus-visible:outline-none',
+        'flex flex-col items-center space-y-1 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring',
         onClick && 'cursor-pointer hover:opacity-80 transition-opacity',
       )}
     >

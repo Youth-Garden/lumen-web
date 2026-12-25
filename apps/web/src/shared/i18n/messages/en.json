@@ -1,6 +1,8 @@
 {
   "Common": {
+    "close": "Close",
     "notifications": "Notifications",
+    "notificationsLabel": "{count, plural, =0 {Notifications, no unread} one {Notifications, # unread} other {Notifications, # unread}}",
     "noNotifications": "No notifications",
     "allCaughtUp": "You're all caught up!",
     "markAllAsRead": "Mark all as read"

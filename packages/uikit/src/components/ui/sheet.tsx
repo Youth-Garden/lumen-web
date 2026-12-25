@@ -5,6 +5,7 @@ import * as React from 'react';
 import { Icons } from '@lumen/uikit/icons';
 import { cn } from '@lumen/uikit/utils';
 import { IconButton } from './button';
+import { useUikitLabels } from './uikit-labels';
 
 interface SheetContextValue {
   open?: boolean;
@@ -39,6 +40,7 @@ function Sheet({
 
 interface TriggerProps extends React.ComponentProps<'button'> {
   render?: React.ReactElement;
+  closeLabel?: string;
 }
 
 function SheetTrigger({ children, onClick, render, ...props }: TriggerProps) {
@@ -69,9 +71,12 @@ function SheetClose({
   onClick,
   render,
   className,
+  closeLabel,
   ...props
 }: TriggerProps) {
   const context = React.useContext(SheetContext);
+  const { close } = useUikitLabels();
+  const resolvedCloseLabel = closeLabel ?? close;
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
@@ -106,12 +111,12 @@ function SheetClose({
     <IconButton
       type="button"
       data-slot="sheet-close"
+      aria-label={resolvedCloseLabel}
       className={cn('shrink-0', className)}
       onClick={handleClick}
       {...props}
     >
-      <Icons name="close" className="h-4 w-4" />
-      <span className="sr-only">Close</span>
+      <Icons name="close" className="h-4 w-4" aria-hidden="true" />
     </IconButton>
   );
 }
@@ -121,6 +126,7 @@ interface SheetContentProps extends React.ComponentProps<'div'> {
   showCloseButton?: boolean;
   centered?: boolean;
   onDismiss?: () => void;
+  closeLabel?: string;
 }
 
 function SheetContent({
@@ -130,9 +136,12 @@ function SheetContent({
   showCloseButton = true,
   centered = false,
   onDismiss,
+  closeLabel,
   ...props
 }: SheetContentProps) {
   const context = React.useContext(SheetContext);
+  const { close } = useUikitLabels();
+  const resolvedCloseLabel = closeLabel ?? close;
   const handleClose = onDismiss ?? context?.onDismiss;
 
   return (
@@ -157,9 +166,13 @@ function SheetContent({
     >
       {children}
       {showCloseButton && (
-        <IconButton className="absolute top-3 right-3" onClick={handleClose}>
-          <Icons name="close" />
-          <span className="sr-only">Close</span>
+        <IconButton
+          type="button"
+          aria-label={resolvedCloseLabel}
+          className="absolute top-3 right-3"
+          onClick={handleClose}
+        >
+          <Icons name="close" aria-hidden="true" />
         </IconButton>
       )}
     </div>

@@ -67,7 +67,7 @@ export function MasteryFlowerDialog({
                         {t('notLearnedSeed')}
                       </span>
                     </p>
-                    <p className="text-[11px] text-muted-foreground/80">
+                    <p className="text-[11px] text-muted-foreground">
                       {t('seedHint')}
                     </p>
                   </>
@@ -79,7 +79,7 @@ export function MasteryFlowerDialog({
                         title: repetitionLevels[currentLevel - 1]?.title,
                       })}
                     </p>
-                    <p className="text-[11px] text-muted-foreground/80">
+                    <p className="text-[11px] text-muted-foreground">
                       {t('nextOptimalReview', {
                         time: repetitionLevels[currentLevel - 1]?.time,
                       })}

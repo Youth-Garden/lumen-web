@@ -1,6 +1,8 @@
 {
   "Common": {
+    "close": "Đóng",
     "notifications": "Thông báo",
+    "notificationsLabel": "{count, plural, =0 {Thông báo, không có tin chưa đọc} other {Thông báo, # tin chưa đọc}}",
     "noNotifications": "Không có thông báo",
     "allCaughtUp": "Bạn đã đọc hết thông báo!",
     "markAllAsRead": "Đánh dấu tất cả đã đọc"

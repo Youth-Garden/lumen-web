@@ -228,7 +228,7 @@ export function PlantMasteryRing({
         type="button"
         onClick={onClick}
         title={title}
-        className={`p-1 rounded-full hover:bg-muted/40 transition-transform active:scale-95 cursor-pointer outline-none focus:outline-none focus-visible:outline-none select-none ${className}`}
+        className={`p-1 rounded-full hover:bg-muted/40 transition-transform active:scale-95 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring select-none ${className}`}
       >
         {content}
       </button>

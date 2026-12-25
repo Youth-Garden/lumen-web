@@ -4,6 +4,7 @@ import { Icons } from '@lumen/uikit/icons';
 import { cn } from '@lumen/uikit/utils';
 import * as React from 'react';
 import { Button, IconButton } from './button';
+import { useUikitLabels } from './uikit-labels';
 
 interface DialogContextValue {
   open?: boolean;
@@ -38,6 +39,7 @@ function Dialog({
 
 interface TriggerProps extends React.ComponentProps<'button'> {
   render?: React.ReactElement;
+  closeLabel?: string;
 }
 
 function DialogTrigger({ children, onClick, render, ...props }: TriggerProps) {
@@ -67,9 +69,12 @@ function DialogClose({
   onClick,
   render,
   className,
+  closeLabel,
   ...props
 }: TriggerProps) {
   const context = React.useContext(DialogContext);
+  const { close } = useUikitLabels();
+  const resolvedCloseLabel = closeLabel ?? close;
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
@@ -104,12 +109,12 @@ function DialogClose({
     <IconButton
       type="button"
       data-slot="dialog-close"
+      aria-label={resolvedCloseLabel}
       className={cn('shrink-0', className)}
       onClick={handleClick}
       {...props}
     >
-      <Icons name="close" className="h-4 w-4" />
-      <span className="sr-only">Close</span>
+      <Icons name="close" className="h-4 w-4" aria-hidden="true" />
     </IconButton>
   );
 }
@@ -118,6 +123,7 @@ interface DialogContentProps extends React.ComponentProps<'div'> {
   showCloseButton?: boolean;
   variant?: 'default' | 'fullscreen';
   onDismiss?: () => void;
+  closeLabel?: string;
 }
 
 function DialogContent({
@@ -126,9 +132,12 @@ function DialogContent({
   showCloseButton,
   variant = 'default',
   onDismiss,
+  closeLabel,
   ...props
 }: DialogContentProps) {
   const context = React.useContext(DialogContext);
+  const { close } = useUikitLabels();
+  const resolvedCloseLabel = closeLabel ?? close;
   const handleClose = onDismiss ?? context?.onDismiss;
   const isFullscreen = variant === 'fullscreen';
   const shouldShowClose = showCloseButton ?? !isFullscreen;
@@ -151,11 +160,12 @@ function DialogContent({
       {children}
       {shouldShowClose && (
         <IconButton
+          type="button"
+          aria-label={resolvedCloseLabel}
           className="absolute top-2.5 right-2.5"
           onClick={handleClose}
         >
-          <Icons name="close" className="h-4 w-4" />
-          <span className="sr-only">Close</span>
+          <Icons name="close" className="h-4 w-4" aria-hidden="true" />
         </IconButton>
       )}
     </div>
@@ -191,12 +201,16 @@ function DialogFooter({
   showCloseButton = false,
   children,
   onDismiss,
+  closeLabel,
   ...props
 }: React.ComponentProps<'div'> & {
   showCloseButton?: boolean;
   onDismiss?: () => void;
+  closeLabel?: string;
 }) {
   const context = React.useContext(DialogContext);
+  const { close } = useUikitLabels();
+  const resolvedCloseLabel = closeLabel ?? close;
   const handleClose = onDismiss ?? context?.onDismiss;
 
   return (
@@ -211,7 +225,7 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <Button variant="outline" onClick={handleClose}>
-          Close
+          {resolvedCloseLabel}
         </Button>
       )}
     </div>

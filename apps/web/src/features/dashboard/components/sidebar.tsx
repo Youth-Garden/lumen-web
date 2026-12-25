@@ -61,7 +61,7 @@ export function Sidebar({ defaultCollapsed }: SidebarProps) {
         >
           <Link
             href={RouteEnum.DASHBOARD}
-            className="flex items-center gap-2 group whitespace-nowrap"
+            className="flex items-center gap-2 group whitespace-nowrap rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Logo showText iconSize={28} />
           </Link>

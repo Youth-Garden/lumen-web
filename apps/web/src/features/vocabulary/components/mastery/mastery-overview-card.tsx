@@ -96,7 +96,7 @@ export function MasteryOverviewCard({
             : undefined
         }
         className={cn(
-          'flex items-center justify-between outline-none focus:outline-none focus-visible:outline-none',
+          'flex items-center justify-between rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring',
           onViewDueWords &&
             'cursor-pointer group hover:opacity-80 transition-opacity select-none',
         )}

@@ -79,7 +79,7 @@ export function CurrentLearningFolderCard({
                 </span>
                 {dueCount > 0 && (
                   <>
-                    <span className="text-muted-foreground/60">•</span>
+                    <span className="text-muted-foreground">•</span>
                     <span className="flex items-center gap-1 text-amber-500 font-semibold">
                       <Icons name="clock" className="h-3 w-3" />
                       <span>{t('dueCountSummary', { count: dueCount })}</span>

@@ -3,17 +3,20 @@
 import { useTranslations } from 'next-intl';
 
 import { getFolderCoverUrl } from '@/features/vocabulary/utils';
-import { useLocale } from '@/shared/hooks';
-import { i18nText } from '@lumen/utils';
 import type { Folder } from '@/services/vocabulary';
+import { useLocale } from '@/shared/hooks';
+import { Link } from '@/shared/i18n/routing';
 import { Badge } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
+import { cn } from '@lumen/uikit/utils';
+import { i18nText } from '@lumen/utils';
 import Image from 'next/image';
 
 interface FolderCardProps {
   folder: Folder;
   isActive: boolean;
   isUserFolder?: boolean;
+  href?: string;
   onSelectFolder?: (folderId: string) => void;
   onViewFolderWords?: (folderId: string) => void;
 }
@@ -21,7 +24,7 @@ interface FolderCardProps {
 export function FolderCard({
   folder,
   isActive,
-  isUserFolder = false,
+  href,
   onSelectFolder,
   onViewFolderWords,
 }: FolderCardProps) {
@@ -43,15 +46,15 @@ export function FolderCard({
     }
   };
 
-  return (
-    <div
-      onClick={handleClick}
-      className="relative overflow-hidden rounded-2xl h-36 sm:h-40 p-3.5 flex flex-col justify-between select-none cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md border-none max-w-sm"
-    >
+  const cardClassName =
+    'relative overflow-hidden rounded-2xl h-36 sm:h-40 p-3.5 flex flex-col justify-between select-none cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md border-none max-w-sm w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background';
+
+  const cardContent = (
+    <>
       <div className="absolute inset-0 w-full h-full bg-muted overflow-hidden pointer-events-none">
         <Image
           src={coverUrl}
-          alt={folderDisplayName}
+          alt=""
           fill
           sizes="(max-width: 640px) 100vw, 260px"
           className="object-cover object-right"
@@ -91,6 +94,25 @@ export function FolderCard({
           </div>
         </div>
       </div>
-    </div>
+    </>
+  );
+
+  if (href && !onSelectFolder) {
+    return (
+      <Link href={href} className={cn(cardClassName)}>
+        {cardContent}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-pressed={onSelectFolder ? isActive : undefined}
+      className={cn(cardClassName)}
+    >
+      {cardContent}
+    </button>
   );
 }

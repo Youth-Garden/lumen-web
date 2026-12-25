@@ -8,7 +8,7 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import type { ReactElement } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SaveToFolderSheet } from '@/features/vocabulary/components/dialogs/save-to-folder-sheet';
@@ -21,6 +21,12 @@ import { DueWordsPage } from '../due-words-page';
 import { FolderListPage } from '../folder-list-page';
 import { FolderSelectionPage } from '../folder-selection-page';
 import { VocabularyListPage } from '../vocabulary-list-page';
+
+vi.mock('@/shared/i18n/routing', () => ({
+  Link: ({ children, ...props }: ComponentProps<'a'>) => (
+    <a {...props}>{children}</a>
+  ),
+}));
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), back: vi.fn() }),

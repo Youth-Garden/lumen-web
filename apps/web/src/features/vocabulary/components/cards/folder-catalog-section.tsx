@@ -2,7 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 
+import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
+import { formatUrl } from '@lumen/shared-api';
 import { i18nText } from '@lumen/utils';
 import type { Folder } from '@/services/vocabulary';
 import { Button, Skeleton } from '@lumen/uikit/components';
@@ -14,7 +16,7 @@ interface FolderCatalogSectionProps {
   folders: Folder[];
   activeFolderId: string | null;
   isLoading?: boolean;
-  onViewFolder: (folderId: string) => void;
+  onViewFolder?: (folderId: string) => void;
   onCreateFolder?: () => void;
 }
 
@@ -98,6 +100,7 @@ export function FolderCatalogSection({
                   folder={folder}
                   isActive={folder.id === activeFolderId}
                   isUserFolder={true}
+                  href={formatUrl(RouteEnum.FOLDER_DETAIL, { id: folder.id })}
                   onViewFolderWords={onViewFolder}
                 />
               ))}
@@ -140,6 +143,7 @@ export function FolderCatalogSection({
                 folder={folder}
                 isActive={folder.id === activeFolderId}
                 isUserFolder={false}
+                href={formatUrl(RouteEnum.FOLDER_DETAIL, { id: folder.id })}
                 onViewFolderWords={onViewFolder}
               />
             ))}
