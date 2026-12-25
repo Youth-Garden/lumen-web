@@ -51,8 +51,8 @@ export function ProfileCard({ user }: ProfileCardProps) {
         )}
       </CardHeader>
       <CardContent>
-        <div className="flex items-center gap-4 pt-2">
-          <Avatar className="h-16 w-16">
+        <div className="flex items-start gap-4 pt-2">
+          <Avatar className="h-16 w-16 shrink-0">
             <AvatarImage
               src={user?.avatarUrl}
               alt={user?.fullName ?? 'Avatar'}
@@ -61,13 +61,17 @@ export function ProfileCard({ user }: ProfileCardProps) {
               {initials}
             </AvatarFallback>
           </Avatar>
-          <div>
-            <p className="text-lg font-semibold text-foreground">
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-semibold text-foreground break-words">
               {user?.fullName ?? '—'}
             </p>
-            <p className="text-sm text-muted-foreground">{user?.email}</p>
+            <p className="text-sm text-muted-foreground break-words">
+              {user?.email}
+            </p>
             {user?.phone && (
-              <p className="text-sm text-muted-foreground">{user.phone}</p>
+              <p className="text-sm text-muted-foreground break-words">
+                {user.phone}
+              </p>
             )}
           </div>
         </div>
