@@ -26,6 +26,7 @@ import { formatUrl, isMissingPageError } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';
 import { usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';
+import { decodeTopicParam } from '../utils/topic-url.utils';
 
 export function TopicDetailPage() {
   const t = useTranslations('Vocabulary.Folders');
@@ -35,28 +36,15 @@ export function TopicDetailPage() {
 
   const folderId = typeof params?.id === 'string' ? params.id : '';
   const rawTopic = typeof params?.topic === 'string' ? params.topic : '';
-  const topicName = useMemo(
-    () => (rawTopic ? decodeURIComponent(rawTopic) : ''),
+  const { topicName, isMalformed } = useMemo(
+    () => decodeTopicParam(rawTopic),
     [rawTopic],
   );
 
   const folderQuery = useVocabularyFolderDetail(folderId);
   const topicsQuery = useFolderTopics(folderId);
-  const wordsQuery = useFolderWordsInfinite(folderId, topicName, {
-    enabled: Boolean(folderId) && Boolean(topicName),
-  });
   const { data: folderDetail, isLoading: isLoadingFolder } = folderQuery;
   const { data: topics = [], isLoading: isLoadingTopics } = topicsQuery;
-  const {
-    data: wordsInfiniteData,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading: isLoadingWords,
-  } = wordsQuery;
-
-  const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
-  const startStudy = useStartStudy(presentStudyView);
 
   const topicInfo = useMemo(
     () =>
@@ -67,6 +55,24 @@ export function TopicDetailPage() {
       ),
     [topics, topicName],
   );
+
+  const resolvedTopic = topicInfo?.id || topicName;
+  const wordsQuery = useFolderWordsInfinite(folderId, resolvedTopic, {
+    enabled:
+      Boolean(folderId) &&
+      Boolean(resolvedTopic) &&
+      (!isMalformed || Boolean(topicInfo)),
+  });
+  const {
+    data: wordsInfiniteData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading: isLoadingWords,
+  } = wordsQuery;
+
+  const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const startStudy = useStartStudy(presentStudyView);
 
   const localizedTopicTitle = topicInfo
     ? i18nText(topicInfo.name || topicInfo.topic, locale)
@@ -118,7 +124,7 @@ export function TopicDetailPage() {
   const handleStudy = (mode: StudySessionMode) =>
     startStudy({
       folderId,
-      topic: topicName,
+      topic: resolvedTopic,
       mode,
       title: localizedTopicTitle || topicName,
       wordCount: words.length,

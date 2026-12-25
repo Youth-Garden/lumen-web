@@ -30,6 +30,7 @@ import { usePortal, usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 import { FolderActionsMenu } from '../components/folder-detail/folder-actions-menu';
 import { FolderTopicGrid } from '../components/folder-detail/folder-topic-grid';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';
+import { buildTopicDetailUrl } from '../utils/topic-url.utils';
 
 interface FolderDetailPageProps {
   folderId?: string;
@@ -92,12 +93,7 @@ export function FolderDetailPage({
 
   const handleTopicClick = (topicIdentifier: string) => {
     if (!topicIdentifier || !topicIdentifier.trim()) return;
-    router.push(
-      formatUrl(RouteEnum.FOLDER_TOPIC_DETAIL, {
-        id: folderId,
-        topic: encodeURIComponent(topicIdentifier.trim()),
-      }),
-    );
+    router.push(buildTopicDetailUrl(folderId, topicIdentifier));
   };
 
   const isLoading =
