@@ -4,7 +4,8 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import messages from '@/shared/i18n/messages/en.json';
+import enMessages from '@/shared/i18n/messages/en.json';
+import viMessages from '@/shared/i18n/messages/vi.json';
 
 import { SidebarNav } from '../sidebar-nav';
 
@@ -19,14 +20,18 @@ describe('SidebarNav', () => {
   afterEach(cleanup);
 
   it.each([
-    ['/', 'Today'],
-    ['/overview', 'Today'],
-    ['/vocabulary/due', 'Vocabulary'],
-    ['/settings', 'Settings'],
-  ])('marks one item at %s', (path, name) => {
+    ['en', enMessages, '/', 'Today'],
+    ['en', enMessages, '/overview', 'Today'],
+    ['en', enMessages, '/vocabulary/due', 'Vocabulary'],
+    ['en', enMessages, '/settings', 'Settings'],
+    ['vi', viMessages, '/', 'Hôm nay'],
+    ['vi', viMessages, '/overview', 'Hôm nay'],
+    ['vi', viMessages, '/vocabulary/due', 'Từ vựng'],
+    ['vi', viMessages, '/settings', 'Cài đặt'],
+  ])('marks one item in %s at %s', (locale, messages, path, name) => {
     pathname.value = path;
     render(
-      <NextIntlClientProvider locale="en" messages={messages}>
+      <NextIntlClientProvider locale={locale} messages={messages}>
         <TooltipProvider>
           <SidebarNav />
         </TooltipProvider>
