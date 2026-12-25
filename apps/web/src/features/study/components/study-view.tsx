@@ -86,6 +86,7 @@ export function StudyView({
     currentCardMastery,
     currentCardLearningStep,
     isPlaying,
+    failedAudioUrl,
     missedWordsList,
     handleFlip,
     handleMastered,
@@ -195,6 +196,7 @@ export function StudyView({
                       card={currentCard}
                       isFlipped={isFlipped}
                       showShortcuts={showShortcuts}
+                      failedAudioUrl={failedAudioUrl}
                       onFlip={handleFlip}
                       onPlayUsAudio={handlePlayUsAudio}
                       onPlayUkAudio={handlePlayUkAudio}

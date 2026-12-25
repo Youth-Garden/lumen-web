@@ -1,0 +1,16 @@
+{
+  "extends": "@lumen/typescript-config/react-library.json",
+  "compilerOptions": {
+    "strict": true,
+    "strictFunctionTypes": false,
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "baseUrl": ".",
+    "types": ["vite/client", "vitest/globals"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "vitest.setup.ts"]
+}

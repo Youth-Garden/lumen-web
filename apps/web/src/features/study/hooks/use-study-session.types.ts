@@ -40,6 +40,7 @@ export interface UseStudySessionReturn {
   isSubmitting: boolean;
   playingAccent: PronunciationAccent | null;
   isPlaying: boolean;
+  failedAudioUrl: string | null;
   missedWordsList: MissedWordStat[];
   settings: StudySettings;
   handleFlip: () => void;

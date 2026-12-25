@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { useTimeout } from '@lumen/hooks';
 import { usePronunciation } from '@/shared/hooks';
 import {
+  hasDefinitionPronunciation,
   PronunciationAccent,
   type VocabularyWord,
 } from '@/services/vocabulary';
@@ -29,8 +30,15 @@ export function useStudyAudio({
   isOpen,
   isFinished,
 }: UseStudyAudioProps) {
-  const { playPronunciation, stopPronunciation, isPlaying, playingAccent } =
-    usePronunciation();
+  const {
+    playPronunciation,
+    stopPronunciation,
+    isPlaying,
+    playingAccent,
+    failedAudioUrl,
+  } = usePronunciation();
+
+  const allowSpeechFallback = !hasDefinitionPronunciation(currentCard);
 
   useEffect(() => {
     if (!isOpen || isFinished) return;
@@ -52,8 +60,9 @@ export function useStudyAudio({
       audioUrl: currentCard.audioUrl || undefined,
       audioUsUrl: currentCard.audioUsUrl || undefined,
       accent: PronunciationAccent.US,
+      allowSpeechFallback,
     });
-  }, [currentCard, playPronunciation]);
+  }, [currentCard, allowSpeechFallback, playPronunciation]);
 
   const handlePlayUkAudio = useCallback(() => {
     if (!currentCard) return;
@@ -61,19 +70,29 @@ export function useStudyAudio({
       term: currentCard.term,
       audioUkUrl: currentCard.audioUkUrl || undefined,
       accent: PronunciationAccent.UK,
+      allowSpeechFallback,
     });
-  }, [currentCard, playPronunciation]);
+  }, [currentCard, allowSpeechFallback, playPronunciation]);
 
   const handlePlayAudio = useCallback(() => {
     if (accent === 'uk') handlePlayUkAudio();
     else handlePlayUsAudio();
   }, [accent, handlePlayUkAudio, handlePlayUsAudio]);
 
+  const hasAutoPlayAudio =
+    allowSpeechFallback ||
+    Boolean(
+      accent === PronunciationAccent.UK
+        ? currentCard?.audioUkUrl
+        : currentCard?.audioUsUrl || currentCard?.audioUrl,
+    );
+
   const delay =
     isOpen &&
     !isFinished &&
     currentCard &&
     autoPlayAudio &&
+    hasAutoPlayAudio &&
     (exerciseType === StudyExerciseType.FLASHCARD ||
       exerciseType === StudyExerciseType.CHOICE_MEANING)
       ? 250
@@ -85,6 +104,7 @@ export function useStudyAudio({
     activePhonetic,
     isPlaying,
     playingAccent,
+    failedAudioUrl,
     handlePlayUsAudio,
     handlePlayUkAudio,
     handlePlayAudio,

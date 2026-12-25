@@ -60,6 +60,17 @@ describe('getApiErrorTextKey', () => {
     },
   );
 
+  it('should not mention a code when Google sign-in is refused', () => {
+    const data = { code: 'AUTH_INVALID_CREDENTIALS' };
+    const key = getApiErrorTextKey(
+      new ApiError('failed', data, true, 401, '/api/iam/google-login'),
+    );
+
+    expect(key).toBe('Error.googleSignInRefused');
+    expect(read(vi, key)).toEqual(expect.any(String));
+    expect(read(en, key)).toEqual(expect.any(String));
+  });
+
   it('should use the connection text when no answer came back', () => {
     expect(getApiErrorTextKey(null)).toBe('Error.networkError');
   });

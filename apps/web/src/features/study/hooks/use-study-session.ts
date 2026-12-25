@@ -283,6 +283,7 @@ export function useStudySession({
     isSubmitting,
     playingAccent: audioState.playingAccent,
     isPlaying: audioState.isPlaying,
+    failedAudioUrl: audioState.failedAudioUrl,
     missedWordsList,
     settings,
     handleFlip,

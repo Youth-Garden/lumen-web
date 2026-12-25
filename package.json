@@ -8,12 +8,14 @@
   },
   "scripts": {
     "dev": "pnpm --filter web dev",
+    "dev:admin": "pnpm --filter @lumen/admin dev",
     "storybook": "pnpm --filter @lumen/uikit storybook",
     "storybook:build": "pnpm --filter @lumen/uikit build-storybook",
-    "build": "pnpm --filter web build",
+    "build": "pnpm --filter @lumen/shared-api build && pnpm --filter web build && pnpm --filter @lumen/admin build",
     "start": "pnpm --filter web start",
-    "lint": "pnpm --filter web lint",
-    "test": "pnpm --filter web test",
+    "typecheck": "pnpm --filter @lumen/admin typecheck",
+    "lint": "pnpm --filter web lint && pnpm --filter @lumen/admin lint",
+    "test": "pnpm --filter web test && pnpm --filter @lumen/admin test",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\""
   },

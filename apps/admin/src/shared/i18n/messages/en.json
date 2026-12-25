@@ -1,0 +1,121 @@
+{
+  "Shell": {
+    "admin": "Admin",
+    "navigation": "Admin navigation",
+    "openMenu": "Open menu",
+    "skipToContent": "Skip to content",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Toggle theme",
+    "loading": "Loading",
+    "noAdminAccess": "This account has no access to the admin app",
+    "signOut": "Sign out"
+  },
+  "Nav": {
+    "groups": {
+      "content": "Content",
+      "users": "Users",
+      "access": "Access",
+      "marketing": "Marketing"
+    },
+    "items": {
+      "overview": "Overview",
+      "vocabulary": "Vocabulary",
+      "review": "Review",
+      "reports": "Word reports",
+      "folders": "Folders and topics",
+      "media": "Images and audio",
+      "dictation": "Dictation",
+      "learners": "Learners",
+      "roles": "Roles and permissions",
+      "staff": "Staff",
+      "audit": "Audit log",
+      "campaigns": "Campaigns",
+      "banners": "Banners",
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "backToLearning": "Back to learning",
+    "signOut": "Sign out"
+  },
+  "Auth": {
+    "login": {
+      "title": "Log in",
+      "subtitle": "Enter your email to receive a verification code",
+      "email": "Email",
+      "otp": "Verification code",
+      "otpSent": "Verification code sent",
+      "otpSentTo": "We sent a 6-digit code to",
+      "sendCode": "Continue with email",
+      "verify": "Verify & log in",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {seconds}s",
+      "backToEmail": "Use a different email",
+      "orContinueWith": "Or continue with"
+    },
+    "validation": {
+      "invalidEmail": "Invalid email",
+      "otpLength": "OTP must be 6 digits",
+      "otpDigits": "OTP must contain only numbers"
+    }
+  },
+  "Error": {
+    "loadFailedTitle": "Couldn't load this content",
+    "loadFailedDescription": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "accountLocked": "This account is locked.",
+    "emailSendFailed": "Could not send the sign-in code. Try again.",
+    "wrongSignInCode": "The code is wrong or has expired.",
+    "googleSignInRefused": "Could not sign in with Google. Try again or sign in by email.",
+    "sessionExpired": "Your session has expired, please sign in again.",
+    "networkError": "Unable to connect to the server. Please check your network connection.",
+    "validationFailed": "Validation failed. Please check your input.",
+    "forbidden": "Access denied.",
+    "notFound": "Requested resource not found.",
+    "tooManyRequests": "Too many requests. Wait a moment and try again.",
+    "unknown": "An unexpected error occurred. Please try again later."
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "subtitle": "The page you are looking for doesn't exist or has been moved.",
+    "backHome": "Back to admin"
+  },
+  "NoAccess": {
+    "title": "You do not have access to this page",
+    "description": "You need the “{permission}” permission. Ask an administrator to grant it.",
+    "backToAdmin": "Back to admin"
+  },
+  "Permissions": {
+    "areas": {
+      "vocabulary": "Vocabulary",
+      "folder": "Folders",
+      "topic": "Topics",
+      "material": "Dictation",
+      "media": "Media library",
+      "banner": "Banners",
+      "campaign": "Campaigns",
+      "notification": "Notifications",
+      "analytics": "Analytics",
+      "user": "Learners",
+      "role": "Roles",
+      "setting": "Settings",
+      "audit": "Audit log"
+    },
+    "actions": {
+      "read": "View",
+      "create": "Create",
+      "update": "Edit",
+      "delete": "Delete",
+      "review": "Approve",
+      "import": "Import",
+      "export": "Export",
+      "upload": "Upload",
+      "read-contact": "See email and phone",
+      "read-progress": "See progress",
+      "lock": "Lock account",
+      "revoke-sessions": "Sign out everywhere",
+      "publish": "Publish",
+      "send": "Send",
+      "assign": "Assign roles"
+    }
+  }
+}
