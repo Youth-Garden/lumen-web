@@ -1,0 +1,20 @@
+import type { Permission } from '@/shared/enums';
+import type messages from '@/shared/i18n/messages/en.json';
+import type { IconName } from '@lumen/uikit/icons';
+
+export interface NavigationItem {
+  /** Key of the label in `Nav.items`. */
+  labelKey: keyof typeof messages.Nav.items;
+  path: string;
+  icon: IconName;
+  permission: Permission;
+}
+
+export interface NavigationGroup {
+  /** Key of the heading in `Nav.groups`. */
+  labelKey?: keyof typeof messages.Nav.groups;
+  items: NavigationItem[];
+}
+
+/** An item is added together with its screen, in the order of the UI guide. */
+export const NAVIGATION: NavigationGroup[] = [];

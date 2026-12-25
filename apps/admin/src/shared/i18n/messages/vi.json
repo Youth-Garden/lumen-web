@@ -1,0 +1,121 @@
+{
+  "Shell": {
+    "admin": "Quản trị",
+    "navigation": "Điều hướng quản trị",
+    "openMenu": "Mở menu",
+    "skipToContent": "Bỏ qua tới nội dung",
+    "changeLanguage": "Đổi ngôn ngữ",
+    "toggleTheme": "Đổi giao diện sáng tối",
+    "loading": "Đang tải",
+    "noAdminAccess": "Tài khoản này không có quyền vào trang quản trị",
+    "signOut": "Đăng xuất"
+  },
+  "Nav": {
+    "groups": {
+      "content": "Nội dung",
+      "users": "Người dùng",
+      "access": "Phân quyền",
+      "marketing": "Tiếp thị"
+    },
+    "items": {
+      "overview": "Tổng quan",
+      "vocabulary": "Từ vựng",
+      "review": "Duyệt nội dung",
+      "reports": "Báo lỗi từ vựng",
+      "folders": "Thư mục và chủ đề",
+      "media": "Ảnh và âm thanh",
+      "dictation": "Nghe chép",
+      "learners": "Người học",
+      "roles": "Vai và quyền",
+      "staff": "Nhân sự",
+      "audit": "Nhật ký thao tác",
+      "campaigns": "Chiến dịch",
+      "banners": "Banner",
+      "notifications": "Thông báo",
+      "settings": "Cài đặt"
+    },
+    "backToLearning": "Về trang học",
+    "signOut": "Đăng xuất"
+  },
+  "Auth": {
+    "login": {
+      "title": "Đăng nhập",
+      "subtitle": "Nhập email để nhận mã xác thực",
+      "email": "Email",
+      "otp": "Mã xác thực",
+      "otpSent": "Đã gửi mã xác thực",
+      "otpSentTo": "Chúng tôi đã gửi mã 6 chữ số đến",
+      "sendCode": "Tiếp tục với email",
+      "verify": "Xác thực & đăng nhập",
+      "resend": "Gửi lại mã",
+      "resendIn": "Gửi lại mã sau {seconds}s",
+      "backToEmail": "Dùng email khác",
+      "orContinueWith": "Hoặc tiếp tục với"
+    },
+    "validation": {
+      "invalidEmail": "Email không hợp lệ",
+      "otpLength": "Mã OTP phải có 6 chữ số",
+      "otpDigits": "Mã OTP chỉ được chứa số"
+    }
+  },
+  "Error": {
+    "loadFailedTitle": "Không tải được nội dung này",
+    "loadFailedDescription": "Hãy kiểm tra kết nối mạng rồi thử lại.",
+    "tryAgain": "Thử lại",
+    "accountLocked": "Tài khoản này đã bị khóa.",
+    "emailSendFailed": "Chưa gửi được mã đăng nhập. Hãy thử lại.",
+    "wrongSignInCode": "Mã không đúng hoặc đã hết hạn.",
+    "googleSignInRefused": "Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email.",
+    "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
+    "networkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.",
+    "validationFailed": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại thông tin.",
+    "forbidden": "Truy cập bị từ chối.",
+    "notFound": "Không tìm thấy dữ liệu yêu cầu.",
+    "tooManyRequests": "Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.",
+    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+  },
+  "NotFound": {
+    "title": "Không tìm thấy trang",
+    "subtitle": "Trang bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển.",
+    "backHome": "Về trang quản trị"
+  },
+  "NoAccess": {
+    "title": "Bạn chưa có quyền xem trang này",
+    "description": "Cần quyền “{permission}”. Hãy nhờ quản trị viên cấp quyền cho bạn.",
+    "backToAdmin": "Về trang quản trị"
+  },
+  "Permissions": {
+    "areas": {
+      "vocabulary": "Từ vựng",
+      "folder": "Thư mục",
+      "topic": "Chủ đề",
+      "material": "Bài nghe chép",
+      "media": "Ảnh và âm thanh",
+      "banner": "Banner",
+      "campaign": "Chiến dịch",
+      "notification": "Thông báo",
+      "analytics": "Số liệu",
+      "user": "Người học",
+      "role": "Vai và quyền",
+      "setting": "Cài đặt",
+      "audit": "Nhật ký thao tác"
+    },
+    "actions": {
+      "read": "Xem",
+      "create": "Thêm",
+      "update": "Sửa",
+      "delete": "Xóa",
+      "review": "Duyệt",
+      "import": "Nhập file",
+      "export": "Xuất file",
+      "upload": "Tải lên",
+      "read-contact": "Xem email, điện thoại",
+      "read-progress": "Xem tiến độ",
+      "lock": "Khóa tài khoản",
+      "revoke-sessions": "Đăng xuất mọi thiết bị",
+      "publish": "Đăng",
+      "send": "Gửi",
+      "assign": "Gán vai"
+    }
+  }
+}
