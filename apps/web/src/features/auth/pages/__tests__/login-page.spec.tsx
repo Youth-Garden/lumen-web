@@ -140,6 +140,18 @@ describe('LoginPage', () => {
     expect(push).not.toHaveBeenCalled();
   });
 
+  it('should suggest email when Google sign-in is refused', async () => {
+    failSignIn(401, 'AUTH_INVALID_CREDENTIALS', 'Invalid email or OTP');
+    show('vi');
+
+    fireEvent.click(screen.getByText('Google'));
+
+    await waitFor(() => expect(toastError).toHaveBeenCalledTimes(1));
+    expect(toastError.mock.calls[0][0]).toBe(
+      viMessages.Error.googleSignInRefused,
+    );
+  });
+
   it.each([
     ['en', en],
     ['vi', viMessages],

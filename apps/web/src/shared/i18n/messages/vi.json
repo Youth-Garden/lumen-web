@@ -42,6 +42,7 @@
     "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
     "emailSendFailed": "Chưa gửi được mã đăng nhập. Hãy thử lại.",
     "wrongSignInCode": "Mã không đúng hoặc đã hết hạn.",
+    "googleSignInRefused": "Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email.",
     "tooManyRequests": "Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.",
     "wordNotFound": "Không tìm thấy từ này.",
     "wordAlreadyExists": "Từ này đã có.",

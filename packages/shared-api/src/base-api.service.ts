@@ -169,6 +169,7 @@ export abstract class BaseApiService {
           errorData,
           !config.disabledToast,
           error.response.status,
+          url.split('?')[0],
         );
         if (!isCallerHandled) this.config.onError?.(apiError);
 

@@ -1,4 +1,7 @@
+import { ApiEndpointEnum } from '@/shared/constants';
 import { getApiErrorCode, type ApiError } from '@lumen/shared-api';
+
+const UNAUTHORIZED = 401;
 
 const TEXT_KEY_BY_CODE: Record<string, string> = {
   AUTH_ACCOUNT_LOCKED: 'Auth.Login.accountLocked',
@@ -29,6 +32,12 @@ const TEXT_KEY_BY_STATUS: Record<number, string> = {
 /** The texts of the API are English and for developers, so they are never shown. */
 export function getApiErrorTextKey(error: ApiError | null): string {
   if (!error) return 'Error.networkError';
+  if (
+    error.status === UNAUTHORIZED &&
+    error.endpoint === ApiEndpointEnum.GOOGLE_LOGIN
+  ) {
+    return 'Error.googleSignInRefused';
+  }
 
   return (
     TEXT_KEY_BY_CODE[getApiErrorCode(error) ?? ''] ??
