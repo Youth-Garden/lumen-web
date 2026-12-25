@@ -5,4 +5,12 @@ export enum ApiEndpointEnum {
   REFRESH_TOKEN = '/api/iam/refresh',
   LOGOUT = '/api/iam/logout',
   MY_ACCESS = '/api/iam/me/access',
+  ADMIN_MEDIA = '/api/admin/media',
+  ADMIN_MEDIA_DETAIL = '/api/admin/media/:id',
+  ADMIN_WORDS = '/api/admin/vocabulary/words',
+  ADMIN_WORD_DETAIL = '/api/admin/vocabulary/words/:id',
+  ADMIN_WORD_IMPACT = '/api/admin/vocabulary/words/:id/impact',
+  ADMIN_WORDS_BULK_LEVEL = '/api/admin/vocabulary/words/bulk-level',
+  ADMIN_WORDS_BULK_DELETE = '/api/admin/vocabulary/words/bulk-delete',
+  ADMIN_WORDS_BULK_IMPACT = '/api/admin/vocabulary/words/bulk-impact',
 }

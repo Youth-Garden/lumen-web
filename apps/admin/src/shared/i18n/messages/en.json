@@ -164,5 +164,74 @@
     "confirmLoadLatest": "Discard my edits and load latest",
     "copyMyText": "Copy my text",
     "copied": "Copied"
+  },
+  "Media": {
+    "title": "Images and audio",
+    "searchPlaceholder": "Search by file name...",
+    "emptyTitle": "No files yet",
+    "emptyDescription": "Upload images or audio files to use across Lumen.",
+    "tabs": {
+      "images": "Images",
+      "audio": "Audio"
+    },
+    "filters": {
+      "usageLabel": "Usage",
+      "allUsage": "All files",
+      "used": "In use",
+      "unused": "Unused",
+      "sortLabel": "Sort by",
+      "sortNewest": "Newest first",
+      "sortOldest": "Oldest first",
+      "sortLargest": "Largest first",
+      "sortSmallest": "Smallest first"
+    },
+    "columns": {
+      "fileName": "File name",
+      "size": "Size",
+      "status": "Status"
+    },
+    "audio": {
+      "play": "Play audio",
+      "pause": "Pause audio"
+    },
+    "presets": {
+      "WORD_IMAGE": "Word image",
+      "TOPIC_IMAGE": "Topic image",
+      "FOLDER_COVER": "Folder cover",
+      "BANNER_IMAGE": "Banner image",
+      "WORD_AUDIO": "Word audio"
+    },
+    "upload": {
+      "purposeLabel": "What are these files for?",
+      "purposePlaceholder": "Choose a purpose",
+      "purposeRequired": "Choose what the files are for before uploading.",
+      "dropPrompt": "Drop files here or click to choose",
+      "dropHint": "PNG, JPEG, WebP up to 5 MB · MP3 up to 1 MB",
+      "done": "Uploaded",
+      "retry": "Retry"
+    },
+    "detail": {
+      "title": "File details",
+      "preset": "Purpose",
+      "size": "Size",
+      "dimensions": "Dimensions",
+      "mimeType": "Type",
+      "usagesTitle": "Where it is used",
+      "noUsages": "This file is not used anywhere yet.",
+      "deleteButton": "Delete file",
+      "deleteConfirmTitle": "Delete this file?",
+      "deleteConfirmDescription": "“{fileName}” will be removed permanently."
+    },
+    "picker": {
+      "titleImage": "Choose an image",
+      "titleAudio": "Choose an audio file",
+      "select": "Choose"
+    },
+    "errors": {
+      "invalidFile": "Unsupported or invalid file.",
+      "tooLarge": "File is too large for this purpose.",
+      "inUse": "This file is still in use and cannot be deleted.",
+      "uploadFailed": "Upload failed. Try again."
+    }
   }
 }

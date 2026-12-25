@@ -1,4 +1,4 @@
-import type { Permission } from '@/shared/enums';
+import { Permission, RouteEnum } from '@/shared/enums';
 import type messages from '@/shared/i18n/messages/en.json';
 import type { IconName } from '@lumen/uikit/icons';
 
@@ -17,4 +17,16 @@ export interface NavigationGroup {
 }
 
 /** An item is added together with its screen, in the order of the UI guide. */
-export const NAVIGATION: NavigationGroup[] = [];
+export const NAVIGATION: NavigationGroup[] = [
+  {
+    labelKey: 'content',
+    items: [
+      {
+        labelKey: 'media',
+        path: RouteEnum.MEDIA,
+        icon: 'image',
+        permission: Permission.MEDIA_READ,
+      },
+    ],
+  },
+];

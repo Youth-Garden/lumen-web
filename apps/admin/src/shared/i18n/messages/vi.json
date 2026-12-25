@@ -164,5 +164,74 @@
     "confirmLoadLatest": "Bỏ thay đổi của tôi và tải bản mới nhất",
     "copyMyText": "Sao chép nội dung của tôi",
     "copied": "Đã sao chép"
+  },
+  "Media": {
+    "title": "Ảnh và âm thanh",
+    "searchPlaceholder": "Tìm theo tên tệp...",
+    "emptyTitle": "Chưa có tệp nào",
+    "emptyDescription": "Tải lên ảnh hoặc âm thanh để dùng trong Lumen.",
+    "tabs": {
+      "images": "Ảnh",
+      "audio": "Âm thanh"
+    },
+    "filters": {
+      "usageLabel": "Tình trạng dùng",
+      "allUsage": "Tất cả tệp",
+      "used": "Đang dùng",
+      "unused": "Chưa dùng",
+      "sortLabel": "Sắp xếp",
+      "sortNewest": "Mới nhất",
+      "sortOldest": "Cũ nhất",
+      "sortLargest": "Lớn nhất",
+      "sortSmallest": "Nhỏ nhất"
+    },
+    "columns": {
+      "fileName": "Tên tệp",
+      "size": "Dung lượng",
+      "status": "Trạng thái"
+    },
+    "audio": {
+      "play": "Phát âm thanh",
+      "pause": "Tạm dừng âm thanh"
+    },
+    "presets": {
+      "WORD_IMAGE": "Ảnh từ vựng",
+      "TOPIC_IMAGE": "Ảnh chủ đề",
+      "FOLDER_COVER": "Ảnh bìa thư mục",
+      "BANNER_IMAGE": "Ảnh banner",
+      "WORD_AUDIO": "Âm thanh từ vựng"
+    },
+    "upload": {
+      "purposeLabel": "Tệp này dùng cho mục đích gì?",
+      "purposePlaceholder": "Chọn mục đích",
+      "purposeRequired": "Hãy chọn mục đích sử dụng trước khi tải lên.",
+      "dropPrompt": "Kéo thả tệp vào đây hoặc bấm để chọn",
+      "dropHint": "PNG, JPEG, WebP tối đa 5 MB · MP3 tối đa 1 MB",
+      "done": "Đã tải lên",
+      "retry": "Thử lại"
+    },
+    "detail": {
+      "title": "Chi tiết tệp",
+      "preset": "Mục đích",
+      "size": "Dung lượng",
+      "dimensions": "Kích thước",
+      "mimeType": "Định dạng",
+      "usagesTitle": "Nơi đang sử dụng",
+      "noUsages": "Tệp này chưa được dùng ở đâu.",
+      "deleteButton": "Xóa tệp",
+      "deleteConfirmTitle": "Xóa tệp này?",
+      "deleteConfirmDescription": "“{fileName}” sẽ bị xóa vĩnh viễn."
+    },
+    "picker": {
+      "titleImage": "Chọn ảnh",
+      "titleAudio": "Chọn tệp âm thanh",
+      "select": "Chọn"
+    },
+    "errors": {
+      "invalidFile": "Tệp không hợp lệ hoặc không được hỗ trợ.",
+      "tooLarge": "Tệp vượt quá dung lượng cho phép.",
+      "inUse": "Tệp này đang được sử dụng nên không thể xóa.",
+      "uploadFailed": "Tải lên thất bại. Hãy thử lại."
+    }
   }
 }
