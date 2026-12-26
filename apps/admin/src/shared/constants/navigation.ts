@@ -35,4 +35,27 @@ export const NAVIGATION: NavigationGroup[] = [
       },
     ],
   },
+  {
+    labelKey: 'access',
+    items: [
+      {
+        labelKey: 'roles',
+        path: RouteEnum.ROLES,
+        icon: 'shield',
+        permission: Permission.ROLE_READ,
+      },
+      {
+        labelKey: 'staff',
+        path: RouteEnum.STAFF,
+        icon: 'users',
+        permission: Permission.ROLE_READ,
+      },
+      {
+        labelKey: 'audit',
+        path: RouteEnum.AUDIT,
+        icon: 'history',
+        permission: Permission.AUDIT_READ,
+      },
+    ],
+  },
 ];

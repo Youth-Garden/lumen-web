@@ -6,4 +6,9 @@ export const RouteEnum = {
   VOCABULARY: '/vocabulary',
   VOCABULARY_NEW: '/vocabulary/new',
   VOCABULARY_DETAIL: '/vocabulary/$wordId',
+  MATERIALS: '/materials',
+  MATERIAL_DETAIL: '/materials/$materialId',
+  ROLES: '/roles',
+  STAFF: '/staff',
+  AUDIT: '/audit',
 } as const;

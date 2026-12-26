@@ -13,4 +13,12 @@ export enum ApiEndpointEnum {
   ADMIN_WORDS_BULK_LEVEL = '/api/admin/vocabulary/words/bulk-level',
   ADMIN_WORDS_BULK_DELETE = '/api/admin/vocabulary/words/bulk-delete',
   ADMIN_WORDS_BULK_IMPACT = '/api/admin/vocabulary/words/bulk-impact',
+  ADMIN_PERMISSIONS = '/api/admin/permissions',
+  ADMIN_ROLES = '/api/admin/roles',
+  ADMIN_ROLE_DETAIL = '/api/admin/roles/:id',
+  ADMIN_ROLE_ASSIGNMENTS = '/api/admin/role-assignments',
+  ADMIN_ROLE_ASSIGNMENT_DETAIL = '/api/admin/role-assignments/:userId/:roleId',
+  ADMIN_AUDIT_LOGS = '/api/admin/audit-logs',
+  ADMIN_MATERIALS = '/api/admin/materials',
+  ADMIN_MATERIAL_DETAIL = '/api/admin/materials/:id',
 }

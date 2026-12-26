@@ -1,5 +1,6 @@
 import { createRouter } from '@tanstack/react-router';
 
+import { auditRoute, rolesRoute, staffListRoute } from './routes/access';
 import { homeRoute } from './routes/home';
 import { loginRoute } from './routes/login';
 import { mediaRoute } from './routes/media';
@@ -19,6 +20,9 @@ const routeTree = rootRoute.addChildren([
     vocabularyNewRoute,
     vocabularyDetailRoute,
     mediaRoute,
+    rolesRoute,
+    staffListRoute,
+    auditRoute,
   ]),
 ]);
 

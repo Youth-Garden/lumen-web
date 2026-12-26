@@ -334,5 +334,74 @@
         "audioUk": "Âm thanh UK"
       }
     }
+  },
+  "Access": {
+    "roles": {
+      "title": "Vai và quyền",
+      "createButton": "Tạo vai mới",
+      "createTitle": "Tạo vai",
+      "createAction": "Tạo vai",
+      "created": "Đã tạo vai.",
+      "saved": "Đã cập nhật vai.",
+      "deleted": "Đã xóa vai.",
+      "saveButton": "Lưu thay đổi",
+      "deleteButton": "Xóa vai",
+      "deleteConfirmTitle": "Xóa vai “{name}”?",
+      "protectedBadge": "Chỉ xem",
+      "memberCount": "{count} nhân sự đang giữ vai này",
+      "nameEn": "Tên tiếng Anh",
+      "nameVi": "Tên tiếng Việt",
+      "descriptionEn": "Mô tả tiếng Anh (tùy chọn)",
+      "descriptionVi": "Mô tả tiếng Việt (tùy chọn)",
+      "narrowScreenNotice": "Cần màn hình rộng hơn để chỉnh sửa vai và quyền.",
+      "narrowUnsavedNotice": "Có {count} vai đang có thay đổi chưa lưu. Mở rộng màn hình để lưu.",
+      "saveConfirmTitle": "Lưu thay đổi cho vai “{name}”?",
+      "saveConfirmImpact": "Thay đổi này ảnh hưởng đến {count} nhân sự.",
+      "addedPermissions": "Quyền thêm ({count})",
+      "removedPermissions": "Quyền bỏ ({count})",
+      "saveConfirmAction": "Lưu vai"
+    },
+    "staff": {
+      "title": "Nhân sự",
+      "assignButton": "Gán vai",
+      "assignTitle": "Gán vai theo email",
+      "assignAction": "Gán vai",
+      "assigned": "Đã gán vai.",
+      "removed": "Đã gỡ vai.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "staff@example.com",
+      "roleLabel": "Vai",
+      "rolePlaceholder": "Chọn vai",
+      "allRoles": "Tất cả vai",
+      "searchPlaceholder": "Tìm theo tên hoặc email...",
+      "noName": "Chưa có tên",
+      "lockedBadge": "Đã khóa",
+      "removeRoleAria": "Gỡ vai {role}",
+      "removeConfirmTitle": "Gỡ vai “{role}” khỏi {person}?",
+      "removeAction": "Gỡ vai",
+      "columns": {
+        "person": "Nhân sự",
+        "roles": "Vai"
+      }
+    },
+    "audit": {
+      "title": "Nhật ký thao tác",
+      "detailTitle": "Chi tiết thao tác",
+      "actionPlaceholder": "Lọc theo mã thao tác...",
+      "actorIdPlaceholder": "UUID người thực hiện",
+      "targetTypePlaceholder": "Loại đối tượng",
+      "fromDate": "Từ ngày",
+      "toDate": "Đến ngày",
+      "viewBatch": "Xem lô",
+      "before": "Trước",
+      "after": "Sau",
+      "columns": {
+        "time": "Thời gian",
+        "actor": "Người thực hiện",
+        "action": "Thao tác",
+        "target": "Đối tượng",
+        "batch": "Lô"
+      }
+    }
   }
 }

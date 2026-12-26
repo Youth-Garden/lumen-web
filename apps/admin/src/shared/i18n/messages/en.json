@@ -334,5 +334,74 @@
         "audioUk": "UK audio"
       }
     }
+  },
+  "Access": {
+    "roles": {
+      "title": "Roles and permissions",
+      "createButton": "New role",
+      "createTitle": "Create role",
+      "createAction": "Create role",
+      "created": "Role created.",
+      "saved": "Role updated.",
+      "deleted": "Role deleted.",
+      "saveButton": "Save changes",
+      "deleteButton": "Delete role",
+      "deleteConfirmTitle": "Delete role “{name}”?",
+      "protectedBadge": "Read-only",
+      "memberCount": "{count} staff assigned",
+      "nameEn": "English name",
+      "nameVi": "Vietnamese name",
+      "descriptionEn": "English description (optional)",
+      "descriptionVi": "Vietnamese description (optional)",
+      "narrowScreenNotice": "Editing roles requires a wider screen.",
+      "narrowUnsavedNotice": "{count} role(s) have unsaved changes. Widen the screen to save them.",
+      "saveConfirmTitle": "Save changes to “{name}”?",
+      "saveConfirmImpact": "This change affects {count} staff member(s).",
+      "addedPermissions": "Added ({count})",
+      "removedPermissions": "Removed ({count})",
+      "saveConfirmAction": "Save role"
+    },
+    "staff": {
+      "title": "Staff",
+      "assignButton": "Assign role",
+      "assignTitle": "Assign role by email",
+      "assignAction": "Assign role",
+      "assigned": "Role assigned.",
+      "removed": "Role removed.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "staff@example.com",
+      "roleLabel": "Role",
+      "rolePlaceholder": "Choose a role",
+      "allRoles": "All roles",
+      "searchPlaceholder": "Search by name or email...",
+      "noName": "No name",
+      "lockedBadge": "Locked",
+      "removeRoleAria": "Remove {role}",
+      "removeConfirmTitle": "Remove “{role}” from {person}?",
+      "removeAction": "Remove role",
+      "columns": {
+        "person": "Person",
+        "roles": "Roles"
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "detailTitle": "Audit entry",
+      "actionPlaceholder": "Filter by exact action...",
+      "actorIdPlaceholder": "Actor UUID",
+      "targetTypePlaceholder": "Target type",
+      "fromDate": "From date",
+      "toDate": "To date",
+      "viewBatch": "View batch",
+      "before": "Before",
+      "after": "After",
+      "columns": {
+        "time": "Time",
+        "actor": "Actor",
+        "action": "Action",
+        "target": "Target",
+        "batch": "Batch"
+      }
+    }
   }
 }
