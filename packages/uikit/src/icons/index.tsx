@@ -11,6 +11,7 @@ export function Icons({ name, size = 24, ...props }: IconsProps) {
   return (
     <Icon
       size={size}
+      color="currentColor"
       aria-hidden={props['aria-label'] ? undefined : true}
       {...props}
     />

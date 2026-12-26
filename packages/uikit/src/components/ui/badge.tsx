@@ -11,7 +11,8 @@ const badgeVariants = cva(
         secondary: 'bg-muted/70 text-muted-foreground',
         subtle: 'bg-muted/40 text-foreground',
         outline: 'border border-border bg-card text-foreground',
-        solid: 'bg-primary text-primary-foreground shadow-2xs',
+        solid:
+          'bg-primary text-primary-foreground [&_*]:text-inherit [&_svg]:text-primary-foreground shadow-2xs',
         success: 'bg-success/10 text-success',
         warning: 'bg-warning/10 text-warning',
         destructive: 'bg-destructive/10 text-destructive',

@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-gradient-to-b from-primary to-[color-mix(in_oklch,var(--primary),#000_7%)] text-primary-foreground shadow-xs shadow-primary/25 border border-primary/20 hover:shadow-md hover:shadow-primary/30 hover:brightness-105 active:brightness-95',
+          'bg-gradient-to-b from-primary to-[color-mix(in_oklch,var(--primary),#000_7%)] text-primary-foreground [&_*]:text-inherit [&_svg]:text-primary-foreground shadow-xs shadow-primary/25 border border-primary/20 hover:shadow-md hover:shadow-primary/30 hover:brightness-105 active:brightness-95',
         outline:
           'border border-border bg-card text-foreground shadow-2xs hover:bg-muted/40 hover:border-border/90 active:bg-muted/60 active:shadow-none aria-expanded:bg-muted aria-expanded:text-foreground dark:border-border dark:bg-card/60 dark:hover:bg-muted/40 dark:hover:border-border/80',
         secondary:
@@ -25,6 +25,8 @@ const buttonVariants = cva(
           'bg-warning/10 text-warning hover:bg-warning/15 active:bg-warning/20',
         'destructive-soft':
           'bg-destructive/10 text-destructive hover:bg-destructive/15 active:bg-destructive/20',
+        'info-soft':
+          'bg-info/10 text-info hover:bg-info/15 active:bg-info/20',
         text: 'bg-transparent text-muted-foreground',
       },
       size: {

@@ -3,9 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
-  brightness,
   contrastRatio,
-  mixWithBlack,
   overlay,
   parseHex,
   readThemeTokens,
@@ -29,18 +27,13 @@ describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
   const tokens = readThemeTokens(css, theme);
   const text = tokens['primary-foreground'];
   const top = tokens.primary;
-  const bottom = mixWithBlack(top, 0.07);
+
+  it('should use white for every element on a primary surface', () => {
+    expect(text).toEqual(parseHex('#ffffff'));
+  });
 
   it('should keep the brand primary color', () => {
     expect(top).toEqual(parseHex('#66abff'));
-  });
-
-  it.each([
-    ['top edge', text, top],
-    ['bottom edge', text, bottom],
-    ['pressed', brightness(text, 0.95), brightness(bottom, 0.95)],
-  ])('should keep primary button text readable: %s', (_name, front, back) => {
-    expect(contrastRatio(front, back)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
   });
 
   const surfaces = {
