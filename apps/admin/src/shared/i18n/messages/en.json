@@ -403,5 +403,39 @@
         "batch": "Batch"
       }
     }
+  },
+  "Material": {
+    "title": "Dictation",
+    "searchPlaceholder": "Search lessons...",
+    "emptyTitle": "No dictation lessons",
+    "emptyDescription": "Dictation lessons loaded from seed data will appear here.",
+    "sentenceCount": "{count} sentences",
+    "columns": {
+      "title": "Lesson",
+      "level": "Level",
+      "sentences": "Sentences",
+      "status": "Translation",
+      "updated": "Updated"
+    },
+    "editor": {
+      "readOnlyTranscriptNotice": "English transcripts and audio are read-only so scoring and timings stay accurate.",
+      "saveBeforeApproveNotice": "Save your edits before approving this lesson.",
+      "audioLabel": "Lesson audio",
+      "titleEn": "English title",
+      "titleVi": "Vietnamese title",
+      "descriptionEn": "English description (optional)",
+      "descriptionVi": "Vietnamese description (optional)",
+      "sentencesHeading": "Sentence translations",
+      "transcriptColumn": "English transcript (read-only)",
+      "translationColumn": "Vietnamese translation",
+      "sentenceTranslationAria": "Vietnamese translation for sentence {index}",
+      "approveLesson": "Approve lesson",
+      "approved": "Lesson approved.",
+      "saved": "Lesson saved.",
+      "unsavedChanges": "Unsaved changes",
+      "unsavedLeaveConfirm": "You have unsaved changes. Leave without saving?",
+      "discard": "Discard",
+      "save": "Save"
+    }
   }
 }

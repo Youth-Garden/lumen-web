@@ -403,5 +403,39 @@
         "batch": "Lô"
       }
     }
+  },
+  "Material": {
+    "title": "Nghe chép",
+    "searchPlaceholder": "Tìm bài nghe chép...",
+    "emptyTitle": "Chưa có bài nghe chép",
+    "emptyDescription": "Các bài nghe chép từ dữ liệu mẫu sẽ hiện tại đây.",
+    "sentenceCount": "{count} câu",
+    "columns": {
+      "title": "Bài học",
+      "level": "Cấp độ",
+      "sentences": "Số câu",
+      "status": "Bản dịch",
+      "updated": "Cập nhật"
+    },
+    "editor": {
+      "readOnlyTranscriptNotice": "Bản chép tiếng Anh và âm thanh chỉ đọc để không làm lệch chấm điểm và mốc thời gian.",
+      "saveBeforeApproveNotice": "Hãy lưu thay đổi trước khi duyệt bài học này.",
+      "audioLabel": "Âm thanh bài học",
+      "titleEn": "Tiêu đề tiếng Anh",
+      "titleVi": "Tiêu đề tiếng Việt",
+      "descriptionEn": "Mô tả tiếng Anh (tùy chọn)",
+      "descriptionVi": "Mô tả tiếng Việt (tùy chọn)",
+      "sentencesHeading": "Bản dịch từng câu",
+      "transcriptColumn": "Bản chép tiếng Anh (chỉ đọc)",
+      "translationColumn": "Bản dịch tiếng Việt",
+      "sentenceTranslationAria": "Bản dịch tiếng Việt cho câu {index}",
+      "approveLesson": "Duyệt bài học",
+      "approved": "Đã duyệt bài học.",
+      "saved": "Đã lưu bài học.",
+      "unsavedChanges": "Có thay đổi chưa lưu",
+      "unsavedLeaveConfirm": "Bạn có thay đổi chưa lưu. Rời khỏi trang mà không lưu?",
+      "discard": "Bỏ thay đổi",
+      "save": "Lưu"
+    }
   }
 }

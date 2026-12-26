@@ -33,6 +33,12 @@ export const NAVIGATION: NavigationGroup[] = [
         icon: 'image',
         permission: Permission.MEDIA_READ,
       },
+      {
+        labelKey: 'dictation',
+        path: RouteEnum.MATERIALS,
+        icon: 'headphones',
+        permission: Permission.MATERIAL_READ,
+      },
     ],
   },
   {
