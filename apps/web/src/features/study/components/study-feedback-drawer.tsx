@@ -88,7 +88,7 @@ export function StudyFeedbackDrawer({
 
               <WordDetailTrigger
                 word={feedback.card}
-                className="text-base sm:text-lg font-black text-foreground truncate max-w-full block"
+                className="text-base sm:text-lg font-extrabold text-foreground truncate max-w-full block"
               />
 
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">

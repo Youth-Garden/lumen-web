@@ -102,7 +102,7 @@ export function MasteryOverviewCard({
         )}
       >
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-black text-primary-strong">
+          <span className="text-2xl font-extrabold text-primary-strong">
             {learnedWords}
           </span>
           <span className="text-base font-bold text-foreground">

@@ -49,7 +49,7 @@ export const NotificationDropdown = () => {
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground ring-2 ring-background"
+            className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground ring-2 ring-background"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -112,7 +112,7 @@ export const NotificationDropdown = () => {
                   <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                     {notification.description}
                   </p>
-                  <span className="text-[10px] font-medium text-muted-foreground mt-1 uppercase tracking-wider">
+                  <span className="text-xs font-medium text-muted-foreground mt-1 uppercase tracking-wider">
                     {formatDistanceToNow(new Date(notification.createdAt), {
                       addSuffix: true,
                     })}

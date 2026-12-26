@@ -67,7 +67,7 @@ export function CurrentLearningFolderCard({
               <h4 className="text-base font-bold text-foreground truncate">
                 {displayName}
               </h4>
-              <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground flex-wrap leading-tight">
+              <div className="flex items-center gap-1.5 text-xs text-muted-foreground flex-wrap leading-tight">
                 <span className="flex items-center gap-1 font-semibold text-primary-strong">
                   <Icons name="check" className="h-3 w-3" />
                   <span>

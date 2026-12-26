@@ -120,7 +120,7 @@ export function StudyCompleted({
             {t.rich('streakActiveTitle', {
               streak,
               highlight: (chunks) => (
-                <span className="text-primary-strong font-black">{chunks}</span>
+                <span className="text-primary-strong font-extrabold">{chunks}</span>
               ),
             })}
           </h3>
@@ -156,7 +156,7 @@ export function StudyCompleted({
                   ) : isFrozen ? (
                     <StreakFreezeIcon size={24} />
                   ) : isMissed ? (
-                    <span className="text-sm font-black text-rose-500 dark:text-rose-400 font-heading leading-none select-none">
+                    <span className="text-sm font-extrabold text-rose-500 dark:text-rose-400 font-heading leading-none select-none">
                       !
                     </span>
                   ) : (
@@ -167,7 +167,7 @@ export function StudyCompleted({
                 {/* Day Label */}
                 <span
                   className={cn(
-                    'text-[11px] font-semibold tracking-tight mt-1 transition-colors',
+                    'text-xs font-semibold tracking-tight mt-1 transition-colors',
                     item.isToday
                       ? 'text-primary-strong font-bold'
                       : isCompleted || isFrozen || isMissed
@@ -215,7 +215,7 @@ export function StudyCompleted({
       </div>
 
       <div className="space-y-1">
-        <h3 className="text-2xl font-black text-foreground tracking-tight">
+        <h3 className="text-2xl font-extrabold text-foreground tracking-tight">
           {t('congratsSession')}
         </h3>
       </div>

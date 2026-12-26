@@ -36,7 +36,7 @@ export function StudyChoiceTerm({
               <span>{t('frequentlyMissedTag')}</span>
             </Badge>
           )}
-          <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
             {t('chooseTerm')}
           </h2>
         </div>
@@ -54,7 +54,7 @@ export function StudyChoiceTerm({
             ({item.partOfSpeechPrompt})
           </span>
         )}
-        <span className="text-xl sm:text-2xl font-black text-foreground leading-snug">
+        <span className="text-xl sm:text-2xl font-extrabold text-foreground leading-snug">
           {item.meaningPrompt}
         </span>
       </div>
@@ -87,7 +87,7 @@ export function StudyChoiceTerm({
                 {option.label}
               </span>
 
-              <span className="text-[11px] font-semibold mt-3 text-muted-foreground">
+              <span className="text-xs font-semibold mt-3 text-muted-foreground">
                 {t('pressKeyHint', { key: (index + 1).toString() })}
               </span>
             </button>

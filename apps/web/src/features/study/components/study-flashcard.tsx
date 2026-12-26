@@ -72,7 +72,7 @@ export function StudyFlashcard({
         >
           {/* Center Content: Term & Pronunciations */}
           <div className="flex flex-col items-center justify-center space-y-4 my-auto w-full">
-            <h1 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
               <WordDetailTrigger word={card} onClick={onOpenWordDetail} />
             </h1>
 
@@ -162,7 +162,7 @@ export function StudyFlashcard({
           </div>
 
           {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
+          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-xs sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
             <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
             <span>
               {t('flip')}
@@ -232,7 +232,7 @@ export function StudyFlashcard({
           </div>
 
           {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
+          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-xs sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
             <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
             <span>
               {t('flip')}

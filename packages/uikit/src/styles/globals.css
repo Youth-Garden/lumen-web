@@ -168,6 +168,7 @@
   --color-chart-5: var(--chart-5);
 
   --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 

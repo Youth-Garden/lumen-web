@@ -78,7 +78,7 @@ export function Header() {
             {t('searchPlaceholder')}
           </span>
         </span>
-        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-2xs">
+        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-xs font-semibold text-muted-foreground shadow-2xs">
           <span>Ctrl</span>
           <span>K</span>
         </kbd>

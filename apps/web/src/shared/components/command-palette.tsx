@@ -266,7 +266,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                       />
                     </span>
                     {folderTitle && (
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {folderTitle}
                       </span>
                     )}
@@ -300,7 +300,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                       <HighlightText text={word.term} query={debouncedSearch} />
                     </span>
                     {word.definitions?.[0]?.definition && (
-                      <span className="text-[11px] text-muted-foreground line-clamp-1">
+                      <span className="text-xs text-muted-foreground line-clamp-1">
                         {i18nText(word.definitions[0].definition, locale)}
                       </span>
                     )}
@@ -338,7 +338,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                     />
                   </span>
                   {debouncedSearch && (
-                    <span className="text-[11px] text-muted-foreground line-clamp-1">
+                    <span className="text-xs text-muted-foreground line-clamp-1">
                       {i18nText(page.description, locale)}
                     </span>
                   )}

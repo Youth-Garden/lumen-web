@@ -74,7 +74,7 @@ export function ErrorView({
 
         {/* Text */}
         <div className="space-y-2">
-          <h1 className="text-3xl font-black tracking-tight sm:text-4xl text-foreground">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground">
             {displayTitle}
           </h1>
           <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed">

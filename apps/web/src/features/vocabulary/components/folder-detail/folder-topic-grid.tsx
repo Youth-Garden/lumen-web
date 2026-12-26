@@ -116,7 +116,7 @@ export function FolderTopicGrid({
               </div>
 
               {/* Stats Row */}
-              <div className="flex items-center justify-center gap-2.5 mt-2 text-[11px] sm:text-xs font-bold">
+              <div className="flex items-center justify-center gap-2.5 mt-2 text-xs sm:text-xs font-bold">
                 <div className="flex items-center gap-1 text-[#22c55e]">
                   <Icons name="check" className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>

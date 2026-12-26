@@ -36,12 +36,12 @@ export function SegmentedMasteryGauge({
       )}
     >
       <PlantMasteryRing level={level} size={44} showInnerIcon={false}>
-        <span className="font-black text-sm text-foreground select-none">
+        <span className="font-extrabold text-sm text-foreground select-none">
           {count}
         </span>
       </PlantMasteryRing>
 
-      <span className="text-[11px] font-medium text-muted-foreground text-center line-clamp-2 select-none">
+      <span className="text-xs font-medium text-muted-foreground text-center line-clamp-2 select-none">
         {label}
       </span>
     </div>

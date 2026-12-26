@@ -84,7 +84,7 @@ export function SaveToFolderSheet({
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground font-heading">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-heading">
               {t('saveToFolder')}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground pt-0.5">

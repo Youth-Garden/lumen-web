@@ -153,7 +153,7 @@ export function WordDetailSheet({
               isWilted={displayedWord.isWilted}
               size={48}
             />
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground font-heading">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-heading">
               {activeWord?.term ?? ''}
             </h2>
             {activeWord?.cefrLevel && (

@@ -48,7 +48,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
         classNames: {
           toast: 'group toast !min-h-0 !w-auto !max-w-md font-sans shadow-md',
           title: 'font-medium text-xs text-foreground tracking-tight',
-          description: 'text-muted-foreground text-[11px] leading-snug',
+          description: 'text-muted-foreground text-xs leading-snug',
           actionButton:
             '!bg-primary !text-primary-foreground rounded-md !px-2.5 !py-1 !text-xs',
           cancelButton:

@@ -29,7 +29,7 @@ export function RelationBadge({
       className="h-6 px-2 text-xs font-medium gap-1 rounded-md"
     >
       <span>{relation.targetTerm}</span>
-      <span className="text-[10px] opacity-70">↗</span>
+      <span className="text-xs opacity-70">↗</span>
     </Button>
   );
 }

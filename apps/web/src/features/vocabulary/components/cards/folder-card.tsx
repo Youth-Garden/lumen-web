@@ -78,7 +78,7 @@ export function FolderCard({
         </h4>
 
         {/* Stats Pill: [✓] learned/total   [clock] due */}
-        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-bold shadow-sm">
+        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-white text-xs font-bold shadow-sm">
           <div className="flex items-center gap-1 text-emerald-400">
             <Icons name="check" className="w-3 h-3 stroke-[2.5]" />
             <span className="text-white">

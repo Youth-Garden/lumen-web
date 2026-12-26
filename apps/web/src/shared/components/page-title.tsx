@@ -38,7 +38,7 @@ export function PageTitle({
           <div className="flex items-center gap-2.5">
             <Component
               className={cn(
-                'text-2xl sm:text-3xl font-black font-heading tracking-tight text-foreground',
+                'text-2xl sm:text-3xl font-extrabold font-heading tracking-tight text-foreground',
                 titleClassName,
               )}
             >

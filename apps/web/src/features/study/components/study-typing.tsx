@@ -86,7 +86,7 @@ export function StudyTyping({
               <span>{t('frequentlyMissedTag')}</span>
             </Badge>
           )}
-          <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
             {t('typeWord')}
           </h2>
         </div>
@@ -104,7 +104,7 @@ export function StudyTyping({
             ({item.partOfSpeechPrompt})
           </span>
         )}
-        <span className="text-xl sm:text-2xl font-black text-foreground leading-snug">
+        <span className="text-xl sm:text-2xl font-extrabold text-foreground leading-snug">
           {item.meaningPrompt}
         </span>
       </div>

@@ -58,7 +58,7 @@ export function SwitchFolderDialog({
         {/* Top Header */}
         <DialogHeader className="pb-4 shrink-0 pr-10">
           <div className="space-y-1">
-            <DialogTitle className="text-2xl sm:text-3xl font-black tracking-tight text-foreground">
+            <DialogTitle className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
               {t('selectFolderTitle')}
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">

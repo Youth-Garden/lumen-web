@@ -148,7 +148,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                   )}
                 >
                   <div className="flex items-center justify-between w-full mb-2">
-                    <span className="text-sm font-black font-heading tracking-tight text-foreground">
+                    <span className="text-sm font-extrabold font-heading tracking-tight text-foreground">
                       {tier.minutes} {t('mins')}
                     </span>
                     {tier.isPopular && (
@@ -161,7 +161,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                     <p className="text-xs font-bold text-foreground">
                       {t(tier.titleKey)}
                     </p>
-                    <p className="text-[11px] text-muted-foreground line-clamp-1 leading-tight">
+                    <p className="text-xs text-muted-foreground line-clamp-1 leading-tight">
                       {t(tier.descKey)}
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                 <span className="text-xs font-bold text-foreground block">
                   {t('customGoal')}
                 </span>
-                <span className="text-[11px] text-muted-foreground block">
+                <span className="text-xs text-muted-foreground block">
                   5 - 180 {t('mins')}
                 </span>
               </div>

@@ -108,7 +108,7 @@ export function FrequentlyMissedWordsCard({
                     {card.term}
                   </h5>
                   {card.phonetic && (
-                    <p className="text-[11px] text-muted-foreground font-mono">
+                    <p className="text-xs text-muted-foreground font-mono">
                       {card.phonetic}
                     </p>
                   )}

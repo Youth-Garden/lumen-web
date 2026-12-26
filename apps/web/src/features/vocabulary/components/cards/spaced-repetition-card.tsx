@@ -15,7 +15,7 @@ export function SpacedRepetitionCard() {
   return (
     <Card className="relative p-5 space-y-2">
       <div className="flex items-center justify-between">
-        <h5 className="text-sm font-black text-foreground">
+        <h5 className="text-sm font-extrabold text-foreground">
           {t('studyLessTitle')}
         </h5>
         <IconButton
