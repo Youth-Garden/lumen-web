@@ -48,13 +48,13 @@ interface NavPageItem {
 const NAV_PAGES: NavPageItem[] = [
   {
     id: 'dashboard',
-    name: { en: 'Dashboard & Overview', vi: 'Tổng quan hệ thống' },
+    name: { en: 'Today', vi: 'Hôm nay' },
     description: {
-      en: 'Daily goals, streak, and learning stats',
-      vi: 'Mục tiêu hàng ngày, chuỗi học và thống kê',
+      en: 'What to study now, your goal and your progress',
+      vi: 'Việc cần học ngay, mục tiêu và tiến độ',
     },
     href: RouteEnum.DASHBOARD,
-    iconName: 'home',
+    iconName: 'overview',
   },
   {
     id: 'vocabulary',
@@ -64,7 +64,7 @@ const NAV_PAGES: NavPageItem[] = [
       vi: 'Khám phá các bộ từ vựng và chủ đề',
     },
     href: RouteEnum.VOCABULARY,
-    iconName: 'book-open',
+    iconName: 'vocabulary',
   },
   {
     id: 'vocabulary-due',
@@ -74,7 +74,7 @@ const NAV_PAGES: NavPageItem[] = [
       vi: 'Hàng chờ ôn tập thuật toán lặp lại ngắt quãng FSRS',
     },
     href: RouteEnum.VOCABULARY_DUE,
-    iconName: 'clock',
+    iconName: 'review',
   },
   {
     id: 'settings',
@@ -257,7 +257,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                     })
                   }
                 >
-                  <Icons name="book-open" className="mr-2 h-4 w-4" />
+                  <Icons name="vocabulary" className="mr-2 h-4 w-4" />
                   <div className="flex flex-col">
                     <span>
                       <HighlightText
@@ -266,7 +266,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                       />
                     </span>
                     {folderTitle && (
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {folderTitle}
                       </span>
                     )}
@@ -294,13 +294,13 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                   key={word.id}
                   onSelect={() => runCommand(() => presentWordDetail(word))}
                 >
-                  <Icons name="file-text" className="mr-2 h-4 w-4" />
+                  <Icons name="vocabulary" className="mr-2 h-4 w-4" />
                   <div className="flex flex-col">
                     <span>
                       <HighlightText text={word.term} query={debouncedSearch} />
                     </span>
                     {word.definitions?.[0]?.definition && (
-                      <span className="text-[11px] text-muted-foreground line-clamp-1">
+                      <span className="text-xs text-muted-foreground line-clamp-1">
                         {i18nText(word.definitions[0].definition, locale)}
                       </span>
                     )}
@@ -338,7 +338,7 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
                     />
                   </span>
                   {debouncedSearch && (
-                    <span className="text-[11px] text-muted-foreground line-clamp-1">
+                    <span className="text-xs text-muted-foreground line-clamp-1">
                       {i18nText(page.description, locale)}
                     </span>
                   )}

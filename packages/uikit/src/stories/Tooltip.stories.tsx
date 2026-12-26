@@ -39,7 +39,7 @@ export const Default: Story = {
           <TooltipTrigger
             render={
               <IconButton variant="secondary">
-                <Icons name="bookmark" className="w-4 h-4" />
+                <Icons name="folder" className="w-4 h-4" />
               </IconButton>
             }
           />

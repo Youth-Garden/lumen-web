@@ -67,7 +67,7 @@ export function MasteryFlowerDialog({
                         {t('notLearnedSeed')}
                       </span>
                     </p>
-                    <p className="text-[11px] text-muted-foreground/80">
+                    <p className="text-xs text-muted-foreground">
                       {t('seedHint')}
                     </p>
                   </>
@@ -79,7 +79,7 @@ export function MasteryFlowerDialog({
                         title: repetitionLevels[currentLevel - 1]?.title,
                       })}
                     </p>
-                    <p className="text-[11px] text-muted-foreground/80">
+                    <p className="text-xs text-muted-foreground">
                       {t('nextOptimalReview', {
                         time: repetitionLevels[currentLevel - 1]?.time,
                       })}
@@ -157,7 +157,7 @@ export function MasteryFlowerDialog({
 
           <div className="space-y-2 pt-1">
             <div className="flex items-center gap-2 text-primary-strong font-bold text-xs sm:text-sm">
-              <Icons name="sparkles" className="w-4 h-4" />
+              <Icons name="memory" className="w-4 h-4" />
               <span>{t('stage2Title')}</span>
             </div>
 
@@ -207,7 +207,7 @@ export function MasteryFlowerDialog({
                     />
 
                     <span
-                      className={`text-[10px] leading-tight text-center ${
+                      className={`text-xs leading-tight text-center ${
                         isCurrent
                           ? 'font-bold text-primary-strong'
                           : 'font-medium text-muted-foreground'
@@ -220,11 +220,11 @@ export function MasteryFlowerDialog({
               })}
             </div>
 
-            <p className="text-[11px] text-muted-foreground text-center pt-1 leading-relaxed">
+            <p className="text-xs text-muted-foreground text-center pt-1 leading-relaxed">
               {t('intervalNote')}
             </p>
 
-            <p className="text-[11px] text-muted-foreground text-center leading-relaxed">
+            <p className="text-xs text-muted-foreground text-center leading-relaxed">
               {t('masteryNote')}
             </p>
           </div>

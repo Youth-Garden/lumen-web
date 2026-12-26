@@ -41,7 +41,7 @@ export function FrequentlyMissedWordsCard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Icons
-            name="trendingDown"
+            name="trending-down"
             className="h-5 w-5 text-destructive shrink-0"
           />
           <div>
@@ -62,7 +62,7 @@ export function FrequentlyMissedWordsCard({
             onClick={onReviewMissed}
             className="gap-1.5 text-xs font-semibold cursor-pointer"
           >
-            <Icons name="sparkles" className="h-3.5 w-3.5" />
+            <Icons name="review" className="h-3.5 w-3.5" />
             <span>{tStudy('practice')}</span>
           </Button>
 
@@ -108,7 +108,7 @@ export function FrequentlyMissedWordsCard({
                     {card.term}
                   </h5>
                   {card.phonetic && (
-                    <p className="text-[11px] text-muted-foreground font-mono">
+                    <p className="text-xs text-muted-foreground font-mono">
                       {card.phonetic}
                     </p>
                   )}
@@ -127,7 +127,7 @@ export function FrequentlyMissedWordsCard({
                 <div className="relative shrink-0 w-12 h-12 rounded-lg overflow-hidden bg-muted/40">
                   <Image
                     src={card.imageUrl}
-                    alt={card.term}
+                    alt=""
                     fill
                     sizes="48px"
                     className="object-cover"

@@ -8,12 +8,19 @@ import {
 } from '@testing-library/react';
 import { PortalRenderer } from '@lumen/uikit/portal';
 import { NextIntlClientProvider } from 'next-intl';
+import type { ComponentProps } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { vocabularyService } from '@/services/vocabulary';
 import en from '@/shared/i18n/messages/en.json';
 
 import { FolderDetailPage } from '../folder-detail-page';
+
+vi.mock('@/shared/i18n/routing', () => ({
+  Link: ({ children, ...props }: ComponentProps<'a'>) => (
+    <a {...props}>{children}</a>
+  ),
+}));
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({ push: vi.fn(), back: vi.fn() }),

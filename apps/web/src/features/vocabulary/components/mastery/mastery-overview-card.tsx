@@ -96,13 +96,13 @@ export function MasteryOverviewCard({
             : undefined
         }
         className={cn(
-          'flex items-center justify-between outline-none focus:outline-none focus-visible:outline-none',
+          'flex items-center justify-between rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring',
           onViewDueWords &&
             'cursor-pointer group hover:opacity-80 transition-opacity select-none',
         )}
       >
         <div className="flex items-center gap-2">
-          <span className="text-2xl font-black text-primary-strong">
+          <span className="text-2xl font-extrabold text-primary-strong">
             {learnedWords}
           </span>
           <span className="text-base font-bold text-foreground">
@@ -150,7 +150,9 @@ export function MasteryOverviewCard({
           <span>
             {dueCount > 0
               ? tMastery('needsPracticeCount', { count: dueCount })
-              : tMastery('practiceCompletedToday')}
+              : tMastery(
+                  learnedWords > 0 ? 'nothingToReview' : 'startLearning',
+                )}
           </span>
         </div>
         <Icons name="info" className="h-3.5 w-3.5 text-primary-strong" />
@@ -165,12 +167,12 @@ export function MasteryOverviewCard({
         >
           {dueCount > 0 ? (
             <>
-              <Icons name="sparkles" className="h-3.5 w-3.5" />
+              <Icons name="review" className="h-3.5 w-3.5" />
               <span>{tStudy('practice')}</span>
             </>
           ) : (
             <>
-              <Icons name="play" className="h-3.5 w-3.5 fill-current" />
+              <Icons name="study" className="h-3.5 w-3.5" />
               <span>{tStudy('learnNew')}</span>
             </>
           )}

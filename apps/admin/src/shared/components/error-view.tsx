@@ -14,7 +14,7 @@ export function ErrorView({ onRetry }: ErrorViewProps) {
   return (
     <EmptyState
       role="alert"
-      icon="alert-circle"
+      icon="alert-triangle"
       titleAs="h1"
       title={t('loadFailedTitle')}
       description={t('loadFailedDescription')}

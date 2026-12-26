@@ -37,13 +37,20 @@ export const NotificationDropdown = () => {
 
   return (
     <DropdownMenu open={open} onOpenChange={setOpen}>
-      <DropdownMenuTrigger className="relative outline-none focus-visible:ring-2 focus-visible:ring-primary inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-10 w-10">
+      <DropdownMenuTrigger
+        aria-label={t('notificationsLabel', { count: unreadCount })}
+        className="relative outline-none focus-visible:ring-2 focus-visible:ring-ring inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground h-10 w-10"
+      >
         <Icons
           name="bell"
+          aria-hidden="true"
           className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground"
         />
         {unreadCount > 0 && (
-          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground ring-2 ring-background">
+          <span
+            aria-hidden="true"
+            className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-xs font-bold text-destructive-foreground ring-2 ring-background"
+          >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -105,7 +112,7 @@ export const NotificationDropdown = () => {
                   <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                     {notification.description}
                   </p>
-                  <span className="text-[10px] font-medium text-muted-foreground/60 mt-1 uppercase tracking-wider">
+                  <span className="text-xs font-medium text-muted-foreground mt-1 uppercase tracking-wider">
                     {formatDistanceToNow(new Date(notification.createdAt), {
                       addSuffix: true,
                     })}

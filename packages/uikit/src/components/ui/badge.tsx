@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 const badgeVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-1 rounded-md text-xs font-bold tracking-tight whitespace-nowrap transition-colors select-none ring-offset-background',
+  'inline-flex shrink-0 items-center justify-center gap-1 rounded-md text-xs font-semibold tracking-tight whitespace-nowrap transition-colors select-none ring-offset-background',
   {
     variants: {
       variant: {
@@ -19,7 +19,7 @@ const badgeVariants = cva(
       },
       size: {
         default: 'px-2.5 py-0.5 text-xs',
-        sm: 'px-2 py-0.5 text-[10.5px]',
+        sm: 'px-2 py-0.5 text-xs',
         lg: 'px-3.5 py-1 text-sm',
       },
     },

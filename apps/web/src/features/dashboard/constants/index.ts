@@ -1,1 +1,1 @@
-export * from './weekly-study-chart.constants';
+export * from './today.constants';

@@ -82,11 +82,11 @@ export function StudyTyping({
         <div className="space-y-1">
           {item.isReviewingFailed && (
             <Badge variant="warning" size="sm" className="gap-1.5 mb-1">
-              <Icons name="refresh-cw" className="w-3.5 h-3.5" />
+              <Icons name="trending-down" className="w-3.5 h-3.5" />
               <span>{t('frequentlyMissedTag')}</span>
             </Badge>
           )}
-          <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
             {t('typeWord')}
           </h2>
         </div>
@@ -104,7 +104,7 @@ export function StudyTyping({
             ({item.partOfSpeechPrompt})
           </span>
         )}
-        <span className="text-xl sm:text-2xl font-black text-foreground leading-snug">
+        <span className="text-xl sm:text-2xl font-extrabold text-foreground leading-snug">
           {item.meaningPrompt}
         </span>
       </div>
@@ -122,7 +122,7 @@ export function StudyTyping({
             autoCorrect="off"
             autoCapitalize="off"
             spellCheck="false"
-            className="w-full h-16 px-12 text-center font-bold text-2xl sm:text-3xl tracking-wide caret-primary bg-card text-foreground border-2 border-border rounded-2xl shadow-sm outline-none placeholder:font-medium placeholder:text-base sm:placeholder:text-lg placeholder:tracking-normal placeholder:text-muted-foreground/40 transition-all duration-200 hover:border-primary/40 hover:shadow-md focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:shadow-md"
+            className="h-16 px-12 text-center font-bold text-2xl sm:text-3xl tracking-wide placeholder:font-medium placeholder:text-base sm:placeholder:text-lg placeholder:tracking-normal"
           />
 
           {value.length > 0 && (
@@ -132,9 +132,10 @@ export function StudyTyping({
                 setValue('');
                 inputRef.current?.focus();
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full text-muted-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
+              aria-label={t('clearInput')}
+              className="absolute right-3 top-1/2 -translate-y-1/2"
             >
-              <Icons name="x" className="w-4 h-4" />
+              <Icons name="close" className="w-4 h-4" />
             </IconButton>
           )}
         </div>

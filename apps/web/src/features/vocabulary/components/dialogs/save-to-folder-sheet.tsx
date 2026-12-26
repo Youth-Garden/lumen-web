@@ -84,7 +84,7 @@ export function SaveToFolderSheet({
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground font-heading">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-heading">
               {t('saveToFolder')}
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground pt-0.5">
@@ -151,13 +151,13 @@ export function SaveToFolderSheet({
                       type="button"
                       disabled={isPending}
                       onClick={() => handleSelectFolder(folder.id)}
-                      className="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-muted/50 transition-colors text-left cursor-pointer disabled:opacity-50"
+                      className="w-full flex items-center justify-between p-3.5 rounded-2xl hover:bg-muted/50 transition-colors text-left cursor-pointer disabled:opacity-50 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         <div className="relative w-11 h-11 rounded-xl overflow-hidden shrink-0 bg-muted border border-border/40 shadow-2xs">
                           <Image
                             src={coverUrl}
-                            alt={folderName}
+                            alt=""
                             fill
                             sizes="44px"
                             className="object-cover object-right"

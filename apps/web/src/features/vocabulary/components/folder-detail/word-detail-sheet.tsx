@@ -142,6 +142,7 @@ export function WordDetailSheet({
                 className="shrink-0 mr-1"
                 onClick={handleBack}
                 title={t('backToPreviousWord')}
+                aria-label={t('backToPreviousWord')}
               >
                 <Icons name="arrow-left" className="h-4 w-4" />
               </IconButton>
@@ -152,7 +153,7 @@ export function WordDetailSheet({
               isWilted={displayedWord.isWilted}
               size={48}
             />
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-foreground font-heading">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-heading">
               {activeWord?.term ?? ''}
             </h2>
             {activeWord?.cefrLevel && (
@@ -172,6 +173,7 @@ export function WordDetailSheet({
                   })
                 }
                 title={t('saveToFolder')}
+                aria-label={t('saveToFolder')}
               >
                 <Icons name="folder-plus" className="h-4 w-4" />
               </IconButton>
@@ -187,6 +189,7 @@ export function WordDetailSheet({
                     })
                   }
                   title={t('removeWord')}
+                  aria-label={t('removeWord')}
                 >
                   <Icons name="trash-2" className="h-4 w-4" />
                 </IconButton>
@@ -238,7 +241,7 @@ export function WordDetailSheet({
               <div className="relative w-44 h-44 rounded-2xl overflow-hidden shadow-xs border border-border/40">
                 <Image
                   src={activeWord.imageUrl}
-                  alt={activeWord.term}
+                  alt=""
                   fill
                   sizes="176px"
                   className="object-cover"

@@ -91,6 +91,15 @@ export function FolderDetailPage({
     key: 'command_palette',
   });
 
+  const getTopicHref = (topicIdentifier: string) => {
+    const trimmed = topicIdentifier.trim();
+    if (!trimmed) return '';
+    return formatUrl(RouteEnum.FOLDER_TOPIC_DETAIL, {
+      id: folderId,
+      topic: encodeURIComponent(trimmed),
+    });
+  };
+
   const handleTopicClick = (topicIdentifier: string) => {
     if (!topicIdentifier || !topicIdentifier.trim()) return;
     router.push(buildTopicDetailUrl(folderId, topicIdentifier));
@@ -193,6 +202,7 @@ export function FolderDetailPage({
           selectedTopic={null}
           topics={topics}
           onSelectTopic={handleTopicClick}
+          getTopicHref={getTopicHref}
           onGoBack={goBack}
           actions={actionsMenu}
         />

@@ -12,6 +12,7 @@ import {
 } from './contrast';
 
 const TEXT_CONTRAST = 4.5;
+const UI_CONTRAST = 3;
 const css = readFileSync(join(import.meta.dirname, '../globals.css'), 'utf8');
 
 describe('contrastRatio', () => {
@@ -102,5 +103,44 @@ describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
         }
       },
     );
+  });
+
+  const controlSurfaces = {
+    card: tokens.card,
+    background: tokens.background,
+    popover: tokens.popover,
+  };
+
+  it.each(Object.entries(controlSurfaces))(
+    'should keep focus ring visible on %s',
+    (_name, surface) => {
+      expect(contrastRatio(tokens.ring, surface)).toBeGreaterThanOrEqual(
+        UI_CONTRAST,
+      );
+    },
+  );
+
+  it.each(Object.entries(controlSurfaces))(
+    'should keep input border and off-switch visible on %s',
+    (_name, surface) => {
+      expect(contrastRatio(tokens.input, surface)).toBeGreaterThanOrEqual(
+        UI_CONTRAST,
+      );
+    },
+  );
+
+  it.each(Object.entries(controlSurfaces))(
+    'should keep muted and placeholder text readable on %s',
+    (_name, surface) => {
+      expect(
+        contrastRatio(tokens['muted-foreground'], surface),
+      ).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+    },
+  );
+
+  it('should keep active switch knob visible', () => {
+    expect(
+      contrastRatio(tokens.background, tokens['primary-strong']),
+    ).toBeGreaterThanOrEqual(UI_CONTRAST);
   });
 });

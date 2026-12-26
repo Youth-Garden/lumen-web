@@ -1,6 +1,7 @@
 import { DailyGoalHistoryItem, HeatmapItem } from '@/services/progress';
+import { dayKeyToDate, toDayKey } from '@/shared/utils';
 import { Locale } from '@lumen/utils';
-import { format, isAfter, isSameDay, startOfDay, subDays } from 'date-fns';
+import { format, isAfter, isSameDay, subDays } from 'date-fns';
 
 export type DayTrackerStatus =
   'completed' | 'active_today' | 'frozen' | 'missed' | 'upcoming';
@@ -16,16 +17,6 @@ export interface TrackerDayItem {
   status: DayTrackerStatus;
 }
 
-export interface StreakMilestoneInfo {
-  currentStreak: number;
-  nextMilestone: number;
-  prevMilestone: number;
-  progressPercent: number;
-  remainingDays: number;
-}
-
-const MILESTONES = [3, 7, 14, 30, 60, 100, 180, 365];
-
 export function formatTrackerDayLabel(date: Date, locale: Locale): string {
   if (locale === Locale.VI) {
     const day = date.getDay();
@@ -35,60 +26,66 @@ export function formatTrackerDayLabel(date: Date, locale: Locale): string {
   return format(date, 'EEE');
 }
 
-export function resolveTargetForDate(
-  date: Date,
-  goalHistories: DailyGoalHistoryItem[] | undefined,
-  fallbackGoal: number,
-  initialDefaultGoal = 15,
-): number {
-  const targetDate = startOfDay(date);
-  const today = startOfDay(new Date());
-  const isPastDay = targetDate.getTime() < today.getTime();
+const INITIAL_GOAL_MINUTES = 15;
 
-  if (goalHistories && goalHistories.length > 0) {
-    const sortedDesc = [...goalHistories].sort(
-      (a, b) =>
-        new Date(b.effectiveFrom).getTime() -
-        new Date(a.effectiveFrom).getTime(),
-    );
-
-    const targetTime = targetDate.getTime();
-
-    for (const history of sortedDesc) {
-      const fromTime = startOfDay(new Date(history.effectiveFrom)).getTime();
-      if (targetTime >= fromTime) {
-        return Math.max(history.targetMinutes, 1);
-      }
-    }
-
-    const earliestFrom = startOfDay(
-      new Date(sortedDesc[sortedDesc.length - 1].effectiveFrom),
-    ).getTime();
-    if (targetTime < earliestFrom) {
-      return Math.max(initialDefaultGoal, 1);
-    }
-  }
-
-  if (isPastDay) {
-    return Math.max(initialDefaultGoal, 1);
-  }
-
-  return Math.max(fallbackGoal, 1);
+interface TargetParams {
+  /** Days are yyyy-MM-dd keys in the learner's time zone. */
+  dayKey: string;
+  todayKey: string;
+  goalHistories?: DailyGoalHistoryItem[];
+  currentGoal: number;
+  timeZone?: string;
 }
 
-export function computeWeeklyTrackerDays(
-  heatmapData: HeatmapItem[] | undefined,
-  todayStudyMinutes: number,
-  dailyGoalMinutes: number,
-  locale: Locale,
-  streakFreezes = 0,
-  forceTodayCompleted = false,
-  goalHistories?: DailyGoalHistoryItem[],
-  lastActivityDate?: string,
-  frozenDates?: string[],
-): TrackerDayItem[] {
-  const today = startOfDay(new Date());
+export function resolveTargetForDay({
+  dayKey,
+  todayKey,
+  goalHistories = [],
+  currentGoal,
+  timeZone,
+}: TargetParams): number {
+  const match = goalHistories
+    .map((history) => ({
+      startKey: toDayKey(history.effectiveFrom, timeZone),
+      effectiveFrom: new Date(history.effectiveFrom).getTime(),
+      minutes: history.targetMinutes,
+    }))
+    .filter((history) => history.startKey <= dayKey)
+    .sort((a, b) => b.effectiveFrom - a.effectiveFrom)[0];
 
+  if (match) return Math.max(match.minutes, 1);
+  const isKnownToday = goalHistories.length === 0 && dayKey >= todayKey;
+  return isKnownToday ? Math.max(currentGoal, 1) : INITIAL_GOAL_MINUTES;
+}
+
+interface WeeklyTrackerParams {
+  heatmapData?: HeatmapItem[];
+  todayStudyMinutes: number;
+  dailyGoalMinutes: number;
+  locale: Locale;
+  /** The learner's current day, see useToday. */
+  today: Date;
+  forceTodayCompleted?: boolean;
+  goalHistories?: DailyGoalHistoryItem[];
+  /** A moment, unlike frozenDates, which are plain days. */
+  lastActivityDate?: string;
+  frozenDates?: string[];
+  timeZone?: string;
+}
+
+export function computeWeeklyTrackerDays({
+  heatmapData,
+  todayStudyMinutes,
+  dailyGoalMinutes,
+  locale,
+  today,
+  forceTodayCompleted = false,
+  goalHistories,
+  lastActivityDate,
+  frozenDates,
+  timeZone,
+}: WeeklyTrackerParams): TrackerDayItem[] {
+  const todayKey = format(today, 'yyyy-MM-dd');
   const historyMap = new Map<string, number>();
   heatmapData?.forEach((item) => {
     if (item?.date) {
@@ -107,11 +104,13 @@ export function computeWeeklyTrackerDays(
     const dateStr = format(date, 'yyyy-MM-dd');
     const isToday = isSameDay(date, today);
     const isFuture = isAfter(date, today);
-    const safeGoal = resolveTargetForDate(
-      date,
+    const safeGoal = resolveTargetForDay({
+      dayKey: dateStr,
+      todayKey,
       goalHistories,
-      dailyGoalMinutes,
-    );
+      currentGoal: dailyGoalMinutes,
+      timeZone,
+    });
 
     let minutes = 0;
     if (isToday) {
@@ -150,7 +149,7 @@ export function computeWeeklyTrackerDays(
   }
 
   const lastActiveDay = lastActivityDate
-    ? startOfDay(new Date(lastActivityDate))
+    ? dayKeyToDate(toDayKey(lastActivityDate, timeZone))
     : null;
 
   const lastActiveDayStr = lastActiveDay
@@ -210,30 +209,4 @@ export function computeWeeklyTrackerDays(
   }
 
   return rawDays;
-}
-
-export function calculateStreakMilestone(
-  currentStreak: number,
-): StreakMilestoneInfo {
-  const safeStreak = Math.max(currentStreak, 0);
-  const nextMilestone =
-    MILESTONES.find((m) => m > safeStreak) || safeStreak + 100;
-
-  const milestoneIndex = MILESTONES.indexOf(nextMilestone);
-  const prevMilestone = milestoneIndex > 0 ? MILESTONES[milestoneIndex - 1] : 0;
-
-  const range = nextMilestone - prevMilestone;
-  const currentInRange = safeStreak - prevMilestone;
-  const progressPercent = Math.min(
-    100,
-    Math.max(0, Math.round((currentInRange / range) * 100)),
-  );
-
-  return {
-    currentStreak: safeStreak,
-    nextMilestone,
-    prevMilestone,
-    progressPercent,
-    remainingDays: Math.max(0, nextMilestone - safeStreak),
-  };
 }

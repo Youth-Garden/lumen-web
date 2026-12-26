@@ -3,7 +3,7 @@ import { readFile } from 'fs/promises';
 import { join } from 'path';
 
 export const runtime = 'nodejs';
-export const alt = 'Lumen Learning Dashboard';
+export const alt = 'Lumen';
 export const size = {
   width: 1200,
   height: 630,

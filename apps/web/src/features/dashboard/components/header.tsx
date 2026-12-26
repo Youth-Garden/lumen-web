@@ -3,7 +3,6 @@
 import { useLogout } from '@/features/auth/hooks';
 import { NotificationDropdown } from '@/features/notification/components/notification-dropdown';
 import { CommandPalette } from '@/shared/components/command-palette';
-import { StreakIcon } from '@/shared/components/streak-icon';
 import { RouteEnum } from '@/shared/constants';
 import { useRouter } from '@/shared/i18n/routing';
 import { useAuthStore } from '@/store/auth.store';
@@ -11,7 +10,6 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-  Badge,
   Button,
   DropdownMenu,
   DropdownMenuContent,
@@ -24,8 +22,8 @@ import {
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal } from '@lumen/uikit/portal';
 import { useTranslations } from 'next-intl';
-import { useProgressDashboard } from '../hooks/use-progress-dashboard';
 import { MobileNavSheet, type MobileNavSheetData } from './mobile-nav-sheet';
+import { StreakButton } from './streak-button';
 
 export function Header() {
   const t = useTranslations('Dashboard.Header');
@@ -36,7 +34,6 @@ export function Header() {
   const [presentMobileNav] = usePortal<MobileNavSheetData>(MobileNavSheet);
   const { logout } = useLogout();
   const router = useRouter();
-  const { data: progressData } = useProgressDashboard();
 
   const handleLogout = async () => {
     await logout();
@@ -69,7 +66,7 @@ export function Header() {
         variant="secondary"
         type="button"
         onClick={() => presentCommandPalette()}
-        className="min-w-0 flex-1 md:w-84 md:flex-none justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
+        className="min-w-0 flex-1 md:max-w-84 justify-between font-normal text-muted-foreground text-xs bg-card/90 hover:bg-card active:bg-card dark:bg-card/90 dark:hover:bg-card/90 backdrop-blur-md active:scale-100 active:not-aria-[haspopup]:scale-100"
         title={t('searchTooltip')}
       >
         <span className="flex min-w-0 items-center gap-2.5">
@@ -77,34 +74,23 @@ export function Header() {
             name="search"
             className="h-4 w-4 text-muted-foreground group-hover:text-primary-strong transition-colors shrink-0"
           />
-          <span className="truncate font-medium text-xs text-muted-foreground/80 group-hover:text-foreground transition-colors">
+          <span className="truncate font-medium text-xs text-muted-foreground group-hover:text-foreground transition-colors">
             {t('searchPlaceholder')}
           </span>
         </span>
-        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-[10px] font-semibold text-muted-foreground shadow-2xs">
+        <kbd className="pointer-events-none hidden sm:inline-flex h-5 select-none items-center gap-0.5 rounded-md bg-muted/60 px-1.5 font-mono text-xs font-semibold text-muted-foreground shadow-2xs">
           <span>Ctrl</span>
           <span>K</span>
         </kbd>
       </Button>
 
       <div className="flex shrink-0 items-center gap-2 bg-card/90 backdrop-blur-md rounded-full p-1 pl-2">
-        {progressData && (
-          <Badge
-            variant="warning"
-            size="sm"
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 text-xs font-bold leading-none shrink-0"
-          >
-            <StreakIcon size={14} className="shrink-0" />
-            <span className="leading-none text-xs font-bold">
-              {progressData.streak}
-            </span>
-          </Badge>
-        )}
+        <StreakButton />
 
         <NotificationDropdown />
 
         <DropdownMenu>
-          <DropdownMenuTrigger className="h-8 w-8 rounded-full outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+          <DropdownMenuTrigger className="h-8 w-8 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
             <Avatar className="h-8 w-8 shadow-xs after:border-none">
               <AvatarImage
                 src={user?.avatarUrl}

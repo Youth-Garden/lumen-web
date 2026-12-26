@@ -42,6 +42,7 @@
   --primary: #66abff;
   --primary-foreground: #002757;
   --primary-strong: #2054a8;
+  --brand-light: #ffb422;
   --secondary: #ffffff;
   --secondary-foreground: #000000;
   --muted: #dde3ea;
@@ -57,7 +58,7 @@
   --info: #075985;
   --info-foreground: #ffffff;
   --border: #cbd5e1;
-  --input: #cbd5e1;
+  --input: #76869c;
   --ring: #002757;
   --chart-1: #66abff;
   --chart-2: #4487f6;
@@ -100,6 +101,7 @@
   --primary: #66abff;
   --primary-foreground: #0b0f17;
   --primary-strong: #66abff;
+  --brand-light: #ffc95c;
   --secondary: #1c2436;
   --secondary-foreground: #e2e8f0;
   --muted: #1f293d;
@@ -115,7 +117,7 @@
   --info: #38bdf8;
   --info-foreground: #0b0f17;
   --border: #334155;
-  --input: #334155;
+  --input: #64748b;
   --ring: #66abff;
   --chart-1: #66abff;
   --chart-2: #4487f6;
@@ -143,6 +145,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-strong: var(--primary-strong);
+  --color-brand-light: var(--brand-light);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -168,6 +171,7 @@
   --color-chart-5: var(--chart-5);
 
   --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-serif: var(--font-serif);
 
@@ -250,4 +254,19 @@
 
 @utility glow-primary {
   box-shadow: 0 0 25px -5px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
 }

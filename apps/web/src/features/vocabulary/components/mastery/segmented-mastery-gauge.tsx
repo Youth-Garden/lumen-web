@@ -31,17 +31,17 @@ export function SegmentedMasteryGauge({
           : undefined
       }
       className={cn(
-        'flex flex-col items-center space-y-1 outline-none focus:outline-none focus-visible:outline-none',
+        'flex flex-col items-center space-y-1 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring',
         onClick && 'cursor-pointer hover:opacity-80 transition-opacity',
       )}
     >
       <PlantMasteryRing level={level} size={44} showInnerIcon={false}>
-        <span className="font-black text-sm text-foreground select-none">
+        <span className="font-extrabold text-sm text-foreground select-none">
           {count}
         </span>
       </PlantMasteryRing>
 
-      <span className="text-[11px] font-medium text-muted-foreground text-center line-clamp-2 select-none">
+      <span className="text-xs font-medium text-muted-foreground text-center line-clamp-2 select-none">
         {label}
       </span>
     </div>

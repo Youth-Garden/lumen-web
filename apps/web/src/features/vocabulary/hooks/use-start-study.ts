@@ -17,13 +17,14 @@ const loadStudyWords = async ({
   folderId,
   topic,
   mode,
+  limit = STUDY_WORDS_LIMIT,
 }: StartStudyOptions): Promise<VocabularyWord[]> => {
   if (mode === StudySessionMode.FLASHCARD) {
     const res = await vocabularyService.getFolderWords(
       folderId,
       topic,
       1,
-      STUDY_WORDS_LIMIT,
+      limit,
     );
     return res?.data?.items ?? [];
   }
@@ -32,7 +33,7 @@ const loadStudyWords = async ({
     folderId,
     topic,
     includeNew: mode === StudySessionMode.LEARN_NEW,
-    limit: STUDY_WORDS_LIMIT,
+    limit,
   });
   return (res?.data ?? []).map(dueWordToVocabularyWord);
 };

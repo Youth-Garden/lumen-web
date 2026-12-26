@@ -7,4 +7,6 @@ export interface StartStudyOptions {
   mode: StudySessionMode;
   title: string;
   wordCount: number;
+  /** Most words to load; the whole session is made from them. */
+  limit?: number;
 }

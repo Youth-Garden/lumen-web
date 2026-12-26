@@ -91,7 +91,7 @@ export const AllButtons: Story = {
               <Icons name="chevron-right" className="w-4 h-4" />
             </Button>
             <Button variant="secondary">
-              <Icons name="play" className="w-4 h-4 fill-current" />
+              <Icons name="study" className="w-4 h-4" />
               <span>Continue</span>
             </Button>
             <Button variant="destructive">
@@ -114,10 +114,10 @@ export const AllButtons: Story = {
               <Icons name="settings" className="w-4 h-4" />
             </IconButton>
             <IconButton variant="secondary" title="secondary">
-              <Icons name="bookmark" className="w-4 h-4" />
+              <Icons name="folder" className="w-4 h-4" />
             </IconButton>
             <IconButton variant="default" title="default">
-              <Icons name="play" className="w-4 h-4 fill-current" />
+              <Icons name="study" className="w-4 h-4" />
             </IconButton>
           </div>
         </div>
@@ -135,7 +135,7 @@ export const AllButtons: Story = {
               Disabled Outline
             </Button>
             <Button variant="default" disabled>
-              <Icons name="spinner" className="w-4 h-4 animate-spin" />
+              <Icons name="loader-2" className="w-4 h-4 animate-spin" />
               <span>Loading...</span>
             </Button>
           </div>

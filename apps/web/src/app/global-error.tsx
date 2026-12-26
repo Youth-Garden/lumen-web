@@ -56,7 +56,7 @@ export default function GlobalError() {
 
           {/* Text */}
           <div className="space-y-2">
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl text-foreground">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-foreground">
               {t.title}
             </h1>
             <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed">
@@ -73,7 +73,7 @@ export default function GlobalError() {
             }}
             className="cursor-pointer mt-2"
           >
-            <Icons name="home" />
+            <Icons name="overview" />
             <span>{t.backHome}</span>
           </Button>
         </div>

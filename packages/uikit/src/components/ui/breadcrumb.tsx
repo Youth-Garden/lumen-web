@@ -82,7 +82,7 @@ const BreadcrumbSeparator = ({
   <li
     role="presentation"
     aria-hidden="true"
-    className={cn('text-muted-foreground/60 [&>svg]:size-3.5', className)}
+    className={cn('text-muted-foreground [&>svg]:size-3.5', className)}
     {...props}
   >
     {children ?? <Icons name="chevron-right" className="size-3.5" />}
