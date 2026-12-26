@@ -5,11 +5,12 @@ import {
   StudyExerciseType,
   StudySessionMode,
 } from '@/features/study/types/study.types';
+import { SelfRating } from '@/services/study';
 import { useKeyPress } from '@lumen/hooks';
 import { usePortalStore } from '@lumen/uikit/portal';
 import {
   ChoiceShortcutKey,
-  FlashcardReviewShortcutKey,
+  FlashcardRatingShortcutKey,
   FlashcardShortcutKey,
   StudyGlobalShortcutKey,
 } from '../constants';
@@ -18,32 +19,16 @@ export interface UseStudyShortcutsProps {
   isOpen: boolean;
   isFinished: boolean;
   isFlipped: boolean;
+  isFlipGuardActive?: boolean;
   isFeedbackOpen: boolean;
   exerciseType: StudyExerciseType;
   mode?: StudySessionMode;
   canFlipRef: RefObject<boolean | null>;
   onFlip: () => void;
-  flashcardActions?: {
-    handleMastered: () => void;
-    handleReview: () => void;
-    handleDontKnow: () => void;
-    handleFlashcardAgain?: () => void;
-    handleFlashcardKnown?: () => void;
-  };
-  answerValidation?: {
-    handleSelectChoiceOption?: (index: number) => void;
-    handleContinueFeedback?: () => void;
-  };
-  audioState?: {
-    handlePlayUsAudio: () => void;
-    handlePlayUkAudio: () => void;
-    handlePlayAudio: () => void;
-  };
-  onMastered?: () => void;
-  onReview?: () => void;
-  onDontKnow?: () => void;
-  onFlashcardAgain?: () => void;
-  onFlashcardKnown?: () => void;
+  onRateFlashcard?: (rating: SelfRating) => void;
+  onIntroKnown?: () => void;
+  onIntroLearn?: () => void;
+  onUndo?: () => void;
   onSelectChoice?: (index: number) => void;
   onContinueFeedback?: () => void;
   onPlayUsAudio?: () => void;
@@ -52,45 +37,35 @@ export interface UseStudyShortcutsProps {
   onClose: () => void;
 }
 
-export function useStudyShortcuts(props: UseStudyShortcutsProps) {
-  const {
-    isOpen,
-    isFinished,
-    isFlipped,
-    isFeedbackOpen,
-    exerciseType,
-    mode,
-    canFlipRef,
-    onFlip,
-    flashcardActions,
-    answerValidation,
-    audioState,
-    onClose,
-  } = props;
+const isButtonFocused = (target: EventTarget | null) =>
+  target instanceof HTMLElement && target.tagName === 'BUTTON';
 
-  const onMastered =
-    flashcardActions?.handleMastered ?? props.onMastered ?? (() => {});
-  const onReview =
-    flashcardActions?.handleReview ?? props.onReview ?? (() => {});
-  const onDontKnow =
-    flashcardActions?.handleDontKnow ?? props.onDontKnow ?? (() => {});
-  const onFlashcardAgain =
-    flashcardActions?.handleFlashcardAgain ?? props.onFlashcardAgain;
-  const onFlashcardKnown =
-    flashcardActions?.handleFlashcardKnown ?? props.onFlashcardKnown;
-  const onSelectChoice =
-    answerValidation?.handleSelectChoiceOption ?? props.onSelectChoice;
-  const onContinueFeedback =
-    answerValidation?.handleContinueFeedback ?? props.onContinueFeedback;
-  const onPlayUsAudio =
-    audioState?.handlePlayUsAudio ?? props.onPlayUsAudio ?? (() => {});
-  const onPlayUkAudio =
-    audioState?.handlePlayUkAudio ?? props.onPlayUkAudio ?? (() => {});
-  const onReplayAudio =
-    audioState?.handlePlayAudio ?? props.onReplayAudio ?? (() => {});
+export function useStudyShortcuts({
+  isOpen,
+  isFinished,
+  isFlipped,
+  isFlipGuardActive = false,
+  isFeedbackOpen,
+  exerciseType,
+  mode,
+  canFlipRef,
+  onFlip,
+  onRateFlashcard,
+  onIntroKnown,
+  onIntroLearn,
+  onUndo,
+  onSelectChoice,
+  onContinueFeedback,
+  onPlayUsAudio,
+  onPlayUkAudio,
+  onReplayAudio,
+  onClose,
+}: UseStudyShortcutsProps) {
   useKeyPress(
     () => true,
     (event: KeyboardEvent) => {
+      if (event.repeat) return;
+
       const isAudioPermitted =
         isFeedbackOpen ||
         exerciseType === StudyExerciseType.FLASHCARD ||
@@ -98,18 +73,18 @@ export function useStudyShortcuts(props: UseStudyShortcutsProps) {
 
       if (
         isAudioPermitted &&
-        event.key === StudyGlobalShortcutKey.REPLAY_AUDIO &&
-        !event.repeat
+        event.key === StudyGlobalShortcutKey.REPLAY_AUDIO
       ) {
         event.preventDefault();
-        onReplayAudio();
+        onReplayAudio?.();
         return;
       }
 
       if (isFeedbackOpen) {
         if (
-          event.code === FlashcardShortcutKey.SPACE ||
-          event.key === FlashcardShortcutKey.ENTER
+          (event.code === FlashcardShortcutKey.SPACE ||
+            event.key === FlashcardShortcutKey.ENTER) &&
+          !isButtonFocused(event.target)
         ) {
           event.preventDefault();
           onContinueFeedback?.();
@@ -117,24 +92,21 @@ export function useStudyShortcuts(props: UseStudyShortcutsProps) {
         }
         if (event.key.toLowerCase() === StudyGlobalShortcutKey.AUDIO_US) {
           event.preventDefault();
-          onPlayUsAudio();
+          onPlayUsAudio?.();
           return;
         }
         if (event.key.toLowerCase() === StudyGlobalShortcutKey.AUDIO_UK) {
           event.preventDefault();
-          onPlayUkAudio();
+          onPlayUkAudio?.();
           return;
         }
         return;
       }
 
-      // Check Portal Store directly: If any sub-dialog/modal is open on top of StudyView, yield control
       const openPortals = usePortalStore
         .getState()
-        .portals.filter((p) => p.isOpen);
-      if (openPortals.length > 1) {
-        return;
-      }
+        .portals.filter((portal) => portal.isOpen);
+      if (openPortals.length > 1) return;
 
       if (event.key === StudyGlobalShortcutKey.CLOSE) {
         event.preventDefault();
@@ -143,11 +115,24 @@ export function useStudyShortcuts(props: UseStudyShortcutsProps) {
       }
 
       if (
+        event.key.toLowerCase() === StudyGlobalShortcutKey.UNDO &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+      ) {
+        event.preventDefault();
+        onUndo?.();
+        return;
+      }
+
+      if (isFinished) return;
+
+      if (
         isAudioPermitted &&
         event.key.toLowerCase() === StudyGlobalShortcutKey.AUDIO_US
       ) {
         event.preventDefault();
-        onPlayUsAudio();
+        onPlayUsAudio?.();
         return;
       }
       if (
@@ -155,43 +140,60 @@ export function useStudyShortcuts(props: UseStudyShortcutsProps) {
         event.key.toLowerCase() === StudyGlobalShortcutKey.AUDIO_UK
       ) {
         event.preventDefault();
-        onPlayUkAudio();
+        onPlayUkAudio?.();
         return;
       }
 
       if (exerciseType === StudyExerciseType.FLASHCARD) {
         if (!isFlipped) {
           if (
-            event.code === FlashcardShortcutKey.SPACE ||
-            event.key === FlashcardShortcutKey.ENTER
+            (event.code === FlashcardShortcutKey.SPACE ||
+              event.key === FlashcardShortcutKey.ENTER) &&
+            !isButtonFocused(event.target)
           ) {
-            if (!canFlipRef.current || event.repeat) return;
+            if (!canFlipRef.current) return;
             event.preventDefault();
             onFlip();
           }
-        } else {
-          if (event.code === FlashcardShortcutKey.SPACE) {
+          return;
+        }
+
+        if (
+          event.code === FlashcardShortcutKey.SPACE &&
+          !isButtonFocused(event.target)
+        ) {
+          event.preventDefault();
+          onFlip();
+          return;
+        }
+
+        if (isFlipGuardActive) return;
+
+        if (mode === StudySessionMode.FLASHCARD) {
+          if (event.key === FlashcardRatingShortcutKey.AGAIN) {
             event.preventDefault();
-            onFlip();
-          } else if (mode === StudySessionMode.FLASHCARD) {
-            if (event.key === FlashcardReviewShortcutKey.AGAIN) {
-              event.preventDefault();
-              onFlashcardAgain?.();
-            } else if (event.key === FlashcardReviewShortcutKey.KNOWN) {
-              event.preventDefault();
-              onFlashcardKnown?.();
-            }
-          } else {
-            if (event.key === FlashcardShortcutKey.MASTERED) {
-              event.preventDefault();
-              onMastered();
-            } else if (event.key === FlashcardShortcutKey.REVIEW) {
-              event.preventDefault();
-              onReview();
-            } else if (event.key === FlashcardShortcutKey.ENTER) {
-              event.preventDefault();
-              onDontKnow();
-            }
+            onRateFlashcard?.(SelfRating.AGAIN);
+          } else if (event.key === FlashcardRatingShortcutKey.HARD) {
+            event.preventDefault();
+            onRateFlashcard?.(SelfRating.HARD);
+          } else if (event.key === FlashcardRatingShortcutKey.GOOD) {
+            event.preventDefault();
+            onRateFlashcard?.(SelfRating.GOOD);
+          } else if (event.key === FlashcardRatingShortcutKey.EASY) {
+            event.preventDefault();
+            onRateFlashcard?.(SelfRating.EASY);
+          }
+        } else {
+          if (event.key === FlashcardShortcutKey.KNOWN) {
+            event.preventDefault();
+            onIntroKnown?.();
+          } else if (
+            event.key === FlashcardShortcutKey.LEARN ||
+            (event.key === FlashcardShortcutKey.ENTER &&
+              !isButtonFocused(event.target))
+          ) {
+            event.preventDefault();
+            onIntroLearn?.();
           }
         }
       } else if (
@@ -214,7 +216,7 @@ export function useStudyShortcuts(props: UseStudyShortcutsProps) {
       }
     },
     {
-      disabled: !isOpen || isFinished,
+      disabled: !isOpen,
       ignoreInputElements: true,
     },
   );

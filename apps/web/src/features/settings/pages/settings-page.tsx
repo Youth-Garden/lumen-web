@@ -2,6 +2,7 @@
 
 import { DailyGoalDialog } from '@/features/dashboard/components/daily-goal-dialog';
 import { useProgressDashboard } from '@/features/dashboard/hooks/use-progress-dashboard';
+import { StudySettingsDialog } from '@/features/study/components/study-settings-dialog';
 import { LanguageSwitcher } from '@/shared/components/language-switcher';
 import { useAuthStore } from '@/store/auth.store';
 import {
@@ -27,6 +28,7 @@ export const SettingsPage = () => {
   const user = useAuthStore((state) => state.user);
   const { data: dashboardData } = useProgressDashboard();
   const [presentDailyGoalDialog] = usePortal(DailyGoalDialog);
+  const [presentStudySettings] = usePortal(StudySettingsDialog);
 
   const dailyGoalMinutes = dashboardData?.dailyGoalMinutes || 15;
 
@@ -89,8 +91,8 @@ export const SettingsPage = () => {
             </CardTitle>
             <CardDescription>{t('goals.description')}</CardDescription>
           </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-between gap-4 py-1">
+          <CardContent className="divide-y divide-border/40">
+            <div className="flex items-center justify-between gap-4 py-4 first:pt-0">
               <div className="space-y-0.5">
                 <p className="text-sm font-medium text-foreground">
                   {t('goals.dailyGoalMinutes')}
@@ -110,6 +112,23 @@ export const SettingsPage = () => {
                   name="chevron-down"
                   className="h-3 w-3 opacity-60 ml-0.5"
                 />
+              </Button>
+            </div>
+            <div className="flex items-center justify-between gap-4 py-4 last:pb-0">
+              <div className="space-y-0.5">
+                <p className="text-sm font-medium text-foreground">
+                  {t('goals.studyLimitsTitle')}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t('goals.studyLimitsDescription')}
+                </p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => presentStudySettings({})}
+              >
+                {t('goals.manageStudyLimits')}
               </Button>
             </div>
           </CardContent>

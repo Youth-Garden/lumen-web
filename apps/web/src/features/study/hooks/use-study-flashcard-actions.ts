@@ -2,70 +2,119 @@
 
 import {
   useCallback,
-  type RefObject,
   type Dispatch,
+  type RefObject,
   type SetStateAction,
 } from 'react';
-import { FlashcardRating, type CardWithProgress } from '@/services/study';
-import type { VocabularyWord } from '@/services/vocabulary';
-import type { StudyQueueItem } from '@/features/study/types/study.types';
 import {
-  processAdvanceFromFlashcard,
-  processFlashcardReviewStep,
-  updateCardProgressMap,
+  IntroAnswer,
+  ReviewKind,
+  SelfRating,
+  type StudyReviewItem,
+} from '@/services/study';
+import type { NextIntervals, VocabularyWord } from '@/services/vocabulary';
+import type {
+  LastReviewState,
+  MissedWordStat,
+  StudyQueueItem,
+  StudyUndoSnapshot,
+} from '@/features/study/types/study.types';
+import {
+  getCardWordId,
+  isNewWord,
+  processIntroAction,
+  processSelfRatingStep,
   updateMasteredWordIds,
 } from '@/features/study/utils/study-session.utils';
+import { createReviewId } from '../utils/offline-review-queue';
+
+const RATING_LABEL_KEYS: Record<SelfRating, LastReviewState['ratingLabelKey']> =
+  {
+    [SelfRating.AGAIN]: 'ratingAgain',
+    [SelfRating.HARD]: 'ratingHard',
+    [SelfRating.GOOD]: 'ratingGood',
+    [SelfRating.EASY]: 'ratingEasy',
+  };
+
+const getIntervalForRating = (
+  intervals: NextIntervals | null,
+  rating: SelfRating,
+): number | null => {
+  if (!intervals) return null;
+  switch (rating) {
+    case SelfRating.AGAIN:
+      return intervals.again;
+    case SelfRating.HARD:
+      return intervals.hard;
+    case SelfRating.GOOD:
+      return intervals.good;
+    case SelfRating.EASY:
+      return intervals.easy;
+  }
+};
 
 export interface UseStudyFlashcardActionsProps {
   currentCard: VocabularyWord | null;
+  currentNextIntervals: NextIntervals | null;
   canFlipRef: RefObject<boolean>;
-  currentCardMastery: number;
-  currentCardLearningStep: number;
   poolCards: VocabularyWord[];
   activeQueue: StudyQueueItem[];
+  masteredIds: string[];
+  missedWordsMap: Record<string, MissedWordStat>;
+  earnedPoints: number;
   cards: VocabularyWord[];
   globalCards: VocabularyWord[];
-  recordReviewPending: (
-    flashcardId: string,
-    data: {
-      isCorrect: boolean;
-      isFastTrackKnown?: boolean;
-      isFastTrackTempMemory?: boolean;
-    },
+  submitReview: (payload: StudyReviewItem, term: string) => void;
+  onWordGraded: (
+    snapshot: StudyUndoSnapshot,
+    banner: LastReviewState,
+    wasNewWord: boolean,
   ) => void;
-  transitionQueueWithDelay: (nextQueue: StudyQueueItem[]) => void;
+  transitionQueue: (nextQueue: StudyQueueItem[]) => void;
   setMasteredIds: Dispatch<SetStateAction<string[]>>;
-  setWordProgressMap: Dispatch<
-    SetStateAction<Record<string, { level: number; learningStep: number }>>
-  >;
   setEarnedPoints: Dispatch<SetStateAction<number>>;
   recordMissedWord: (card: VocabularyWord) => void;
 }
 
 export function useStudyFlashcardActions({
   currentCard,
+  currentNextIntervals,
   canFlipRef,
-  currentCardMastery,
-  currentCardLearningStep,
   poolCards,
   activeQueue,
+  masteredIds,
+  missedWordsMap,
+  earnedPoints,
   cards,
   globalCards,
-  recordReviewPending,
-  transitionQueueWithDelay,
+  submitReview,
+  onWordGraded,
+  transitionQueue,
   setMasteredIds,
-  setWordProgressMap,
   setEarnedPoints,
   recordMissedWord,
 }: UseStudyFlashcardActionsProps) {
-  const handleAdvanceFromFlashcard = useCallback(
-    (rating: FlashcardRating) => {
+  const handleIntroAction = useCallback(
+    (answer: IntroAnswer) => {
       if (!currentCard || !canFlipRef.current) return;
-      const cardId = currentCard.id;
-      const res = processAdvanceFromFlashcard(
-        rating,
-        currentCardMastery,
-        currentCardLearningStep,
+      const wordId = getCardWordId(currentCard);
+      const reviewId = createReviewId();
+      const wasNew = isNewWord(currentCard);
+
+      const snapshot: StudyUndoSnapshot = {
+        reviewId,
+        wordId,
+        term: currentCard.term,
+        queue: activeQueue,
+        masteredIds,
+        missedWordsMap,
+        earnedPoints,
+        restoreFlipped: true,
+        wasNewWord: wasNew,
+      };
+
+      const res = processIntroAction(
+        answer,
         currentCard,
         poolCards,
         activeQueue,
@@ -74,115 +123,140 @@ export function useStudyFlashcardActions({
       );
 
       if (res.isMastered) {
-        setMasteredIds((prev) => updateMasteredWordIds(prev, cardId));
+        setMasteredIds((prev) => updateMasteredWordIds(prev, currentCard.id));
       }
-      setWordProgressMap((prev) =>
-        updateCardProgressMap(prev, cardId, res.newLevel, res.newLearningStep),
-      );
       setEarnedPoints((prev) => prev + res.earnedPointsDelta);
-      recordReviewPending(
-        (currentCard as CardWithProgress).flashcardId || cardId,
+
+      const rating =
+        answer === IntroAnswer.KNOWN ? SelfRating.EASY : SelfRating.AGAIN;
+
+      submitReview(
         {
-          isCorrect: rating !== FlashcardRating.WRONG,
-          isFastTrackKnown: rating === FlashcardRating.FAST_TRACK_KNOWN,
-          isFastTrackTempMemory: rating === FlashcardRating.FAST_TRACK_TEMP,
+          id: reviewId,
+          wordId,
+          reviewedAt: new Date().toISOString(),
+          kind: ReviewKind.INTRO,
+          answer,
         },
+        currentCard.term,
       );
-      transitionQueueWithDelay(res.nextQueue);
+
+      onWordGraded(
+        snapshot,
+        {
+          reviewId,
+          wordId,
+          term: currentCard.term,
+          ratingLabelKey: RATING_LABEL_KEYS[rating],
+          rating,
+          intervalSeconds: getIntervalForRating(currentNextIntervals, rating),
+          intervalDays: null,
+          canUndo: true,
+        },
+        wasNew,
+      );
+      transitionQueue(res.nextQueue);
     },
     [
       currentCard,
+      currentNextIntervals,
       canFlipRef,
-      currentCardMastery,
-      currentCardLearningStep,
       poolCards,
       activeQueue,
+      masteredIds,
+      missedWordsMap,
+      earnedPoints,
       cards,
       globalCards,
-      recordReviewPending,
-      transitionQueueWithDelay,
-      setMasteredIds,
-      setWordProgressMap,
-      setEarnedPoints,
+      submitReview,
+      onWordGraded,
+      transitionQueue,
     ],
   );
 
-  const handleFlashcardReviewAction = useCallback(
-    (isKnown: boolean) => {
+  const handleRateFlashcard = useCallback(
+    (rating: SelfRating) => {
       if (!currentCard || !canFlipRef.current) return;
-      const cardId = currentCard.id;
-      const res = processFlashcardReviewStep(
-        currentCard,
-        isKnown,
-        currentCardMastery,
-        currentCardLearningStep,
-        activeQueue,
-      );
+      const wordId = getCardWordId(currentCard);
+      const reviewId = createReviewId();
+      const wasNew = isNewWord(currentCard);
 
-      setWordProgressMap((prev) =>
-        updateCardProgressMap(prev, cardId, res.newLevel, res.newLearningStep),
-      );
-      setEarnedPoints((prev) => prev + res.earnedPointsDelta);
+      const snapshot: StudyUndoSnapshot = {
+        reviewId,
+        wordId,
+        term: currentCard.term,
+        queue: activeQueue,
+        masteredIds,
+        missedWordsMap,
+        earnedPoints,
+        restoreFlipped: true,
+        wasNewWord: wasNew,
+      };
+
+      const res = processSelfRatingStep(currentCard, rating, activeQueue);
+
       if (res.isMastered) {
-        setMasteredIds((prev) => updateMasteredWordIds(prev, cardId));
+        setMasteredIds((prev) => updateMasteredWordIds(prev, currentCard.id));
       } else {
         recordMissedWord(currentCard);
       }
+      setEarnedPoints((prev) => prev + res.earnedPointsDelta);
 
-      recordReviewPending(
-        (currentCard as CardWithProgress).flashcardId || cardId,
+      submitReview(
         {
-          isCorrect: isKnown,
+          id: reviewId,
+          wordId,
+          reviewedAt: new Date().toISOString(),
+          kind: ReviewKind.SELF_RATING,
+          rating,
         },
+        currentCard.term,
       );
-      transitionQueueWithDelay(res.nextQueue);
+
+      onWordGraded(
+        snapshot,
+        {
+          reviewId,
+          wordId,
+          term: currentCard.term,
+          ratingLabelKey: RATING_LABEL_KEYS[rating],
+          rating,
+          intervalSeconds: getIntervalForRating(currentNextIntervals, rating),
+          intervalDays: null,
+          canUndo: true,
+        },
+        wasNew,
+      );
+      transitionQueue(res.nextQueue);
     },
     [
       currentCard,
+      currentNextIntervals,
       canFlipRef,
-      currentCardMastery,
-      currentCardLearningStep,
       activeQueue,
-      recordReviewPending,
+      masteredIds,
+      missedWordsMap,
+      earnedPoints,
+      submitReview,
+      onWordGraded,
       recordMissedWord,
-      transitionQueueWithDelay,
-      setMasteredIds,
-      setWordProgressMap,
-      setEarnedPoints,
+      transitionQueue,
     ],
   );
 
-  const handleMastered = useCallback(
-    () => handleAdvanceFromFlashcard(FlashcardRating.FAST_TRACK_KNOWN),
-    [handleAdvanceFromFlashcard],
+  const handleIntroKnown = useCallback(
+    () => handleIntroAction(IntroAnswer.KNOWN),
+    [handleIntroAction],
   );
-  const handleReview = useCallback(
-    () => handleAdvanceFromFlashcard(FlashcardRating.FAST_TRACK_TEMP),
-    [handleAdvanceFromFlashcard],
-  );
-  const handleDontKnow = useCallback(() => {
-    if (currentCard) {
-      recordMissedWord(currentCard);
-      handleAdvanceFromFlashcard(FlashcardRating.WRONG);
-    }
-  }, [currentCard, recordMissedWord, handleAdvanceFromFlashcard]);
 
-  const handleFlashcardAgain = useCallback(
-    () => handleFlashcardReviewAction(false),
-    [handleFlashcardReviewAction],
-  );
-  const handleFlashcardKnown = useCallback(
-    () => handleFlashcardReviewAction(true),
-    [handleFlashcardReviewAction],
+  const handleIntroLearn = useCallback(
+    () => handleIntroAction(IntroAnswer.LEARN),
+    [handleIntroAction],
   );
 
   return {
-    handleAdvanceFromFlashcard,
-    handleFlashcardReviewAction,
-    handleMastered,
-    handleReview,
-    handleDontKnow,
-    handleFlashcardAgain,
-    handleFlashcardKnown,
+    handleRateFlashcard,
+    handleIntroKnown,
+    handleIntroLearn,
   };
 }

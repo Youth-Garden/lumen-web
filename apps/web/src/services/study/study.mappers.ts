@@ -1,89 +1,157 @@
 import { toI18nString } from '@lumen/shared-api';
 import {
   definitionPronunciationMapper,
+  nextIntervalsMapper,
+  wordMemoryMapper,
   type VocabularyWord,
 } from '../vocabulary';
 import {
-  FlashcardRating,
-  type DueWord,
-  type ReviewFlashcardPayload,
-  type ReviewFlashcardRequest,
+  NewPausedReason,
+  ReviewOutcome,
+  SkipReason,
+  type ForecastDay,
+  type RecordReviewsResponse,
+  type ResetWordResponse,
+  type ReviewResultItem,
+  type StudyQueueResponse,
+  type StudyQueueSummary,
+  type StudySettings,
+  type StudyWord,
+  type UndoReviewResponse,
 } from './study.types';
 
-export const dueWordMapper = (raw: any): DueWord => ({
-  flashcardId: raw?.flashcardId ?? '',
-  wordId: raw?.wordId ?? '',
-  term: raw?.term ?? '',
-  folderId: raw?.folderId ?? '',
-  folderName: toI18nString(raw?.folderName),
-  masteryScore: raw?.masteryScore ?? 0,
-  level: raw?.level ?? 0,
-  isWilted: Boolean(raw?.isWilted),
-  learningStep: raw?.learningStep ?? 0,
-  reviewCountAtCurrentLevel: raw?.reviewCountAtCurrentLevel ?? 0,
-  intervalDays: raw?.intervalDays ?? 0,
-  nextReviewAt: raw?.nextReviewAt ?? undefined,
-  phonetic: raw?.phonetic,
-  phoneticUs: raw?.phoneticUs,
-  phoneticUk: raw?.phoneticUk,
-  audioUrl: raw?.audioUrl,
-  audioUsUrl: raw?.audioUsUrl,
-  audioUkUrl: raw?.audioUkUrl,
-  imageUrl: raw?.imageUrl,
-  definitions: Array.isArray(raw?.definitions)
-    ? raw.definitions.map((def: any) => ({
-        id: def?.id ?? '',
-        partOfSpeech: def?.partOfSpeech,
-        definition: toI18nString(def?.definition),
-        pronunciation: definitionPronunciationMapper(def?.pronunciation),
-        examples: [],
-      }))
-    : [],
-});
-
-export const dueWordsMapper = (raw: any): DueWord[] => {
-  if (!Array.isArray(raw)) return [];
-  return raw.map(dueWordMapper);
+const DEFAULT_NEXT_INTERVALS = {
+  again: 600,
+  hard: 900,
+  good: 86400,
+  easy: 345600,
 };
 
-export const dueWordToVocabularyWord = (card: DueWord): VocabularyWord => ({
-  id: card.flashcardId,
+export const studyWordMapper = (raw: any): StudyWord => ({
+  wordId: raw?.wordId ?? '',
+  flashcardId: raw?.flashcardId ?? '',
+  folderId: raw?.folderId ?? '',
+  folderName: toI18nString(raw?.folderName),
+  topic: raw?.topic ? toI18nString(raw.topic) : null,
+  term: raw?.term ?? '',
+  phonetic: raw?.phonetic ?? null,
+  phoneticUs: raw?.phoneticUs ?? null,
+  phoneticUk: raw?.phoneticUk ?? null,
+  audioUrl: raw?.audioUrl ?? null,
+  audioUsUrl: raw?.audioUsUrl ?? null,
+  audioUkUrl: raw?.audioUkUrl ?? null,
+  imageUrl: raw?.imageUrl ?? null,
+  cefrLevel: raw?.cefrLevel ?? null,
+  cefrLevelEstimated: Boolean(raw?.cefrLevelEstimated),
+  definitions: Array.isArray(raw?.definitions)
+    ? raw.definitions
+        .filter((def: any) => Boolean(def && typeof def === 'object'))
+        .map((def: any) => ({
+          id: def.id ?? '',
+          partOfSpeech: def.partOfSpeech ?? '',
+          definition: toI18nString(def.definition),
+          pronunciation: definitionPronunciationMapper(def.pronunciation),
+          examples: Array.isArray(def.examples)
+            ? def.examples
+                .filter((ex: any) => Boolean(ex && typeof ex === 'object'))
+                .map((ex: any) => ({
+                  id: ex.id ?? '',
+                  sentence: toI18nString(ex.sentence),
+                }))
+            : [],
+        }))
+    : [],
+  memory: wordMemoryMapper(raw?.memory),
+  nextIntervals:
+    nextIntervalsMapper(raw?.nextIntervals) ?? DEFAULT_NEXT_INTERVALS,
+});
+
+const PAUSED_REASONS = new Set<string>(Object.values(NewPausedReason));
+
+export const studyQueueSummaryMapper = (raw: any): StudyQueueSummary => ({
+  dueCount: Number(raw?.dueCount ?? 0),
+  newCount: Number(raw?.newCount ?? 0),
+  newToday: Number(raw?.newToday ?? 0),
+  newPerDay: Number(raw?.newPerDay ?? 10),
+  reviewsToday: Number(raw?.reviewsToday ?? 0),
+  reviewsPerDay: Number(raw?.reviewsPerDay ?? 100),
+  newPausedReason:
+    typeof raw?.newPausedReason === 'string' &&
+    PAUSED_REASONS.has(raw.newPausedReason)
+      ? (raw.newPausedReason as NewPausedReason)
+      : null,
+  isReviewLimitReached: Boolean(raw?.isReviewLimitReached),
+});
+
+export const studyQueueMapper = (raw: any): StudyQueueResponse => ({
+  items: Array.isArray(raw?.items) ? raw.items.map(studyWordMapper) : [],
+  summary: studyQueueSummaryMapper(raw?.summary),
+});
+
+export const studyWordToVocabularyWord = (card: StudyWord): VocabularyWord => ({
+  id: card.flashcardId || card.wordId,
   flashcardId: card.flashcardId,
   wordId: card.wordId,
   term: card.term,
-  phonetic: card.phonetic,
-  phoneticUs: card.phoneticUs,
-  phoneticUk: card.phoneticUk,
-  audioUrl: card.audioUrl,
-  audioUsUrl: card.audioUsUrl,
-  audioUkUrl: card.audioUkUrl,
-  imageUrl: card.imageUrl,
-  level: card.level,
-  learningStep: card.learningStep,
-  masteryScore: card.masteryScore,
-  isWilted: card.isWilted,
-  definitions: card.definitions || [],
+  topic: card.topic ?? undefined,
+  phonetic: card.phonetic ?? undefined,
+  phoneticUs: card.phoneticUs ?? undefined,
+  phoneticUk: card.phoneticUk ?? undefined,
+  audioUrl: card.audioUrl ?? undefined,
+  audioUsUrl: card.audioUsUrl ?? undefined,
+  audioUkUrl: card.audioUkUrl ?? undefined,
+  imageUrl: card.imageUrl ?? undefined,
+  cefrLevel: card.cefrLevel ?? undefined,
+  cefrLevelEstimated: card.cefrLevelEstimated,
+  level: card.memory.level,
+  isWilted: card.memory.isDue,
+  memory: card.memory,
+  nextIntervals: card.nextIntervals,
+  definitions: card.definitions,
 });
 
-export const toReviewRequest = (
-  payload: ReviewFlashcardPayload,
-): ReviewFlashcardRequest => {
-  const { flashcardId, quality } = payload;
+const OUTCOMES = new Set<string>(Object.values(ReviewOutcome));
+const SKIP_REASONS = new Set<string>(Object.values(SkipReason));
 
-  if (payload.isResetToUnlearned) {
-    return { flashcardId, isCorrect: false, isResetToUnlearned: true };
-  }
+const reviewResultMapper = (raw: any): ReviewResultItem => ({
+  id: raw?.id ?? '',
+  wordId: raw?.wordId ?? '',
+  outcome:
+    typeof raw?.outcome === 'string' && OUTCOMES.has(raw.outcome)
+      ? (raw.outcome as ReviewOutcome)
+      : ReviewOutcome.APPLIED,
+  reason:
+    typeof raw?.reason === 'string' && SKIP_REASONS.has(raw.reason)
+      ? (raw.reason as SkipReason)
+      : null,
+  memory: raw?.memory ? wordMemoryMapper(raw.memory) : null,
+  nextIntervals: nextIntervalsMapper(raw?.nextIntervals),
+});
 
-  return {
-    flashcardId,
-    isCorrect: payload.isCorrect ?? quality !== FlashcardRating.WRONG,
-    ...((payload.isFastTrackKnown ??
-      quality === FlashcardRating.FAST_TRACK_KNOWN) && {
-      isFastTrackKnown: true,
-    }),
-    ...((payload.isFastTrackTempMemory ??
-      quality === FlashcardRating.FAST_TRACK_TEMP) && {
-      isFastTrackTempMemory: true,
-    }),
-  };
-};
+export const recordReviewsMapper = (raw: any): RecordReviewsResponse => ({
+  results: Array.isArray(raw?.results)
+    ? raw.results.map(reviewResultMapper)
+    : [],
+});
+
+export const undoReviewMapper = (raw: any): UndoReviewResponse => ({
+  wordId: raw?.wordId ?? '',
+  memory: wordMemoryMapper(raw?.memory),
+  nextIntervals:
+    nextIntervalsMapper(raw?.nextIntervals) ?? DEFAULT_NEXT_INTERVALS,
+});
+
+export const resetWordMapper = (raw: any): ResetWordResponse => ({
+  wordId: raw?.wordId ?? '',
+  memory: wordMemoryMapper(raw?.memory),
+});
+
+export const studySettingsMapper = (raw: any): StudySettings => ({
+  newPerDay: Number(raw?.newPerDay ?? 10),
+  reviewsPerDay: Number(raw?.reviewsPerDay ?? 100),
+});
+
+export const forecastDayMapper = (raw: any): ForecastDay => ({
+  date: String(raw?.date ?? ''),
+  dueCount: Number(raw?.dueCount ?? 0),
+});

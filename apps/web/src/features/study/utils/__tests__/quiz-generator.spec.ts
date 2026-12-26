@@ -32,7 +32,6 @@ const createMockWord = (
   ],
   level: 0,
   learningStep: 0,
-  masteryScore: 0,
 });
 
 describe('quiz-generator', () => {

@@ -27,9 +27,12 @@ export enum ApiEndpointEnum {
   VOCABULARY_FLASHCARD_DETAIL = '/api/vocabulary/words/flashcards/:id',
   VOCABULARY_OVERVIEW = '/api/vocabulary/words/overview',
 
-  STUDY_WORDS_DUE = '/api/vocabulary/words/due',
-  STUDY_FLASHCARDS_REVIEW = '/api/vocabulary/words/flashcards/review',
-  STUDY_FLASHCARDS_REVIEW_BATCH = '/api/vocabulary/words/flashcards/review-batch',
+  STUDY_QUEUE = '/api/vocabulary/study/queue',
+  STUDY_FORECAST = '/api/vocabulary/study/forecast',
+  STUDY_REVIEWS = '/api/vocabulary/study/reviews',
+  STUDY_REVIEW_UNDO = '/api/vocabulary/study/reviews/:id/undo',
+  STUDY_WORD_RESET = '/api/vocabulary/study/words/:wordId/reset',
+  STUDY_SETTINGS = '/api/vocabulary/study/settings',
 
   MATERIALS = '/api/materials',
   MATERIAL_DETAIL = '/api/materials/:id',

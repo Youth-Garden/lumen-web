@@ -38,6 +38,30 @@ export interface VocabularyDefinition {
   relations?: WordRelation[];
 }
 
+export enum MemoryStage {
+  NEW = 'NEW',
+  LEARNING = 'LEARNING',
+  REVIEW = 'REVIEW',
+  RELEARNING = 'RELEARNING',
+}
+
+export interface WordMemory {
+  stage: MemoryStage;
+  level: number;
+  isDue: boolean;
+  dueAt: string | null;
+  lastReviewedAt: string | null;
+  intervalDays: number | null;
+  recallPercent: number | null;
+}
+
+export interface NextIntervals {
+  again: number;
+  hard: number;
+  good: number;
+  easy: number;
+}
+
 export interface VocabularyWord {
   id: string;
   term: string;
@@ -50,11 +74,13 @@ export interface VocabularyWord {
   audioUsUrl?: string;
   audioUkUrl?: string;
   cefrLevel?: string;
+  cefrLevelEstimated?: boolean;
   imageUrl?: string;
   level?: number;
   learningStep?: number;
-  masteryScore?: number;
   isWilted?: boolean;
+  memory?: WordMemory;
+  nextIntervals?: NextIntervals | null;
   flashcardId?: string;
   wordId?: string;
   errorRate?: number;

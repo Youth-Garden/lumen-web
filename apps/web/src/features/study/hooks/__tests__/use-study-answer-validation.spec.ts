@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useStudyAnswerValidation } from '../use-study-answer-validation';
 import {
   StudyExerciseType,
@@ -14,18 +14,8 @@ vi.mock('@lumen/uikit/portal', () => ({
 const mockCard: VocabularyWord = {
   id: 'card-1',
   term: 'Innovation',
-  definitions: [
-    {
-      id: 'def-1',
-      partOfSpeech: 'noun',
-      definition: { en: 'Innovation', vi: 'Sự đổi mới' },
-      pronunciation: null,
-      examples: [],
-    },
-  ],
+  definitions: [],
   level: 0,
-  learningStep: 0,
-  masteryScore: 0,
 };
 
 const mockItem: StudyQueueItem = {
@@ -45,57 +35,57 @@ describe('useStudyAnswerValidation', () => {
     currentCard: mockCard,
     currentItem: mockItem,
     activeQueue: [mockItem],
+    masteredIds: [],
+    missedWordsMap: {},
+    earnedPoints: 0,
     poolCards: [mockCard],
     cards: [mockCard],
     globalCards: [mockCard],
-    wordProgressMap: {},
     soundEffectsEnabled: false,
     setActiveQueue: vi.fn(),
-    setWordProgressMap: vi.fn(),
     setMasteredIds: vi.fn(),
     setEarnedPoints: vi.fn(),
     recordMissedWord: vi.fn(),
-    recordReviewPending: vi.fn(),
+    submitReview: vi.fn(),
+    onWordGraded: vi.fn(),
+    onUndoLastReview: vi.fn(),
   };
 
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('should verify correct choice option and record pending review', () => {
+  it('should verify a correct choice without submitting until the exercise is complete', () => {
     const { result } = renderHook(() => useStudyAnswerValidation(defaultProps));
 
-    act(() => {
-      result.current.handleSelectChoiceOption(0);
-    });
+    act(() => result.current.handleSelectChoiceOption(0));
 
     expect(result.current.feedback?.isCorrect).toBe(true);
-    expect(defaultProps.recordReviewPending).toHaveBeenCalledWith('card-1', {
-      isCorrect: true,
-    });
+    expect(defaultProps.submitReview).not.toHaveBeenCalled();
     expect(defaultProps.recordMissedWord).not.toHaveBeenCalled();
   });
 
-  it('should verify incorrect choice option and record missed word', () => {
+  it('should verify an incorrect choice and record the missed word', () => {
     const { result } = renderHook(() => useStudyAnswerValidation(defaultProps));
 
-    act(() => {
-      result.current.handleSelectChoiceOption(1);
-    });
+    act(() => result.current.handleSelectChoiceOption(1));
 
     expect(result.current.feedback?.isCorrect).toBe(false);
-    expect(defaultProps.recordReviewPending).toHaveBeenCalledWith('card-1', {
-      isCorrect: false,
-    });
+    expect(defaultProps.submitReview).toHaveBeenCalledWith(
+      expect.objectContaining({ wordId: 'card-1', result: 'FAILED' }),
+      'Innovation',
+    );
     expect(defaultProps.recordMissedWord).toHaveBeenCalledWith(mockCard);
   });
 
   it('should match typing input case-insensitively', () => {
-    const { result } = renderHook(() => useStudyAnswerValidation(defaultProps));
+    const props = {
+      ...defaultProps,
+      currentItem: { ...mockItem, exerciseType: StudyExerciseType.TYPING },
+    };
+    const { result } = renderHook(() => useStudyAnswerValidation(props));
 
-    act(() => {
-      result.current.handleSubmitTyping('  innovation  ');
-    });
+    act(() => result.current.handleSubmitTyping('  innovation  '));
 
     expect(result.current.feedback?.isCorrect).toBe(true);
   });

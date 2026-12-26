@@ -2,6 +2,7 @@
 
 import { LessonQuotaDialog } from '@/features/study/components/lesson-quota-dialog';
 import { PronunciationAccentDialog } from '@/features/study/components/pronunciation-accent-dialog';
+import { StudyLimitsSection } from '@/features/study/components/study-limits-section';
 import { useStudySettings } from '@/features/study/hooks/use-study-settings';
 import { LESSON_QUOTA_CONFIGS, LessonQuotaPreset } from '@/services/study';
 import { PronunciationAccent } from '@/services/vocabulary';
@@ -136,6 +137,8 @@ export function StudySettingsDialog({ isOpen, onDismiss }: PortalProps) {
               className="w-4 h-4 text-muted-foreground shrink-0"
             />
           </div>
+
+          <StudyLimitsSection />
         </div>
       </DialogContent>
     </Dialog>

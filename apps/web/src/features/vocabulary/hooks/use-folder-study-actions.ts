@@ -7,13 +7,13 @@ import { toast } from 'sonner';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import type { StudyViewData } from '@/features/study/components/study-view';
 import type { Folder, VocabularyWord } from '@/services/vocabulary';
-import type { DueWord } from '@/services/study';
+import type { StudyWord } from '@/services/study';
 import { i18nText } from '@lumen/utils';
 
 interface UseFolderStudyActionsProps {
   activeFolder: Folder | null;
   flashcards?: VocabularyWord[];
-  dueWordsData?: DueWord[];
+  dueWordsData?: StudyWord[];
   presentStudyView: (data: StudyViewData) => void;
 }
 
@@ -40,8 +40,8 @@ export function useFolderStudyActions({
 
     for (const card of dueWordsData) {
       const isDue =
-        Boolean(card.nextReviewAt) &&
-        new Date(card.nextReviewAt as string).getTime() <= now;
+        Boolean(card.memory.dueAt) &&
+        new Date(card.memory.dueAt).getTime() <= now;
 
       if (isDue) {
         if (card.wordId) idSet.add(card.wordId);

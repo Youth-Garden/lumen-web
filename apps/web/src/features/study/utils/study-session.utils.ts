@@ -5,14 +5,21 @@ import {
   StudySessionMode,
   type MissedWordStat,
 } from '@/features/study/types/study.types';
+import { ExerciseType, IntroAnswer, SelfRating } from '@/services/study';
+import { MemoryStage, type VocabularyWord } from '@/services/vocabulary';
+import { Locale, i18nText } from '@lumen/utils';
 import {
   createFlashcardItem,
   createProgressionExercise,
   getCardPrimaryDefinition,
 } from './quiz-generator';
-import { FlashcardRating } from '@/services/study';
-import { type VocabularyWord } from '@/services/vocabulary';
-import { Locale, i18nText } from '@lumen/utils';
+
+export function isNewWord(card: VocabularyWord): boolean {
+  if (card.memory) {
+    return card.memory.stage === MemoryStage.NEW;
+  }
+  return (card.level ?? 0) === 0;
+}
 
 export function resolveStudyPool(
   cards: VocabularyWord[],
@@ -27,29 +34,14 @@ export function resolveStudyPool(
 
   if (mode === StudySessionMode.PRACTICE) {
     const dueOrLearned = cards.filter(
-      (c) =>
-        (c.level ?? 0) >= 1 ||
-        (c.learningStep ?? 0) >= 1 ||
-        (c.masteryScore ?? 0) > 0 ||
-        Boolean(c.isWilted),
+      (card) => !isNewWord(card) || Boolean(card.isWilted),
     );
     const pool = dueOrLearned.length > 0 ? dueOrLearned : cards;
     return pool.slice(0, targetCount);
   }
 
-  const unlearnedCards = cards.filter(
-    (c) =>
-      (c.level ?? 0) === 0 &&
-      (c.learningStep ?? 0) === 0 &&
-      (c.masteryScore ?? 0) === 0,
-  );
-  const reviewCards = cards.filter(
-    (c) =>
-      (c.level ?? 0) > 0 ||
-      (c.learningStep ?? 0) > 0 ||
-      (c.masteryScore ?? 0) > 0 ||
-      Boolean(c.isWilted),
-  );
+  const unlearnedCards = cards.filter(isNewWord);
+  const reviewCards = cards.filter((card) => !isNewWord(card));
 
   let orderedUnlearned = unlearnedCards;
   if (unlearnedCards.length > 0) {
@@ -75,15 +67,15 @@ export function calculateTargetSessionPoints(
 ): number {
   if (poolCards.length === 0) return 1;
   if (mode === StudySessionMode.FLASHCARD) {
-    return Math.max(1, poolCards.length * 1.0);
+    return Math.max(1, poolCards.length);
   }
   if (mode === StudySessionMode.PRACTICE) {
-    return Math.max(1, poolCards.length * 2.0);
+    return Math.max(1, poolCards.length * 2);
   }
-  const total = poolCards.reduce((acc, card) => {
-    const isNew = (card.level ?? 0) === 0 && (card.learningStep ?? 0) === 0;
-    return acc + (isNew ? 3.0 : 2.0);
-  }, 0);
+  const total = poolCards.reduce(
+    (acc, card) => acc + (isNewWord(card) ? 3 : 2),
+    0,
+  );
   return Math.max(1, total);
 }
 
@@ -123,12 +115,8 @@ export function createInitialStudyQueue(
     );
   }
 
-  const newCards = poolCards.filter(
-    (c) => (c.level ?? 0) === 0 && (c.learningStep ?? 0) === 0,
-  );
-  const reviewCards = poolCards.filter(
-    (c) => (c.level ?? 0) > 0 || (c.learningStep ?? 0) > 0,
-  );
+  const newCards = poolCards.filter(isNewWord);
+  const reviewCards = poolCards.filter((card) => !isNewWord(card));
 
   const flashcardItems = newCards.map((card) =>
     createFlashcardItem(card, 0, 3),
@@ -163,17 +151,6 @@ export function insertNextExerciseInQueue(
   return [...remaining, nextExercise];
 }
 
-export function determineFlashcardQuality(
-  rating: FlashcardRating,
-): FlashcardRating {
-  if (rating === FlashcardRating.WRONG) return FlashcardRating.WRONG;
-  if (rating === FlashcardRating.FAST_TRACK_KNOWN)
-    return FlashcardRating.FAST_TRACK_KNOWN;
-  if (rating === FlashcardRating.FAST_TRACK_TEMP)
-    return FlashcardRating.FAST_TRACK_TEMP;
-  return FlashcardRating.CORRECT;
-}
-
 export function sortMissedWords(
   missedMap: Record<string, MissedWordStat>,
 ): MissedWordStat[] {
@@ -182,96 +159,39 @@ export function sortMissedWords(
   );
 }
 
-export function calculateNewFlashcardProgress(
-  rating: FlashcardRating,
-  currentLevel: number,
-  currentStep: number,
-): { newLevel: number; newLearningStep: number; isMastered: boolean } {
-  if (rating === FlashcardRating.FAST_TRACK_KNOWN) {
-    return { newLevel: 5, newLearningStep: 6, isMastered: true };
+export function toApiExerciseType(
+  exerciseType: StudyExerciseType,
+): ExerciseType | null {
+  switch (exerciseType) {
+    case StudyExerciseType.CHOICE_TERM:
+      return ExerciseType.CHOICE_TERM;
+    case StudyExerciseType.CHOICE_MEANING:
+      return ExerciseType.CHOICE_MEANING;
+    case StudyExerciseType.TYPING:
+      return ExerciseType.TYPING;
+    default:
+      return null;
   }
-  if (rating === FlashcardRating.FAST_TRACK_TEMP) {
-    return { newLevel: 2, newLearningStep: 1, isMastered: false };
-  }
-  if (rating === FlashcardRating.WRONG) {
-    const penalizedLevel = Math.max(0, currentLevel - 1);
-    return {
-      newLevel: penalizedLevel,
-      newLearningStep: penalizedLevel === 0 ? 0 : 1,
-      isMastered: false,
-    };
-  }
-  return {
-    newLevel: currentLevel,
-    newLearningStep: Math.min(5, currentStep + 1),
-    isMastered: false,
-  };
-}
-
-export function calculateNextProgressOnAnswer(
-  isCorrect: boolean,
-  currentLevel: number,
-  currentStep: number,
-): { level: number; learningStep: number } {
-  if (isCorrect) {
-    return {
-      level: currentLevel,
-      learningStep: Math.min(5, currentStep + 1),
-    };
-  }
-  const penalizedLevel = Math.max(0, currentLevel - 1);
-  return {
-    level: penalizedLevel,
-    learningStep: penalizedLevel === 0 ? 0 : 1,
-  };
-}
-
-export function saveStudyProgressToStorage(
-  storageKey: string,
-  activeQueue: StudyQueueItem[],
-  masteredIds: string[],
-  missedWordsMap: Record<string, MissedWordStat>,
-  earnedPoints = 0,
-): boolean {
-  try {
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify({
-        activeQueueIds: activeQueue.map((item) => item.card.id),
-        masteredIds,
-        missedWordsMap,
-        earnedPoints,
-        updatedAt: Date.now(),
-      }),
-    );
-    return true;
-  } catch (err) {
-    console.error('Failed to save study progress:', err);
-    return false;
-  }
-}
-
-export function clearStudyProgressFromStorage(storageKey: string): void {
-  try {
-    localStorage.removeItem(storageKey);
-  } catch {}
 }
 
 export function buildFeedbackState(
   currentCard: VocabularyWord,
   isCorrect: boolean,
   userAnswer?: string,
+  exerciseType?: StudyExerciseType,
 ): StudyFeedbackState {
   const { meaning, partOfSpeech } = getCardPrimaryDefinition(currentCard);
   return {
     isOpen: true,
     isCorrect,
     card: currentCard,
+    exerciseType,
     userAnswer,
     correctAnswer: currentCard.term,
     meaning,
     partOfSpeech,
     imageUrl: currentCard.imageUrl,
+    canUndoRetype: !isCorrect && exerciseType === StudyExerciseType.TYPING,
   };
 }
 
@@ -290,6 +210,11 @@ export function getNextQueueAfterFeedback(
 } {
   const remaining = activeQueue.slice(1);
   const currentStep = currentItem.stepIndex ?? 1;
+  const apiType = toApiExerciseType(currentItem.exerciseType);
+  const prevExercises = currentItem.completedExercises ?? [];
+  const nextCompleted = apiType
+    ? Array.from(new Set([...prevExercises, apiType]))
+    : prevExercises;
 
   if (wasCorrect) {
     if (currentStep === 1) {
@@ -302,7 +227,10 @@ export function getNextQueueAfterFeedback(
         false,
       );
       return {
-        nextQueue: insertNextExerciseInQueue(remaining, nextStepExercise),
+        nextQueue: insertNextExerciseInQueue(activeQueue, {
+          ...nextStepExercise,
+          completedExercises: nextCompleted,
+        }),
         isMastered: false,
         earnedPointsDelta: 1.0,
       };
@@ -323,159 +251,102 @@ export function getNextQueueAfterFeedback(
     true,
   );
   return {
-    nextQueue: insertNextExerciseInQueue(remaining, retryExercise),
+    nextQueue: insertNextExerciseInQueue(activeQueue, {
+      ...retryExercise,
+      completedExercises: prevExercises,
+    }),
     isMastered: false,
     earnedPointsDelta: 0.3,
   };
 }
 
-export function getCurrentCardMastery(
-  card: VocabularyWord | null,
-  progressMap: Record<string, { level: number; learningStep: number }>,
-): number {
-  if (!card) return 0;
-  return progressMap[card.id]?.level ?? card.level ?? 0;
-}
-
-export function getCurrentCardLearningStep(
-  card: VocabularyWord | null,
-  progressMap: Record<string, { level: number; learningStep: number }>,
-): number {
-  if (!card) return 0;
-  return progressMap[card.id]?.learningStep ?? card.learningStep ?? 0;
-}
-
-export function calculateFlashcardReviewProgress(
-  currentLevel: number,
-  currentStep: number,
-  isKnown: boolean,
-): { newLevel: number; newLearningStep: number } {
-  if (isKnown) {
-    if (currentStep >= 5) {
-      return {
-        newLevel: Math.min(5, currentLevel + 1),
-        newLearningStep: 1,
-      };
-    }
-    return {
-      newLevel: Math.max(1, currentLevel),
-      newLearningStep: currentStep + 1,
-    };
-  }
-
-  return {
-    newLevel: currentStep <= 1 ? Math.max(0, currentLevel - 1) : currentLevel,
-    newLearningStep: Math.max(0, currentStep - 1),
-  };
-}
-
-export function processFlashcardReviewStep(
-  currentCard: VocabularyWord,
-  isKnown: boolean,
-  currentLevel: number,
-  currentStep: number,
-  activeQueue: StudyQueueItem[],
-): {
-  newLevel: number;
-  newLearningStep: number;
-  nextQueue: StudyQueueItem[];
-  isMastered: boolean;
-  earnedPointsDelta: number;
-} {
-  const { newLevel, newLearningStep } = calculateFlashcardReviewProgress(
-    currentLevel,
-    currentStep,
-    isKnown,
-  );
-  const remaining = activeQueue.slice(1);
-  const nextQueue = isKnown ? remaining : [...remaining, activeQueue[0]];
-  return {
-    newLevel,
-    newLearningStep,
-    nextQueue,
-    isMastered: isKnown,
-    earnedPointsDelta: isKnown ? 1.0 : 0.3,
-  };
-}
-
-export function processAdvanceFromFlashcard(
-  rating: FlashcardRating,
-  currentLevel: number,
-  currentStep: number,
+export function processIntroAction(
+  answer: IntroAnswer,
   currentCard: VocabularyWord,
   poolCards: VocabularyWord[],
   activeQueue: StudyQueueItem[],
   fallbackPool: VocabularyWord[] = [],
   globalPool: VocabularyWord[] = [],
 ): {
-  newLevel: number;
-  newLearningStep: number;
-  isMastered: boolean;
   nextQueue: StudyQueueItem[];
+  isMastered: boolean;
   earnedPointsDelta: number;
 } {
-  const { newLevel, newLearningStep, isMastered } =
-    calculateNewFlashcardProgress(rating, currentLevel, currentStep);
-  const updatedCard = {
-    ...currentCard,
-    level: newLevel,
-    learningStep: newLearningStep,
-  };
-
-  if (isMastered || rating === FlashcardRating.FAST_TRACK_TEMP) {
+  if (answer === IntroAnswer.KNOWN) {
     return {
-      newLevel,
-      newLearningStep,
-      isMastered,
       nextQueue: activeQueue.slice(1),
-      earnedPointsDelta: isMastered ? 3.0 : 1.5,
+      isMastered: true,
+      earnedPointsDelta: 3.0,
     };
   }
 
-  const nextExercise = createProgressionExercise(
-    updatedCard,
+  const firstExercise = createProgressionExercise(
+    currentCard,
     1,
     poolCards,
     fallbackPool,
     globalPool,
     false,
   );
-  const nextQueue = insertNextExerciseInQueue(activeQueue, nextExercise);
   return {
-    newLevel,
-    newLearningStep,
-    isMastered,
-    nextQueue,
+    nextQueue: insertNextExerciseInQueue(activeQueue, {
+      ...firstExercise,
+      completedExercises: [],
+    }),
+    isMastered: false,
+    earnedPointsDelta: 1.0,
+  };
+}
+
+export function processSelfRatingStep(
+  currentCard: VocabularyWord,
+  rating: SelfRating,
+  activeQueue: StudyQueueItem[],
+): {
+  nextQueue: StudyQueueItem[];
+  isMastered: boolean;
+  earnedPointsDelta: number;
+} {
+  if (rating === SelfRating.AGAIN) {
+    const retryCard = createFlashcardItem(currentCard, 0, 1);
+    return {
+      nextQueue: insertNextExerciseInQueue(activeQueue, {
+        ...retryCard,
+        isReviewingFailed: true,
+      }),
+      isMastered: false,
+      earnedPointsDelta: 0.3,
+    };
+  }
+
+  return {
+    nextQueue: activeQueue.slice(1),
+    isMastered: true,
     earnedPointsDelta: 1.0,
   };
 }
 
 export function recordMissedWordItem(
-  prevMap: Record<string, MissedWordStat>,
+  prev: Record<string, MissedWordStat>,
   card: VocabularyWord,
 ): Record<string, MissedWordStat> {
-  const key = card.term.trim().toLowerCase() || card.id;
+  const existing = prev[card.id];
   return {
-    ...prevMap,
-    [key]: { card, errorCount: (prevMap[key]?.errorCount || 0) + 1 },
-  };
-}
-
-export function updateCardProgressMap(
-  prevMap: Record<string, { level: number; learningStep: number }>,
-  cardId: string,
-  level: number,
-  learningStep: number,
-): Record<string, { level: number; learningStep: number }> {
-  return {
-    ...prevMap,
-    [cardId]: { level, learningStep },
+    ...prev,
+    [card.id]: {
+      card,
+      errorCount: (existing?.errorCount || 0) + 1,
+    },
   };
 }
 
 export function updateMasteredWordIds(
-  prevIds: string[],
+  prev: string[],
   cardId: string,
 ): string[] {
-  return prevIds.includes(cardId) ? prevIds : [...prevIds, cardId];
+  return prev.includes(cardId) ? prev : [...prev, cardId];
+}
+
+export function getCardWordId(card: VocabularyWord): string {
+  return card.wordId || card.id;
 }

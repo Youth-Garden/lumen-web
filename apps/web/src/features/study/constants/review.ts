@@ -1,15 +1,8 @@
-export const FAST_TRACK_KNOWN_PROGRESS = {
-  level: 5,
-  masteryScore: 100,
-} as const;
+export const NEW_PER_DAY_MIN = 0;
+export const NEW_PER_DAY_MAX = 100;
+export const REVIEWS_PER_DAY_MIN = 10;
+export const REVIEWS_PER_DAY_MAX = 1000;
 
-export const FAST_TRACK_TEMP_PROGRESS = {
-  level: 2,
-  masteryScore: 40,
-} as const;
-
-export const UNLEARNED_PROGRESS = {
-  level: 0,
-  learningStep: 0,
-  masteryScore: 0,
-} as const;
+export const STUDY_MORE_REVIEW_LIMIT = 20;
+export const STUDY_MORE_NEW_LIMIT = 10;
+export const FLIP_GUARD_MS = 250;

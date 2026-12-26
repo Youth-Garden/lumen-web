@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
@@ -17,6 +17,7 @@
     "@lumen/shared-api": "workspace:*",
     "@lumen/uikit": "workspace:*",
     "@lumen/utils": "workspace:*",
+    "@radix-ui/react-dismissable-layer": "1.1.15",
     "@react-oauth/google": "^0.13.5",
     "@react-three/fiber": "^9.7.0",
     "@tanstack/react-query": "^5.101.2",

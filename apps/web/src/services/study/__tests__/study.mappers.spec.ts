@@ -1,47 +1,47 @@
 import { describe, expect, it } from 'vitest';
+import { studyQueueMapper, studyWordMapper } from '../study.mappers';
+import { MemoryStage } from '@/services/vocabulary';
 
-import { toReviewRequest } from '../study.mappers';
-import { FlashcardRating } from '../study.types';
+const rawWord = {
+  wordId: 'word-1',
+  flashcardId: 'card-1',
+  folderId: 'folder-1',
+  folderName: { en: 'Folder' },
+  topic: null,
+  term: 'hello',
+  definitions: [],
+  memory: {
+    stage: MemoryStage.NEW,
+    level: 0,
+    isDue: false,
+    dueAt: null,
+    lastReviewedAt: null,
+    intervalDays: null,
+    recallPercent: null,
+  },
+};
 
-const flashcardId = 'card-1';
-
-describe('toReviewRequest', () => {
-  it('should send the reset flag as an incorrect answer', () => {
-    expect(
-      toReviewRequest({
-        flashcardId,
-        quality: FlashcardRating.WRONG,
-        isResetToUnlearned: true,
-      }),
-    ).toEqual({ flashcardId, isCorrect: false, isResetToUnlearned: true });
-  });
-
-  it.each([
-    [FlashcardRating.WRONG, { isCorrect: false }],
-    [FlashcardRating.CORRECT, { isCorrect: true }],
-    [
-      FlashcardRating.FAST_TRACK_TEMP,
-      { isCorrect: true, isFastTrackTempMemory: true },
-    ],
-    [
-      FlashcardRating.FAST_TRACK_KNOWN,
-      { isCorrect: true, isFastTrackKnown: true },
-    ],
-  ])('should convert the rating %s', (quality, expected) => {
-    expect(toReviewRequest({ flashcardId, quality })).toEqual({
-      flashcardId,
-      ...expected,
+describe('study mappers', () => {
+  it('should map a study word and preserve its identity', () => {
+    expect(studyWordMapper(rawWord)).toMatchObject({
+      wordId: 'word-1',
+      flashcardId: 'card-1',
+      term: 'hello',
+      memory: { stage: MemoryStage.NEW },
     });
   });
 
-  it('should prefer explicit flags and drop false ones', () => {
-    expect(
-      toReviewRequest({
-        flashcardId,
-        isCorrect: false,
-        isFastTrackKnown: false,
-        isFastTrackTempMemory: false,
-      }),
-    ).toEqual({ flashcardId, isCorrect: false });
+  it('should map a queue response with a summary', () => {
+    const response = studyQueueMapper({
+      items: [rawWord],
+      summary: { dueCount: 1, newCount: 2, newToday: 1 },
+    });
+
+    expect(response.items).toHaveLength(1);
+    expect(response.summary).toMatchObject({
+      dueCount: 1,
+      newCount: 2,
+      newToday: 1,
+    });
   });
 });

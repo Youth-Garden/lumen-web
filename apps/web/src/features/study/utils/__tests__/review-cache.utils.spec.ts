@@ -1,66 +1,45 @@
 import { describe, expect, it } from 'vitest';
+import { MemoryStage, type WordMemory } from '@/services/vocabulary';
+import { applyWordMemoryToFolderCache } from '../review-cache.utils';
 
-import { FlashcardRating } from '@/services/study';
+const memory: WordMemory = {
+  stage: MemoryStage.REVIEW,
+  level: 5,
+  isDue: false,
+  dueAt: null,
+  lastReviewedAt: null,
+  intervalDays: 7,
+  recallPercent: 100,
+};
 
-import {
-  applyProgressToFolderCache,
-  getReviewedProgress,
-} from '../review-cache.utils';
-
-const flashcardId = 'card-1';
 const createPage = () => ({
   items: [
-    { id: 'card-1', flashcardId: 'card-1', term: 'a', level: 1 },
-    { id: 'card-2', flashcardId: 'card-2', term: 'b', level: 1 },
+    { id: 'card-1', flashcardId: 'card-1', term: 'a', level: 1, definitions: [] },
+    { id: 'card-2', flashcardId: 'card-2', term: 'b', level: 1, definitions: [] },
   ],
-  meta: { currentPage: 1, perPage: 50, totalItems: 2 },
-});
-const progress = { level: 5, masteryScore: 100, isWilted: false };
-
-describe('getReviewedProgress', () => {
-  it.each([
-    [{ isFastTrackKnown: true }, 5],
-    [{ quality: FlashcardRating.FAST_TRACK_KNOWN }, 5],
-    [{ isFastTrackTempMemory: true }, 2],
-    [{ isResetToUnlearned: true, isFastTrackKnown: true }, 0],
-  ])('should resolve %j to level %i', (flags, level) => {
-    expect(getReviewedProgress({ flashcardId, ...flags })?.level).toBe(level);
-  });
-
-  it('should clear step and score when the word is reset', () => {
-    expect(
-      getReviewedProgress({ flashcardId, isResetToUnlearned: true }),
-    ).toEqual({ level: 0, learningStep: 0, masteryScore: 0, isWilted: false });
-  });
-
-  it('should return null when the server decides the new level', () => {
-    expect(getReviewedProgress({ flashcardId, isCorrect: true })).toBeNull();
-  });
 });
 
-describe('applyProgressToFolderCache', () => {
+describe('applyWordMemoryToFolderCache', () => {
   it('should update only the reviewed card in a page', () => {
     expect(
-      applyProgressToFolderCache(createPage(), flashcardId, progress),
-    ).toMatchObject({ items: [{ level: 5, masteryScore: 100 }, { level: 1 }] });
+      applyWordMemoryToFolderCache(createPage(), 'card-1', memory),
+    ).toMatchObject({
+      items: [{ level: 5, memory }, { level: 1 }],
+    });
   });
 
-  it('should update the reviewed card in every infinite page', () => {
-    const data = { pages: [createPage()], pageParams: [1] };
-
-    expect(
-      applyProgressToFolderCache(data, flashcardId, progress),
-    ).toMatchObject({ pages: [{ items: [{ level: 5 }, { level: 1 }] }] });
+  it('should update a nested page payload', () => {
+    const data = { data: createPage() };
+    expect(applyWordMemoryToFolderCache(data, 'card-1', memory)).toMatchObject({
+      data: { items: [{ level: 5, memory }, { level: 1 }] },
+    });
   });
 
-  it('should leave other folder data untouched', () => {
-    const folders = { code: 'SUCCESS', message: '', data: [{ id: 'f1' }] };
-
-    expect(applyProgressToFolderCache(folders, flashcardId, progress)).toBe(
-      folders,
+  it('should leave unrelated data untouched', () => {
+    const data = { code: 'SUCCESS', data: [{ id: 'f1' }] };
+    expect(applyWordMemoryToFolderCache(data, 'card-1', memory)).toBe(data);
+    expect(applyWordMemoryToFolderCache(undefined, 'card-1', memory)).toBe(
+      undefined,
     );
-    expect(
-      applyProgressToFolderCache(undefined, flashcardId, progress),
-    ).toBeUndefined();
   });
 });

@@ -63,6 +63,7 @@ export function StudyFlashcard({
         transition={{ duration: 0.35, ease: 'easeOut' }}
       >
         <div
+          inert={isFlipped}
           className="absolute inset-0 w-full h-full bg-card text-card-foreground shadow-xl rounded-2xl p-6 sm:p-8 flex flex-col justify-center items-center text-center overflow-hidden"
           style={{
             backfaceVisibility: 'hidden',
@@ -160,18 +161,10 @@ export function StudyFlashcard({
               ) : null}
             </div>
           </div>
-
-          {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-xs sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
-            <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
-            <span>
-              {t('flip')}
-              {showShortcuts ? ` - ${t('pressSpace')}` : ''}
-            </span>
-          </div>
         </div>
 
         <div
+          inert={!isFlipped}
           className="absolute inset-0 w-full h-full bg-card text-card-foreground shadow-xl rounded-2xl p-6 sm:p-8 flex flex-col justify-center items-center text-center overflow-hidden"
           style={{
             transform: 'rotateY(-180deg)',
@@ -180,14 +173,12 @@ export function StudyFlashcard({
             pointerEvents: !isFlipped ? 'none' : 'auto',
           }}
         >
-          {/* Center Content: Image + Parts of Speech with Vietnamese Meanings */}
           <div className="flex flex-col items-center justify-center space-y-3.5 my-auto w-full max-w-sm">
-            {/* Image (if available) */}
             {card.imageUrl ? (
               <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-lg overflow-hidden bg-transparent shrink-0">
                 <Image
                   src={card.imageUrl}
-                  alt={card.term}
+                  alt=""
                   fill
                   sizes="150px"
                   className="object-contain"
@@ -195,7 +186,6 @@ export function StudyFlashcard({
               </div>
             ) : null}
 
-            {/* Definitions (grouped by part of speech) */}
             <div className="space-y-2.5 w-full">
               {definitions.length > 0 ? (
                 definitions.map((def, idx) => {
@@ -229,15 +219,19 @@ export function StudyFlashcard({
                 </p>
               )}
             </div>
-          </div>
 
-          {/* Bottom note hint: Pinned to the bottom */}
-          <div className="absolute bottom-2.5 sm:bottom-3 inset-x-0 flex items-center justify-center gap-1.5 text-xs sm:text-xs text-muted-foreground font-normal select-none pointer-events-none">
-            <Icons name="rotate-cw" className="w-3 h-3 text-muted-foreground" />
-            <span>
-              {t('flip')}
-              {showShortcuts ? ` - ${t('pressSpace')}` : ''}
-            </span>
+            {(() => {
+              const firstExample = definitions
+                .flatMap((def) => def.examples || [])
+                .map((ex) => i18nText(ex.sentence, locale))
+                .find((sentence) => Boolean(sentence));
+              if (!firstExample) return null;
+              return (
+                <p className="text-sm text-muted-foreground line-clamp-2 pt-1">
+                  {firstExample}
+                </p>
+              );
+            })()}
           </div>
         </div>
       </motion.div>

@@ -17,9 +17,8 @@ import {
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal, type PortalProps } from '@lumen/uikit/portal';
 
-import { useReviewFlashcard } from '@/features/study/hooks';
-import type { ReviewedProgress } from '@/features/study/types/study.types';
-import { getReviewedProgress } from '@/features/study/utils/review-cache.utils';
+import { useRecordReviews, useResetWord } from '@/features/study/hooks';
+import { createReviewId } from '@/features/study/utils/offline-review-queue';
 import {
   ConfirmRemoveWordDialog,
   type ConfirmRemoveWordData,
@@ -29,11 +28,12 @@ import {
   type SaveToFolderData,
 } from '@/features/vocabulary/components/dialogs/save-to-folder-sheet';
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
-import type { ReviewFlashcardPayload } from '@/services/study';
+import { IntroAnswer, ReviewKind } from '@/services/study';
 import {
   WordRelationType,
   vocabularyService,
   type VocabularyWord,
+  type WordMemory,
   type WordRelation,
 } from '@/services/vocabulary';
 
@@ -54,15 +54,18 @@ export function WordDetailSheet({
   data: initialWord,
 }: PortalProps<WordDetailData>) {
   const t = useTranslations('Vocabulary.Folders');
-  const { mutate: reviewFlashcard, isPending } = useReviewFlashcard();
+  const { mutate: recordReviews, isPending: isMarkingKnown } =
+    useRecordReviews();
+  const { mutate: resetWord, isPending: isResetting } = useResetWord();
+  const isPending = isMarkingKnown || isResetting;
   const [presentSaveToFolder] = usePortal<SaveToFolderData>(SaveToFolderSheet);
   const [presentRemoveWord] = usePortal<ConfirmRemoveWordData>(
     ConfirmRemoveWordDialog,
   );
 
   const [historyStack, setHistoryStack] = useState<WordDetailData[]>([]);
-  const [reviewedProgress, setReviewedProgress] = useState<
-    Record<string, ReviewedProgress | undefined>
+  const [memoryOverrides, setMemoryOverrides] = useState<
+    Record<string, WordMemory | undefined>
   >({});
 
   useEffect(() => {
@@ -74,27 +77,65 @@ export function WordDetailSheet({
   const activeWord = historyStack[historyStack.length - 1] || initialWord;
 
   const flashcardId = activeWord?.flashcardId;
-  const displayedWord = {
-    ...activeWord,
-    ...(flashcardId && reviewedProgress[flashcardId]),
-  };
-  const hasPassedFirstLevel = (displayedWord.level ?? 0) >= 1;
+  const wordId = activeWord?.wordId || activeWord?.id;
+  const overrideMemory = wordId ? memoryOverrides[wordId] : undefined;
+  const displayedLevel =
+    overrideMemory?.level ??
+    activeWord?.memory?.level ??
+    activeWord?.level ??
+    0;
+  const displayedIsWilted =
+    overrideMemory?.isDue ??
+    activeWord?.memory?.isDue ??
+    activeWord?.isWilted ??
+    false;
+  const hasPassedFirstLevel = displayedLevel >= 1;
 
-  const submitReview = (payload: ReviewFlashcardPayload) => {
-    const previousProgress = reviewedProgress[payload.flashcardId];
-    const setProgress = (progress?: ReviewedProgress) =>
-      setReviewedProgress((current) => ({
-        ...current,
-        [payload.flashcardId]: progress,
-      }));
-
-    setProgress(getReviewedProgress(payload) ?? previousProgress);
-    reviewFlashcard(payload, {
+  const handleResetWord = () => {
+    if (!wordId) return;
+    resetWord(wordId, {
+      onSuccess: (response) => {
+        if (response.data?.memory) {
+          setMemoryOverrides((current) => ({
+            ...current,
+            [wordId]: response.data.memory,
+          }));
+        }
+      },
       onError: (error) => {
-        setProgress(previousProgress);
         if (getHttpStatus(error) === HTTP_NOT_FOUND) onDismiss?.();
       },
     });
+  };
+
+  const handleMarkKnown = () => {
+    if (!wordId) return;
+    const now = new Date().toISOString();
+    recordReviews(
+      {
+        sentAt: now,
+        reviews: [
+          {
+            id: createReviewId(),
+            wordId,
+            reviewedAt: now,
+            kind: ReviewKind.INTRO,
+            answer: IntroAnswer.KNOWN,
+          },
+        ],
+      },
+      {
+        onSuccess: (response) => {
+          const memory = response.data?.results?.[0]?.memory;
+          if (memory) {
+            setMemoryOverrides((current) => ({ ...current, [wordId]: memory }));
+          }
+        },
+        onError: (error) => {
+          if (getHttpStatus(error) === HTTP_NOT_FOUND) onDismiss?.();
+        },
+      },
+    );
   };
 
   const handleNavigateRelation = async (relation: WordRelation) => {
@@ -148,9 +189,8 @@ export function WordDetailSheet({
               </IconButton>
             )}
             <MasteryFlowerBadge
-              level={displayedWord.level ?? 0}
-              learningStep={displayedWord.learningStep}
-              isWilted={displayedWord.isWilted}
+              level={displayedLevel}
+              isWilted={displayedIsWilted}
               size={48}
             />
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground font-heading">
@@ -207,13 +247,7 @@ export function WordDetailSheet({
                   <Button
                     variant="secondary"
                     size="sm"
-                    onClick={() =>
-                      submitReview({
-                        flashcardId,
-                        isCorrect: false,
-                        isResetToUnlearned: true,
-                      })
-                    }
+                    onClick={handleResetWord}
                     disabled={isPending}
                   >
                     {t('markUnknown')}
@@ -221,13 +255,7 @@ export function WordDetailSheet({
                 ) : (
                   <Button
                     size="sm"
-                    onClick={() =>
-                      submitReview({
-                        flashcardId,
-                        isCorrect: true,
-                        isFastTrackKnown: true,
-                      })
-                    }
+                    onClick={handleMarkKnown}
                     disabled={isPending}
                   >
                     {t('markKnown')}

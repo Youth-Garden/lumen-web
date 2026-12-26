@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 interface StudyHeaderProps {
   progressPercent: number;
   showShortcuts: boolean;
+  pendingCount?: number;
   onToggleShortcuts: () => void;
   onSaveAndClose: () => void;
   onOpenSettings: () => void;
@@ -16,6 +17,7 @@ interface StudyHeaderProps {
 export function StudyHeader({
   progressPercent,
   showShortcuts,
+  pendingCount = 0,
   onToggleShortcuts,
   onSaveAndClose,
   onOpenSettings,
@@ -23,13 +25,13 @@ export function StudyHeader({
   const t = useTranslations('Vocabulary.Study');
 
   return (
-    <header className="relative w-full flex items-center justify-between px-4 sm:px-8 py-3.5 shrink-0">
+    <header className="relative w-full h-14 flex items-center justify-between px-4 sm:px-8 shrink-0">
       <div className="flex items-center gap-2 z-10">
         <IconButton
           type="button"
           onClick={onSaveAndClose}
-          title={t('saveAndClose')}
-          aria-label={t('saveAndClose')}
+          title={t('leaveSession')}
+          aria-label={t('leaveSession')}
         >
           <Icons name="close" className="w-4 h-4" />
         </IconButton>
@@ -39,14 +41,13 @@ export function StudyHeader({
           size="xs"
           type="button"
           onClick={onToggleShortcuts}
-          className="hidden sm:inline-flex"
+          className="hidden md:inline-flex"
         >
           {showShortcuts ? t('hideShortcuts') : t('showShortcuts')}
         </Button>
       </div>
 
-      {/* Center: Long horizontal progress bar */}
-      <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-[240px] sm:max-w-[360px] md:max-w-[440px] px-2 pointer-events-none">
+      <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-[200px] sm:max-w-[340px] md:max-w-[440px] px-2 pointer-events-none">
         <div className="w-full h-2.5 rounded-full bg-muted overflow-hidden">
           <motion.div
             className="h-full bg-primary-strong rounded-full"
@@ -57,8 +58,19 @@ export function StudyHeader({
         </div>
       </div>
 
-      {/* Right: Settings modal trigger only */}
       <div className="flex items-center gap-2 z-10">
+        {pendingCount > 0 && (
+          <div
+            role="status"
+            aria-label={t('waitingResultsLabel', { count: pendingCount })}
+            className="inline-flex items-center gap-1.5 rounded-full bg-muted/70 px-2.5 py-1 text-xs font-medium text-muted-foreground"
+          >
+            <Icons name="wifi-off" className="w-3.5 h-3.5 shrink-0" />
+            <span>{pendingCount}</span>
+            <span className="hidden md:inline">{t('waitingShort')}</span>
+          </div>
+        )}
+
         <IconButton
           type="button"
           onClick={onOpenSettings}

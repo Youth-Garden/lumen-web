@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { StudyChoiceMeaning } from '@/features/study/components/study-choice-meaning';
@@ -11,8 +12,13 @@ import {
 } from '@/features/study/components/study-confirm-exit-dialog';
 import { StudyFlashcard } from '@/features/study/components/study-flashcard';
 import { StudyHeader } from '@/features/study/components/study-header';
-import { StudyRatingButton } from '@/features/study/components/study-rating-button';
+import {
+  StudyLimitView,
+  type StudyMoreAction,
+} from '@/features/study/components/study-limit-view';
+import { StudyRatingBar } from '@/features/study/components/study-rating-bar';
 import { StudySettingsDialog } from '@/features/study/components/study-settings-dialog';
+import { StudyStatusLine } from '@/features/study/components/study-status-line';
 import { StudyTyping } from '@/features/study/components/study-typing';
 import { useBlockBrowserBack, useStudySession } from '@/features/study/hooks';
 import {
@@ -22,10 +28,15 @@ import {
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
 import {
   MasteryFlowerDialog,
-  MasteryFlowerDialogData,
+  type MasteryFlowerDialogData,
 } from '@/features/vocabulary/components/mastery/mastery-flower-dialog';
 import { WordDetailSheet } from '@/features/vocabulary/components/folder-detail/word-detail-sheet';
-import { type VocabularyWord } from '@/services/vocabulary';
+import {
+  studyService,
+  studyWordToVocabularyWord,
+  type StudyQueueSummary,
+} from '@/services/study';
+import type { VocabularyWord } from '@/services/vocabulary';
 import { useToggle, useUnmount } from '@lumen/hooks';
 import {
   Dialog,
@@ -41,6 +52,8 @@ import {
 
 export interface StudyViewData {
   cards: VocabularyWord[];
+  summary?: StudyQueueSummary;
+  folderId?: string;
   selectedTopic?: string;
   folderName?: string;
   isReviewMode?: boolean;
@@ -61,49 +74,27 @@ export function StudyView({
     StudyConfirmExitDialog,
   );
   const [showShortcuts, toggleShortcuts] = useToggle(true);
+  const [overrideCards, setOverrideCards] = useState<VocabularyWord[] | null>(
+    null,
+  );
+  const [overrideSummary, setOverrideSummary] =
+    useState<StudyQueueSummary | null>(null);
+  const [sessionNonce, setSessionNonce] = useState(0);
 
   useUnmount(() => {
     closeAllPortals();
   });
 
-  const cards = data?.cards || [];
-  const selectedTopic = data?.selectedTopic || null;
+  const cards = overrideCards ?? data?.cards ?? [];
+  const summary = overrideSummary ?? data?.summary;
+  const selectedTopic = data?.selectedTopic;
   const isReviewMode = Boolean(data?.isReviewMode);
   const mode = data?.mode;
-
   const t = useTranslations('Vocabulary.Study');
 
-  const {
-    mode: sessionMode,
-    poolCards,
-    masteredIds,
-    currentItem,
-    currentCard,
-    isFlipped,
-    isFinished,
-    selectedOptionIndex,
-    progressPercent,
-    currentCardMastery,
-    currentCardLearningStep,
-    isPlaying,
-    failedAudioUrl,
-    missedWordsList,
-    handleFlip,
-    handleMastered,
-    handleReview,
-    handleDontKnow,
-    handleFlashcardAgain,
-    handleFlashcardKnown,
-    handleSelectChoiceOption,
-    handleSubmitTyping,
-    handleContinueFeedback,
-    handlePlayUsAudio,
-    handlePlayUkAudio,
-    handlePlayAudio,
-    handleSaveProgress,
-    dismissFeedback,
-  } = useStudySession({
+  const session = useStudySession({
     cards,
+    summary,
     selectedTopic,
     isReviewMode,
     mode,
@@ -111,16 +102,19 @@ export function StudyView({
     onClose: () => handleRequestExit(),
   });
 
-  const handleConfirmSaveAndExit = () => {
-    dismissFeedback();
-    handleSaveProgress();
+  const handleConfirmExit = () => {
+    session.dismissFeedback();
     unblockAndExit();
     onDismiss?.();
   };
 
   const handleRequestExit = () => {
+    if (session.isFinished || cards.length === 0) {
+      handleConfirmExit();
+      return;
+    }
     presentConfirmExit({
-      onConfirmExit: handleConfirmSaveAndExit,
+      onConfirmExit: handleConfirmExit,
     });
   };
 
@@ -131,26 +125,46 @@ export function StudyView({
 
   if (!isOpen && !data) return null;
 
+  const handleStudyMore = async (action: StudyMoreAction) => {
+    try {
+      const response = await studyService.getQueue({
+        mode: action.mode,
+        folderId: data?.folderId,
+        topic: data?.selectedTopic,
+        limit: action.limit,
+        ignoreDailyLimits: action.ignoreDailyLimits,
+      });
+      const nextCards = (response.data?.items ?? []).map(
+        studyWordToVocabularyWord,
+      );
+      setOverrideSummary(response.data?.summary ?? null);
+      setOverrideCards(nextCards);
+      setSessionNonce((prev) => prev + 1);
+    } catch {
+      // CoreService handles error toast.
+    }
+  };
+
   const handleOpenMastery = () => {
-    if (!currentCard) return;
+    if (!session.currentCard) return;
     presentMastery({
-      term: currentCard.term,
-      level: currentCardMastery,
+      term: session.currentCard.term,
+      level: session.currentCardMastery,
     });
   };
+
+  const showLimitView = cards.length === 0 && Boolean(summary);
 
   return (
     <Dialog
       open={isOpen}
       onOpenChange={(open) => {
-        if (!open) {
-          handleRequestExit();
-        }
+        if (!open) handleRequestExit();
       }}
     >
       <DialogContent variant="fullscreen">
         <DialogTitle className="sr-only">
-          {sessionMode === StudySessionMode.FLASHCARD
+          {session.mode === StudySessionMode.FLASHCARD
             ? t('flashcards')
             : t('newWord')}
         </DialogTitle>
@@ -158,189 +172,127 @@ export function StudyView({
           {t('flashcards')}
         </DialogDescription>
 
-        <div className="absolute top-0 left-0 -z-10 h-[500px] w-[500px] rounded-full bg-primary/20 opacity-40 blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 -z-10 h-[600px] w-[600px] rounded-full bg-blue-500/10 opacity-30 blur-[100px] pointer-events-none" />
-
         <div className="relative flex flex-col flex-1 overflow-hidden z-10 bg-background">
           <StudyHeader
-            progressPercent={progressPercent}
+            progressPercent={showLimitView ? 0 : session.progressPercent}
             showShortcuts={showShortcuts}
+            pendingCount={session.pendingCount}
             onToggleShortcuts={toggleShortcuts}
-            onSaveAndClose={handleConfirmSaveAndExit}
+            onSaveAndClose={handleRequestExit}
             onOpenSettings={() => presentSettings({})}
           />
 
-          {/* 2. CENTER CONTENT */}
-          <main className="flex-1 flex flex-col items-center justify-start pt-6 px-4 pb-16 w-full overflow-y-auto">
-            {!isFinished && currentItem && currentCard ? (
+          <main
+            key={sessionNonce}
+            className="flex-1 flex flex-col items-center justify-start pt-2 px-4 pb-12 w-full overflow-y-auto"
+          >
+            {!showLimitView && (
+              <StudyStatusLine
+                lastReview={session.lastReview}
+                noticeText={session.noticeText}
+                showShortcuts={showShortcuts}
+                isUndoing={session.isUndoing}
+                onUndo={() => void session.handleUndo()}
+              />
+            )}
+
+            {showLimitView && summary ? (
+              <div className="w-full max-w-xl my-auto">
+                <StudyLimitView
+                  summary={summary}
+                  onDone={handleConfirmExit}
+                  onStudyMore={handleStudyMore}
+                  onOpenSettings={() => presentSettings({})}
+                />
+              </div>
+            ) : !session.isFinished &&
+              session.currentItem &&
+              session.currentCard ? (
               <div className="w-full max-w-2xl flex flex-col items-center">
-                {/* Exercise Type 1: Flashcard (Brand new words) */}
-                {currentItem.exerciseType === StudyExerciseType.FLASHCARD && (
+                {session.currentItem.exerciseType ===
+                  StudyExerciseType.FLASHCARD && (
                   <div className="w-full max-w-[500px] flex flex-col items-center">
-                    {/* Top Bar above card */}
                     <div className="w-full flex items-center justify-between mb-3 px-1">
                       <span className="text-base sm:text-lg font-bold text-foreground">
-                        {sessionMode === StudySessionMode.FLASHCARD
+                        {session.mode === StudySessionMode.FLASHCARD
                           ? t('flashcards')
                           : t('newWord')}
                       </span>
 
                       <MasteryFlowerBadge
-                        level={currentCardMastery}
-                        learningStep={currentCardLearningStep}
+                        level={session.currentCardMastery}
                         onClick={handleOpenMastery}
                       />
                     </div>
 
                     <StudyFlashcard
-                      card={currentCard}
-                      isFlipped={isFlipped}
+                      card={session.currentCard}
+                      isFlipped={session.isFlipped}
                       showShortcuts={showShortcuts}
-                      failedAudioUrl={failedAudioUrl}
-                      onFlip={handleFlip}
-                      onPlayUsAudio={handlePlayUsAudio}
-                      onPlayUkAudio={handlePlayUkAudio}
-                      onOpenWordDetail={() => presentWordDetail(currentCard)}
+                      failedAudioUrl={session.failedAudioUrl}
+                      onFlip={session.handleFlip}
+                      onPlayUsAudio={session.handlePlayUsAudio}
+                      onPlayUkAudio={session.handlePlayUkAudio}
+                      onOpenWordDetail={() =>
+                        presentWordDetail(session.currentCard!)
+                      }
                     />
 
-                    {/* Action Buttons Below Flashcard */}
-                    <div
-                      className={
-                        'w-full max-w-[440px] flex flex-col items-center space-y-3 mt-4 h-[94px] transition-opacity duration-200 ' +
-                        (isFlipped
-                          ? 'opacity-100 pointer-events-auto'
-                          : 'opacity-0 pointer-events-none')
-                      }
-                    >
-                      {sessionMode === StudySessionMode.FLASHCARD ? (
-                        <div className="w-full flex items-center justify-center gap-3 sm:gap-4 my-auto">
-                          <StudyRatingButton
-                            sentiment="negative"
-                            size="default"
-                            onClick={handleFlashcardAgain}
-                            className="flex-1 max-w-[210px]"
-                            shortcut={
-                              showShortcuts
-                                ? t('pressKey', { key: '1' })
-                                : undefined
-                            }
-                          >
-                            {t('flashcardAgain')}
-                          </StudyRatingButton>
-
-                          <StudyRatingButton
-                            sentiment="positive"
-                            size="default"
-                            onClick={handleFlashcardKnown}
-                            className="flex-1 max-w-[210px]"
-                            shortcut={
-                              showShortcuts
-                                ? t('pressKey', { key: '2' })
-                                : undefined
-                            }
-                          >
-                            {t('flashcardKnown')}
-                          </StudyRatingButton>
-                        </div>
-                      ) : (
-                        <>
-                          {/* Row 1: Mastered & Familiar */}
-                          <div className="w-full flex items-center justify-center gap-3 sm:gap-4">
-                            <StudyRatingButton
-                              sentiment="positive"
-                              size="default"
-                              onClick={handleMastered}
-                              className="flex-1 max-w-[210px]"
-                              shortcut={
-                                showShortcuts
-                                  ? t('pressKey', { key: '1' })
-                                  : undefined
-                              }
-                            >
-                              {t('masteredBtn')}
-                            </StudyRatingButton>
-
-                            <StudyRatingButton
-                              sentiment="neutral"
-                              size="default"
-                              onClick={handleReview}
-                              className="flex-1 max-w-[210px]"
-                              shortcut={
-                                showShortcuts
-                                  ? t('pressKey', { key: '3' })
-                                  : undefined
-                              }
-                            >
-                              {t('familiarBtn')}
-                            </StudyRatingButton>
-                          </div>
-
-                          {/* Row 2: Unknown */}
-                          <StudyRatingButton
-                            sentiment="negative"
-                            size="default"
-                            onClick={handleDontKnow}
-                            className="w-64 sm:w-72"
-                            shortcut={
-                              showShortcuts ? t('pressEnter') : undefined
-                            }
-                          >
-                            {t('dontKnow')}
-                          </StudyRatingButton>
-                        </>
-                      )}
-                    </div>
+                    <StudyRatingBar
+                      mode={session.mode}
+                      isFlipped={session.isFlipped}
+                      isGuardActive={session.isFlipGuardActive}
+                      showShortcuts={showShortcuts}
+                      nextIntervals={session.currentNextIntervals}
+                      itemKey={session.currentItem.id}
+                      onShowAnswer={session.handleFlip}
+                      onRate={session.handleRateFlashcard}
+                      onIntroKnown={session.handleIntroKnown}
+                      onIntroLearn={session.handleIntroLearn}
+                    />
                   </div>
                 )}
 
-                {/* Exercise Type 2: Choice Term (4 English words) */}
-                {currentItem.exerciseType === StudyExerciseType.CHOICE_TERM && (
+                {session.currentItem.exerciseType ===
+                  StudyExerciseType.CHOICE_TERM && (
                   <StudyChoiceTerm
-                    item={currentItem}
-                    masteryLevel={currentCardMastery}
-                    learningStep={currentCardLearningStep}
-                    selectedIndex={selectedOptionIndex}
-                    onSelectOption={handleSelectChoiceOption}
+                    item={session.currentItem}
+                    masteryLevel={session.currentCardMastery}
+                    selectedIndex={session.selectedOptionIndex}
+                    onSelectOption={session.handleSelectChoiceOption}
                     onOpenMastery={handleOpenMastery}
                   />
                 )}
 
-                {/* Exercise Type 3: Choice Meaning (Audio + 4 Vietnamese meanings) */}
-                {currentItem.exerciseType ===
+                {session.currentItem.exerciseType ===
                   StudyExerciseType.CHOICE_MEANING && (
                   <StudyChoiceMeaning
-                    item={currentItem}
-                    masteryLevel={currentCardMastery}
-                    learningStep={currentCardLearningStep}
-                    selectedIndex={selectedOptionIndex}
-                    isPlayingAudio={isPlaying}
+                    item={session.currentItem}
+                    masteryLevel={session.currentCardMastery}
+                    selectedIndex={session.selectedOptionIndex}
+                    isPlayingAudio={session.isPlaying}
                     showShortcuts={showShortcuts}
-                    onPlayAudio={handlePlayAudio}
-                    onSelectOption={handleSelectChoiceOption}
+                    onPlayAudio={session.handlePlayAudio}
+                    onSelectOption={session.handleSelectChoiceOption}
                     onOpenMastery={handleOpenMastery}
                   />
                 )}
 
-                {/* Exercise Type 4: Typing */}
-                {currentItem.exerciseType === StudyExerciseType.TYPING && (
+                {session.currentItem.exerciseType ===
+                  StudyExerciseType.TYPING && (
                   <StudyTyping
-                    item={currentItem}
-                    masteryLevel={currentCardMastery}
-                    learningStep={currentCardLearningStep}
-                    onSubmitAnswer={handleSubmitTyping}
+                    item={session.currentItem}
+                    masteryLevel={session.currentCardMastery}
+                    onSubmitAnswer={session.handleSubmitTyping}
                     onOpenMastery={handleOpenMastery}
                   />
                 )}
               </div>
-            ) : isFinished ? (
+            ) : session.isFinished ? (
               <div className="w-full max-w-xl my-auto">
                 <StudyCompleted
-                  missedWords={missedWordsList}
-                  onClose={() => {
-                    handleSaveProgress();
-                    unblockAndExit();
-                    onDismiss?.();
-                  }}
+                  missedWords={session.missedWordsList}
+                  onClose={handleConfirmExit}
                 />
               </div>
             ) : null}

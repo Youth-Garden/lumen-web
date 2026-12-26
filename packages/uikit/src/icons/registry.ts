@@ -58,6 +58,7 @@ import {
   User,
   Users,
   Volume2,
+  WifiOff,
   X,
 } from 'lucide-react';
 import {
@@ -110,6 +111,7 @@ export const registry = {
 
   // Status & Feedback
   'alert-triangle': AlertTriangle,
+  'wifi-off': WifiOff,
   lightbulb: Lightbulb,
   snowflake: Snowflake,
   info: Info,

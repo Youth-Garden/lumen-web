@@ -21,11 +21,9 @@ describe('useStudyShortcuts', () => {
     mode: StudySessionMode.LEARN_NEW,
     canFlipRef: { current: true },
     onFlip: vi.fn(),
-    onMastered: vi.fn(),
-    onReview: vi.fn(),
-    onDontKnow: vi.fn(),
-    onFlashcardAgain: vi.fn(),
-    onFlashcardKnown: vi.fn(),
+    onRateFlashcard: vi.fn(),
+    onIntroKnown: vi.fn(),
+    onIntroLearn: vi.fn(),
     onSelectChoice: vi.fn(),
     onContinueFeedback: vi.fn(),
     onPlayUsAudio: vi.fn(),
@@ -52,23 +50,23 @@ describe('useStudyShortcuts', () => {
     const props = { ...defaultProps, isFlipped: true };
     renderHook(() => useStudyShortcuts(props));
 
-    // Press '1' for Mastered
+    // Press '1' for Known
     window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: FlashcardShortcutKey.MASTERED }),
+      new KeyboardEvent('keydown', { key: FlashcardShortcutKey.KNOWN }),
     );
-    expect(defaultProps.onMastered).toHaveBeenCalledTimes(1);
+    expect(defaultProps.onIntroKnown).toHaveBeenCalledTimes(1);
 
-    // Press '2' for Review
+    // Press '2' for Learn
     window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: FlashcardShortcutKey.REVIEW }),
+      new KeyboardEvent('keydown', { key: FlashcardShortcutKey.LEARN }),
     );
-    expect(defaultProps.onReview).toHaveBeenCalledTimes(1);
+    expect(defaultProps.onIntroLearn).toHaveBeenCalledTimes(1);
 
-    // Press Enter for Don't know
+    // Press Enter for Learn
     window.dispatchEvent(
       new KeyboardEvent('keydown', { key: FlashcardShortcutKey.ENTER }),
     );
-    expect(defaultProps.onDontKnow).toHaveBeenCalledTimes(1);
+    expect(defaultProps.onIntroLearn).toHaveBeenCalledTimes(2);
   });
 
   it('should trigger choice selection when number keys 1-4 are pressed in CHOICE_TERM mode', () => {

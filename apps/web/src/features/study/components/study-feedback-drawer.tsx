@@ -18,6 +18,7 @@ import Image from 'next/image';
 export interface StudyFeedbackDrawerData {
   feedback: StudyFeedbackState;
   onContinue: () => void;
+  onUndoRetype?: () => void;
 }
 
 export function StudyFeedbackDrawer({
@@ -28,6 +29,7 @@ export function StudyFeedbackDrawer({
   const t = useTranslations('Vocabulary.Study');
   const feedback = data?.feedback;
   const onContinue = data?.onContinue;
+  const onUndoRetype = data?.onUndoRetype;
 
   if (!feedback) return null;
 
@@ -103,7 +105,7 @@ export function StudyFeedbackDrawer({
               <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-muted shrink-0">
                 <Image
                   src={feedback.imageUrl}
-                  alt={feedback.card.term}
+                  alt=""
                   fill
                   sizes="80px"
                   className="object-cover"
@@ -112,12 +114,26 @@ export function StudyFeedbackDrawer({
             )}
           </div>
 
-          <div className="pt-1">
+          <div className="pt-1 flex flex-col sm:flex-row gap-2">
+            {!isCorrect && feedback.canUndoRetype && onUndoRetype && (
+              <Button
+                variant="secondary"
+                size="lg"
+                type="button"
+                onClick={() => {
+                  onDismiss?.();
+                  onUndoRetype();
+                }}
+                className="w-full sm:w-auto"
+              >
+                {t('undoAndRetype')}
+              </Button>
+            )}
             <Button
               variant="default"
               size="lg"
               onClick={handleContinue}
-              className="w-full font-bold cursor-pointer"
+              className="w-full flex-1 font-bold cursor-pointer"
             >
               <span>{t('continueSpace')}</span>
             </Button>

@@ -1,13 +1,15 @@
 export enum FlashcardShortcutKey {
   SPACE = 'Space',
   ENTER = 'Enter',
-  MASTERED = '1',
-  REVIEW = '3',
+  KNOWN = '1',
+  LEARN = '2',
 }
 
-export enum FlashcardReviewShortcutKey {
+export enum FlashcardRatingShortcutKey {
   AGAIN = '1',
-  KNOWN = '2',
+  HARD = '2',
+  GOOD = '3',
+  EASY = '4',
 }
 
 export enum ChoiceShortcutKey {
@@ -18,6 +20,7 @@ export enum ChoiceShortcutKey {
 }
 
 export enum StudyGlobalShortcutKey {
+  UNDO = 'z',
   AUDIO_US = 'u',
   AUDIO_UK = 'k',
   REPLAY_AUDIO = 'Control',

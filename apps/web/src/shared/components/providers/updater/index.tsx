@@ -5,6 +5,7 @@ import {
   useAuthTabSync,
   useAuthUpdater,
   useCommandPaletteListener,
+  usePendingReviewsSync,
   useSessionExpiredListener,
 } from './hooks';
 
@@ -13,6 +14,7 @@ export function Updater() {
   useAuthTabSync();
   useAuthUpdater();
   useCommandPaletteListener();
+  usePendingReviewsSync();
   useSessionExpiredListener();
 
   return null;

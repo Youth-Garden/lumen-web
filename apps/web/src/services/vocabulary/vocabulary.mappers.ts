@@ -5,10 +5,65 @@ import {
   Folder,
   FolderTopic,
   VocabularyOverview,
+  MemoryStage,
   MemoryStageLevel,
+  NextIntervals,
+  WordMemory,
   WordRelation,
   WordRelationType,
 } from './vocabulary.types';
+
+const MEMORY_STAGES = new Set<string>(Object.values(MemoryStage));
+
+export const wordMemoryMapper = (raw: unknown): WordMemory => {
+  if (typeof raw !== 'object' || raw === null) {
+    return {
+      stage: MemoryStage.NEW,
+      level: 0,
+      isDue: false,
+      dueAt: null,
+      lastReviewedAt: null,
+      intervalDays: null,
+      recallPercent: null,
+    };
+  }
+  const record = raw as Record<string, unknown>;
+  const stage =
+    typeof record.stage === 'string' && MEMORY_STAGES.has(record.stage)
+      ? (record.stage as MemoryStage)
+      : MemoryStage.NEW;
+  return {
+    stage,
+    level: typeof record.level === 'number' ? record.level : 0,
+    isDue: Boolean(record.isDue),
+    dueAt: typeof record.dueAt === 'string' ? record.dueAt : null,
+    lastReviewedAt:
+      typeof record.lastReviewedAt === 'string' ? record.lastReviewedAt : null,
+    intervalDays:
+      typeof record.intervalDays === 'number' ? record.intervalDays : null,
+    recallPercent:
+      typeof record.recallPercent === 'number' ? record.recallPercent : null,
+  };
+};
+
+export const nextIntervalsMapper = (raw: unknown): NextIntervals | null => {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const record = raw as Record<string, unknown>;
+  if (
+    typeof record.again !== 'number' ||
+    typeof record.hard !== 'number' ||
+    typeof record.good !== 'number' ||
+    typeof record.easy !== 'number'
+  ) {
+    return null;
+  }
+  return {
+    again: record.again,
+    hard: record.hard,
+    good: record.good,
+    easy: record.easy,
+  };
+};
 
 const toNullableString = (value: unknown): string | null =>
   typeof value === 'string' && value.trim() ? value.trim() : null;
@@ -75,14 +130,19 @@ export const wordMapper = (raw: any): VocabularyWord => {
       imageUrl: null,
       level: 0,
       learningStep: 0,
-      masteryScore: 0,
       isWilted: false,
+      memory: wordMemoryMapper(null),
+      nextIntervals: null,
       flashcardId: undefined,
       wordId: undefined,
       definitions: [],
       relations: [],
     };
   }
+
+  const memory = raw.memory ? wordMemoryMapper(raw.memory) : undefined;
+  const level = memory ? memory.level : raw.level || 0;
+  const isWilted = memory ? memory.isDue : Boolean(raw.isWilted);
 
   return {
     id: raw.id || '',
@@ -96,11 +156,13 @@ export const wordMapper = (raw: any): VocabularyWord => {
     audioUsUrl: raw.audioUsUrl,
     audioUkUrl: raw.audioUkUrl,
     cefrLevel: raw.cefrLevel,
+    cefrLevelEstimated: Boolean(raw.cefrLevelEstimated),
     imageUrl: raw.imageUrl,
-    level: raw.level || 0,
+    level,
     learningStep: raw.learningStep || 0,
-    masteryScore: raw.masteryScore || 0,
-    isWilted: Boolean(raw.isWilted),
+    isWilted,
+    memory,
+    nextIntervals: nextIntervalsMapper(raw.nextIntervals),
     flashcardId: raw.flashcardId,
     wordId: raw.wordId,
     definitions: Array.isArray(raw.definitions)
@@ -198,9 +260,8 @@ export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
         audioUrl: item.audioUrl,
         audioUsUrl: item.audioUsUrl,
         imageUrl: item.imageUrl,
-        isWilted: Boolean(item.isWilted),
-        masteryScore: item.masteryScore || 0,
-        errorRate: item.errorRate ?? 0,
+        isWilted: Boolean(item.isWilted ?? item.memory?.isDue),
+        errorRate: typeof item.errorRate === 'number' ? item.errorRate : 0,
         definitions: [
           {
             id: `${item.wordId || item.flashcardId || 'def'}-0`,

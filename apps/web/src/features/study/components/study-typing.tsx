@@ -12,7 +12,7 @@ interface StudyTypingProps {
   item: StudyQueueItem;
   masteryLevel: number;
   learningStep?: number;
-  onSubmitAnswer: (input: string) => void;
+  onSubmitAnswer: (input: string, hintsUsed: number) => void;
   onOpenMastery: () => void;
 }
 
@@ -27,13 +27,14 @@ export function StudyTyping({
   const [value, setValue] = useState('');
   const targetTerm = item.card.term.trim();
   const maxHints = Math.floor(targetTerm.length / 2);
-  const [hintCount, { increment: incrementHint, reset: resetHint }] =
-    useCounter(0, { max: maxHints });
+  const initialHints = Math.min(item.hintsUsed ?? 0, maxHints);
+  const [hintCount, { increment: incrementHint, set: setHintCount }] =
+    useCounter(initialHints, { max: maxHints });
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [submitLocked, { isLocked: isSubmitted, resetLock }] = useSubmitLock(
-    (trimmed: string) => {
-      onSubmitAnswer(trimmed);
+    (trimmed: string, usedHints: number) => {
+      onSubmitAnswer(trimmed, usedHints);
     },
   );
 
@@ -42,8 +43,8 @@ export function StudyTyping({
   useEffect(() => {
     setValue('');
     resetLock();
-    resetHint();
-  }, [item.id, resetHint, resetLock]);
+    setHintCount(Math.min(item.hintsUsed ?? 0, maxHints));
+  }, [item.id, item.hintsUsed, maxHints]);
 
   useTimeout(() => {
     inputRef.current?.focus();
@@ -61,7 +62,7 @@ export function StudyTyping({
   const handleSubmit = () => {
     const trimmed = value.trim();
     if (trimmed) {
-      submitLocked(trimmed);
+      submitLocked(trimmed, hintCount);
     }
   };
 

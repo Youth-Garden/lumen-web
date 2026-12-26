@@ -12,7 +12,7 @@ import {
   useToday,
 } from '@/features/dashboard/hooks';
 import { computeWeeklyTrackerDays } from '@/features/dashboard/utils/streak-tracker.utils';
-import { MissedWordStat } from '@/features/study/types/study.types';
+import type { MissedWordStat } from '@/features/study/types/study.types';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
 import { StreakFreezeIcon, StreakIcon } from '@/shared/components/streak-icon';
 import { Locale, i18nText } from '@lumen/utils';

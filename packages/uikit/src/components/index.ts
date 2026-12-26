@@ -29,6 +29,7 @@ export * from './ui/tooltip';
 export * from './ui/switch';
 export * from './ui/segmented-tabs';
 export * from './ui/logo';
+export * from './ui/kbd';
 export * from './ui/uikit-labels';
 export {
   useFormField,

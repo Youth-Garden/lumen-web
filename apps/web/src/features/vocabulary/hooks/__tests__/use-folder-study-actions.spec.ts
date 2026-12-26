@@ -1,8 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { DueWord } from '@/services/study';
+import { MemoryStage, type WordMemory } from '@/services/vocabulary';
 import type { VocabularyWord } from '@/services/vocabulary';
+import type { StudyWord } from '@/services/study';
 
 import { useFolderStudyActions } from '../use-folder-study-actions';
 
@@ -16,7 +17,6 @@ const halfLearned: VocabularyWord = {
   term: 'apple',
   level: 0,
   learningStep: 5,
-  masteryScore: 10,
   definitions: [],
 };
 
@@ -39,13 +39,21 @@ describe('useFolderStudyActions', () => {
   });
 
   it('should use only the review date to decide what is due', () => {
-    const due = (flashcardId: string, nextReviewAt?: string) =>
+    const due = (flashcardId: string, dueAt?: string) =>
       ({
         flashcardId,
+        wordId: flashcardId,
         term: flashcardId,
-        learningStep: 5,
-        nextReviewAt,
-      }) as DueWord;
+        memory: {
+          stage: MemoryStage.REVIEW,
+          level: 1,
+          isDue: Boolean(dueAt),
+          dueAt: dueAt ?? null,
+          lastReviewedAt: null,
+          intervalDays: 1,
+          recallPercent: 100,
+        } satisfies WordMemory,
+      }) as StudyWord;
     const card = (id: string) => ({ ...halfLearned, id, term: id });
     const { result } = renderHook(() =>
       useFolderStudyActions({

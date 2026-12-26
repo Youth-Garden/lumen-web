@@ -88,8 +88,7 @@ export function FrequentlyMissedWordsCard({
             formatPartOfSpeechShort(firstDef?.partOfSpeech) || 'n.';
           const meaning = i18nText(firstDef?.definition, locale) || card.term;
 
-          const errorRate =
-            card.errorRate ?? Math.round(100 - (card.masteryScore ?? 0));
+          const errorRate = card.errorRate ?? 0;
 
           return (
             <div
