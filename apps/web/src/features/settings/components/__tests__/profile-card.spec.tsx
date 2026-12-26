@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import type { UserInfo } from '@/services/auth';
+import { TimeZoneMode, type UserInfo } from '@/services/auth';
 
 import { ProfileCard } from '../profile-card';
 
@@ -21,6 +21,11 @@ describe('ProfileCard', () => {
       id: 'user-1',
       email: longEmail,
       fullName: longName,
+      avatarUrl: null,
+      phone: null,
+      createdAt: '2026-12-25T00:00:00.000Z',
+      timeZone: 'Asia/Ho_Chi_Minh',
+      timeZoneMode: TimeZoneMode.AUTO,
     };
 
     render(<ProfileCard user={user} />);
