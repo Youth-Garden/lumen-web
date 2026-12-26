@@ -233,5 +233,106 @@
       "inUse": "This file is still in use and cannot be deleted.",
       "uploadFailed": "Upload failed. Try again."
     }
+  },
+  "Vocabulary": {
+    "title": "Vocabulary",
+    "addWord": "Add word",
+    "searchPlaceholder": "Search word or Vietnamese meaning...",
+    "emptyTitle": "The word bank is empty",
+    "emptyDescription": "Add a word to start building the vocabulary library.",
+    "estimatedLevelHint": "Estimated level",
+    "missingNone": "None",
+    "deleteImpactDescription": "{learners} learners are studying this word. Their progress on it is lost for good. It is also in {folders} folders.",
+    "columns": {
+      "word": "Word",
+      "meaning": "Meaning",
+      "level": "Level",
+      "status": "Translation",
+      "missing": "Missing",
+      "updated": "Updated"
+    },
+    "filters": {
+      "allLevels": "All levels",
+      "noLevel": "No level",
+      "allStatuses": "All statuses",
+      "allMissing": "Missing anything"
+    },
+    "status": {
+      "AI_UNREVIEWED": "AI, to review",
+      "HUMAN_REVIEWED": "Reviewed",
+      "SOURCED": "Sourced",
+      "AI_REJECTED": "Rejected",
+      "UNKNOWN": "Origin unknown"
+    },
+    "missingParts": {
+      "IPA": "IPA",
+      "AUDIO": "Audio",
+      "IMAGE": "Image",
+      "DEFINITION": "Definition",
+      "EXAMPLE": "Example",
+      "CEFR": "CEFR"
+    },
+    "bulk": {
+      "changeLevel": "Change level",
+      "changeLevelTitle": "Change CEFR level",
+      "applyLevel": "Apply level",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete {count} words?",
+      "deleteConfirmAction": "Delete {count} words"
+    },
+    "editor": {
+      "newTitle": "Add word",
+      "editTitle": "Edit word",
+      "deleteWord": "Delete word",
+      "deleteConfirmTitle": "Delete “{term}”?",
+      "saved": "Word saved.",
+      "deleted": "Word deleted.",
+      "unsavedChanges": "Unsaved changes",
+      "unsavedLeaveConfirm": "You have unsaved changes. Leave without saving?",
+      "discard": "Discard",
+      "save": "Save",
+      "termRequired": "Enter a word before saving.",
+      "termAlreadyExists": "This word already exists.",
+      "confirmEstimatedLevel": "Confirm this level",
+      "addDefinition": "Add meaning",
+      "removeDefinition": "Remove meaning",
+      "addExample": "Add example",
+      "removeExample": "Remove example",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "definitionIndex": "Meaning {index}",
+      "sourceLabel": "Source: {source}",
+      "ownPronunciationSwitch": "This meaning sounds different",
+      "firstDefinitionPronunciationError": "The first meaning uses the word's own pronunciation. Move it down or turn this off before saving.",
+      "seedExclusionWarning": "Lumen will no longer add meanings or examples to this word automatically. This cannot be undone.",
+      "relationsPlaceholder": "Separate with semicolons",
+      "noFileSelected": "No file selected",
+      "chooseImage": "Choose image",
+      "chooseAudio": "Choose audio",
+      "changeAudio": "Change audio",
+      "remove": "Remove",
+      "sections": {
+        "word": "Word and pronunciation",
+        "definitions": "Meanings and examples",
+        "media": "Image and audio",
+        "folders": "System folders"
+      },
+      "fields": {
+        "term": "Word",
+        "phoneticUs": "US IPA",
+        "phoneticUk": "UK IPA",
+        "partOfSpeech": "Part of speech",
+        "meaningEn": "English definition",
+        "meaningVi": "Vietnamese meaning",
+        "synonyms": "Synonyms",
+        "antonyms": "Antonyms",
+        "examples": "Examples",
+        "exampleEn": "English sentence",
+        "exampleVi": "Vietnamese translation",
+        "image": "Image",
+        "audioUs": "US audio",
+        "audioUk": "UK audio"
+      }
+    }
   }
 }

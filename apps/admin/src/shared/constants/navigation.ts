@@ -22,6 +22,12 @@ export const NAVIGATION: NavigationGroup[] = [
     labelKey: 'content',
     items: [
       {
+        labelKey: 'vocabulary',
+        path: RouteEnum.VOCABULARY,
+        icon: 'book-open',
+        permission: Permission.VOCABULARY_READ,
+      },
+      {
         labelKey: 'media',
         path: RouteEnum.MEDIA,
         icon: 'image',

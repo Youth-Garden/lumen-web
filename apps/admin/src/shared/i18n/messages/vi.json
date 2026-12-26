@@ -233,5 +233,106 @@
       "inUse": "Tệp này đang được sử dụng nên không thể xóa.",
       "uploadFailed": "Tải lên thất bại. Hãy thử lại."
     }
+  },
+  "Vocabulary": {
+    "title": "Từ vựng",
+    "addWord": "Thêm từ",
+    "searchPlaceholder": "Tìm từ hoặc nghĩa tiếng Việt...",
+    "emptyTitle": "Kho từ đang trống",
+    "emptyDescription": "Thêm từ mới để bắt đầu xây dựng kho từ vựng.",
+    "estimatedLevelHint": "Cấp độ ước lượng",
+    "missingNone": "Đủ",
+    "deleteImpactDescription": "{learners} người học đang học từ này. Tiến độ học của họ sẽ mất vĩnh viễn. Từ này cũng nằm trong {folders} thư mục.",
+    "columns": {
+      "word": "Từ vựng",
+      "meaning": "Nghĩa",
+      "level": "Cấp độ",
+      "status": "Bản dịch",
+      "missing": "Còn thiếu",
+      "updated": "Cập nhật"
+    },
+    "filters": {
+      "allLevels": "Mọi cấp độ",
+      "noLevel": "Chưa có cấp độ",
+      "allStatuses": "Mọi trạng thái",
+      "allMissing": "Mọi phần thiếu"
+    },
+    "status": {
+      "AI_UNREVIEWED": "AI, chờ duyệt",
+      "HUMAN_REVIEWED": "Đã duyệt",
+      "SOURCED": "Có nguồn",
+      "AI_REJECTED": "Bị từ chối",
+      "UNKNOWN": "Chưa rõ nguồn"
+    },
+    "missingParts": {
+      "IPA": "IPA",
+      "AUDIO": "Âm thanh",
+      "IMAGE": "Ảnh",
+      "DEFINITION": "Nghĩa",
+      "EXAMPLE": "Ví dụ",
+      "CEFR": "CEFR"
+    },
+    "bulk": {
+      "changeLevel": "Đổi cấp độ",
+      "changeLevelTitle": "Đổi cấp độ CEFR",
+      "applyLevel": "Áp dụng cấp độ",
+      "delete": "Xóa",
+      "deleteConfirmTitle": "Xóa {count} từ?",
+      "deleteConfirmAction": "Xóa {count} từ"
+    },
+    "editor": {
+      "newTitle": "Thêm từ mới",
+      "editTitle": "Sửa từ",
+      "deleteWord": "Xóa từ",
+      "deleteConfirmTitle": "Xóa từ “{term}”?",
+      "saved": "Đã lưu từ.",
+      "deleted": "Đã xóa từ.",
+      "unsavedChanges": "Có thay đổi chưa lưu",
+      "unsavedLeaveConfirm": "Bạn có thay đổi chưa lưu. Rời khỏi trang mà không lưu?",
+      "discard": "Bỏ thay đổi",
+      "save": "Lưu",
+      "termRequired": "Hãy nhập từ trước khi lưu.",
+      "termAlreadyExists": "Từ này đã tồn tại.",
+      "confirmEstimatedLevel": "Xác nhận cấp độ này",
+      "addDefinition": "Thêm nghĩa",
+      "removeDefinition": "Xóa nghĩa",
+      "addExample": "Thêm ví dụ",
+      "removeExample": "Xóa ví dụ",
+      "moveUp": "Đưa lên",
+      "moveDown": "Đưa xuống",
+      "definitionIndex": "Nghĩa {index}",
+      "sourceLabel": "Nguồn: {source}",
+      "ownPronunciationSwitch": "Nghĩa này phát âm khác",
+      "firstDefinitionPronunciationError": "Nghĩa đầu tiên dùng phát âm chính của từ. Hãy đưa nghĩa này xuống dưới hoặc tắt mục này trước khi lưu.",
+      "seedExclusionWarning": "Lumen sẽ không tự động thêm nghĩa hoặc ví dụ vào từ này nữa. Thao tác này không thể hoàn tác.",
+      "relationsPlaceholder": "Ngăn cách bằng dấu chấm phẩy",
+      "noFileSelected": "Chưa chọn tệp",
+      "chooseImage": "Chọn ảnh",
+      "chooseAudio": "Chọn âm thanh",
+      "changeAudio": "Đổi âm thanh",
+      "remove": "Gỡ",
+      "sections": {
+        "word": "Từ và phát âm",
+        "definitions": "Nghĩa và ví dụ",
+        "media": "Ảnh và âm thanh",
+        "folders": "Thư mục hệ thống"
+      },
+      "fields": {
+        "term": "Từ vựng",
+        "phoneticUs": "IPA Anh-Mỹ",
+        "phoneticUk": "IPA Anh-Anh",
+        "partOfSpeech": "Loại từ",
+        "meaningEn": "Định nghĩa tiếng Anh",
+        "meaningVi": "Nghĩa tiếng Việt",
+        "synonyms": "Từ đồng nghĩa",
+        "antonyms": "Từ trái nghĩa",
+        "examples": "Ví dụ",
+        "exampleEn": "Câu tiếng Anh",
+        "exampleVi": "Bản dịch tiếng Việt",
+        "image": "Ảnh minh họa",
+        "audioUs": "Âm thanh US",
+        "audioUk": "Âm thanh UK"
+      }
+    }
   }
 }

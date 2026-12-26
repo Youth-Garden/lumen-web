@@ -162,7 +162,7 @@ describe('admin app', () => {
 
     const router = await open('/login?redirect=//evil.example');
 
-    expect(router.state.location.href).toBe('/');
+    expect(router.state.location.href).toBe('/vocabulary');
   });
 
   it('should only offer signing out when a learner signs in', async () => {
