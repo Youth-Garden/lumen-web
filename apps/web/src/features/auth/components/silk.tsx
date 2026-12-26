@@ -1,6 +1,7 @@
 'use client';
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 import {
   forwardRef,
@@ -103,6 +104,7 @@ void main() {
 `;
 
 type SilkPlaneProps = {
+  reducedMotion: boolean;
   uniforms: {
     uSpeed: { value: number };
     uScale: { value: number };
@@ -115,7 +117,7 @@ type SilkPlaneProps = {
 };
 
 const SilkPlane = forwardRef<THREE.Mesh, SilkPlaneProps>(function SilkPlane(
-  { uniforms },
+  { reducedMotion, uniforms },
   ref,
 ) {
   const { viewport } = useThree();
@@ -130,7 +132,7 @@ const SilkPlane = forwardRef<THREE.Mesh, SilkPlaneProps>(function SilkPlane(
   }, [viewport]);
 
   useFrame((_, delta) => {
-    if (internalRef.current) {
+    if (!reducedMotion && internalRef.current) {
       const material = internalRef.current.material as THREE.ShaderMaterial;
       material.uniforms.uTime.value += 0.1 * delta;
     }
@@ -159,6 +161,7 @@ export function Silk({
 }: SilkProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [isReady, setIsReady] = useState(false);
+  const prefersReducedMotion = useReducedMotion() ?? false;
 
   const uniforms = useMemo(
     () => ({
@@ -190,7 +193,7 @@ export function Silk({
     >
       <Canvas
         dpr={[1, 1.5]}
-        frameloop="always"
+        frameloop={prefersReducedMotion ? 'demand' : 'always'}
         gl={{
           powerPreference: 'high-performance',
           antialias: false,
@@ -199,7 +202,11 @@ export function Silk({
         }}
         onCreated={() => setIsReady(true)}
       >
-        <SilkPlane ref={meshRef} uniforms={uniforms} />
+        <SilkPlane
+          ref={meshRef}
+          reducedMotion={prefersReducedMotion}
+          uniforms={uniforms}
+        />
       </Canvas>
     </div>
   );
