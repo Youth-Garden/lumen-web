@@ -162,7 +162,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                     <p className="text-xs font-bold text-foreground">
                       {t(tier.titleKey)}
                     </p>
-                    <p className="text-xs text-muted-foreground leading-snug">
+                    <p className="text-xs text-muted-foreground leading-snug whitespace-normal break-words">
                       {t(tier.descKey)}
                     </p>
                   </div>

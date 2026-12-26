@@ -66,13 +66,14 @@ export function WeekProgress({ days }: { days: WeekDay[] }) {
             </span>
             <span
               className={cn(
-                'text-[11px] tabular-nums',
+                'whitespace-nowrap text-[11px] tabular-nums',
                 day.status === 'met'
                   ? 'font-bold text-primary-strong'
                   : day.isToday
                     ? 'font-bold text-foreground'
                     : 'text-muted-foreground',
               )}
+              title={t(`weekStatus.${day.status}`)}
             >
               {t('weekMinutes', { minutes: day.minutes })}
             </span>

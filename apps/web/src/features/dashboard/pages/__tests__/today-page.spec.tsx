@@ -101,6 +101,13 @@ describe('TodayPage', () => {
     expect(screen.getAllByText('7')).toHaveLength(1);
   });
 
+  it('shows resolved minutes below every day of the week', async () => {
+    show();
+    await screen.findByText(text.weekTitle);
+    expect(screen.getAllByText('0m')).toHaveLength(6);
+    expect(screen.getByText('4m')).toBeInTheDocument();
+  });
+
   it('keeps the review as the main task after the goal is met', async () => {
     vi.mocked(progressService.getDashboardData).mockResolvedValue({
       ...progress,
