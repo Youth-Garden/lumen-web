@@ -1,60 +1,72 @@
 # Lumen Frontend Monorepo
 
-The Lumen frontend is a monorepo managed by Turborepo and pnpm workspaces. It houses the student-facing web application and shared internal packages for the Lumen vocabulary platform.
+The Lumen frontend is a monorepo managed by Turborepo and pnpm workspaces. It houses the learner web application, the admin application, and shared internal packages for the Lumen vocabulary platform.
 
 ## Workspace Layout
 
 ### Applications (`apps/`)
 
-- `web` - The primary student-facing web platform & PWA (Next.js 16, App Router, React 19). See `apps/web/README.md`.
+- `web` - The primary learner-facing web platform & PWA (Next.js 16, App Router, React 19). See `apps/web/README.md`.
+- `admin` - The internal staff administration app (Vite, React 19, TanStack Router).
 
 ### Packages (`packages/`)
 
 - `uikit` - Custom design system and shared UI components (Tailwind CSS v4, Base UI).
 - `shared-api` - Centralized API bindings, Axios clients, and BaseResponse schemas.
-- `hooks` - Comprehensive React hooks library (`useKeyPress`, `useBreakpoint`, `useNetworkState`, `useLongPress`, `useCountdown`, `useContinuousRetry`, `useDocumentTitle`, `useFavicon`, `usePreferredLanguage`, etc.).
-- `utils` - Generic helpers (timing, string formatting, date utilities).
-- `eslint-config` - Centralized ESLint configuration for consistency.
+- `hooks` - Shared React hooks library (`useKeyPress`, `useBreakpoint`, `useNetworkState`, `useLongPress`, `useCountdown`, `useContinuousRetry`, `useDocumentTitle`, `useFavicon`, `usePreferredLanguage`, etc.).
+- `utils` - Generic helpers (timing, string formatting, i18n, date utilities).
+- `eslint-config` - Centralized ESLint configuration.
 - `typescript-config` - Shared `tsconfig.json` base configurations.
 
 ## Tooling & Testing
 
 - Turborepo - build caching, task pipelines, and parallel execution.
-- Vitest - ultra-fast Unit and React Hook testing (`pnpm test` / `pnpm run test`) with `@testing-library/react` and `jsdom`. All test files are located in dedicated `__tests__/` subfolders.
+- Vitest - Unit and React Hook testing (`pnpm test`) with `@testing-library/react` and `jsdom`. Test files live in dedicated `__tests__/` subfolders.
 - pnpm workspaces - dependency and package linking (`workspace:*`).
-- Prettier & ESLint - formatting and static analysis (`pnpm format` / `pnpm run lint`).
+- Prettier & ESLint - formatting and static analysis (`pnpm format:check` / `pnpm lint`).
 
 ## Getting Started
 
-Install once from the frontend root:
+1. Install dependencies from the `frontend/` root (on Windows with deep paths, set `npm_config_virtual_store_dir_max_length=40` first):
 
 ```bash
-pnpm install
-pnpm run dev      # runs apps/web in development
-pnpm test         # runs all Vitest unit and hook tests across apps and packages
-pnpm run build    # builds the web app
-pnpm run lint     # lints the web app
+pnpm install --frozen-lockfile
 ```
 
-Run web app commands directly:
+2. Build `@lumen/shared-api` before running type checks, tests, or dev servers:
+
+```bash
+pnpm --filter @lumen/shared-api build
+```
+
+3. Create the local environment files from the examples:
+
+```bash
+cp apps/web/.env.example apps/web/.env.local
+cp apps/admin/.env.example apps/admin/.env.local
+```
+
+4. Run development, tests, lint, or builds:
+
+```bash
+pnpm run dev           # runs apps/web in development on port 3000
+pnpm test              # runs all Vitest tests across web, admin, and packages
+pnpm run build         # builds shared-api, web, and admin
+pnpm run lint          # lints web and admin
+pnpm run format:check  # checks Prettier formatting
+```
+
+Run app-specific commands directly:
 
 ```bash
 pnpm --filter web dev
-pnpm --filter web test
-pnpm --filter web build
+pnpm --filter @lumen/admin dev
+pnpm --filter web exec tsc --noEmit
+pnpm --filter @lumen/admin exec tsc --noEmit
 ```
-
-## Key Technologies
-
-- Next.js 16 (App Router) & React 19
-- Tailwind CSS v4
-- Framer Motion
-- TanStack Query
-- Zustand & React Hook Form + Zod
-- `next-intl` (i18n: en/vi)
-- Base UI
 
 ## Notes
 
-- The web app connects to the NestJS backend via `NEXT_PUBLIC_API_URL` (default: `http://localhost:3000`).
-- Supports PWA installation, dark/light themes, offline state handling, and keyboard navigation shortcuts.
+- The web and admin apps connect to the NestJS backend via `NEXT_PUBLIC_API_URL` / `VITE_API_URL` (default: `http://localhost:8080`).
+- Authentication uses Bearer tokens returned in the response body (no auth cookies from the backend).
+- Supports PWA installation (manifest only, no service worker), dark/light themes, and keyboard navigation shortcuts.
