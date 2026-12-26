@@ -11,7 +11,10 @@ import { useDeleteFolder } from '../use-vocabulary';
 
 const foldersKey = vocabularyKeys.folders();
 const detailKey = vocabularyKeys.folderDetail('b');
-const dueKey = studyKeys.dueWords({ limit: 100 });
+const queueKey = studyKeys.queue({
+  mode: 'REVIEW',
+  limit: 100,
+});
 const folders = {
   code: 'SUCCESS',
   message: '',
@@ -30,7 +33,7 @@ describe('useDeleteFolder', () => {
     queryClient = new QueryClient();
     queryClient.setQueryData(foldersKey, folders);
     queryClient.setQueryData(detailKey, { id: 'b' });
-    queryClient.setQueryData(dueKey, { data: [] });
+    queryClient.setQueryData(queueKey, { items: [], summary: {} });
     queryClient.setQueryData(vocabularyKeys.overview(), {});
     queryClient.setQueryData(progressKeys.dashboard(), {});
     wrapper = ({ children }) =>
@@ -62,7 +65,7 @@ describe('useDeleteFolder', () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(queryClient.getQueryData(foldersKey)).toEqual(folders);
     expect(isStale(foldersKey)).toBe(true);
-    expect(isStale(dueKey)).toBe(false);
+    expect(isStale(queueKey)).toBe(false);
   });
 
   it('should mark every view counting the folder words as stale', async () => {
@@ -79,7 +82,7 @@ describe('useDeleteFolder', () => {
     for (const key of [
       foldersKey,
       detailKey,
-      dueKey,
+      queueKey,
       vocabularyKeys.overview(),
       progressKeys.dashboard(),
     ]) {

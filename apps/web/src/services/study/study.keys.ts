@@ -1,7 +1,9 @@
 export const studyKeys = {
   all: ['study'] as const,
-  dueWords: (params?: Record<string, unknown>) =>
+  queue: (params?: object) =>
     params
-      ? ([...studyKeys.all, 'due-words', params] as const)
-      : ([...studyKeys.all, 'due-words'] as const),
+      ? ([...studyKeys.all, 'queue', params] as const)
+      : ([...studyKeys.all, 'queue'] as const),
+  forecast: () => [...studyKeys.all, 'forecast'] as const,
+  settings: () => [...studyKeys.all, 'settings'] as const,
 };

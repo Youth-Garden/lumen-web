@@ -9,7 +9,7 @@ import {
   type StudyViewData,
 } from '@/features/study/components/study-view';
 import { useDueWords } from '@/features/study/hooks';
-import { dueWordToVocabularyWord } from '@/services/study';
+import { studyWordToVocabularyWord } from '@/services/study';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import { DueWordsListView } from '@/features/vocabulary/components/folder-detail/due-words-list-view';
 import { type VocabularyWord } from '@/services/vocabulary';
@@ -34,8 +34,8 @@ export function DueWordsPage() {
   } = useDueWords({ limit: 100 });
 
   const dueCardsList: VocabularyWord[] = useMemo(() => {
-    return (dueWordsResponse?.data || []).map(dueWordToVocabularyWord);
-  }, [dueWordsResponse?.data]);
+    return dueWordsResponse?.items.map(studyWordToVocabularyWord) ?? [];
+  }, [dueWordsResponse]);
 
   useSetBreadcrumb(
     useMemo(() => {

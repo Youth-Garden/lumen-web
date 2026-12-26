@@ -79,7 +79,7 @@ export const useDeleteFolder = () => {
         refetchType: 'none',
       });
       queryClient.invalidateQueries({ queryKey: vocabularyKeys.overview() });
-      queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+      queryClient.invalidateQueries({ queryKey: studyKeys.queue() });
       queryClient.invalidateQueries({ queryKey: progressKeys.all });
     },
     onSettled: () => queryClient.invalidateQueries(foldersFilter),
@@ -95,7 +95,7 @@ export const useCreateFlashcard = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: vocabularyKeys.folders() });
       queryClient.invalidateQueries({
-        queryKey: studyKeys.dueWords(),
+        queryKey: studyKeys.queue(),
       });
     },
   });
@@ -108,7 +108,7 @@ export const useDeleteFlashcard = () => {
     mutationFn: (id: string) => vocabularyService.deleteFlashcard(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: vocabularyKeys.overview() });
-      queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+      queryClient.invalidateQueries({ queryKey: studyKeys.queue() });
       queryClient.invalidateQueries({ queryKey: progressKeys.all });
     },
     // A failure can mean that the word was already removed somewhere else.

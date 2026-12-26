@@ -108,7 +108,8 @@ describe('lists that cannot be loaded', () => {
   });
 
   it('should show an error instead of an empty due list', async () => {
-    vi.spyOn(studyService, 'listDueWords').mockRejectedValue(new Error('500'));
+    vi.spyOn(studyService, 'getQueue')
+      .mockRejectedValue(new Error('500'));
     show(<DueWordsPage />);
 
     await screen.findByText(TITLE);

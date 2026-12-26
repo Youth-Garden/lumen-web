@@ -3,10 +3,7 @@ import { toast } from 'sonner';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { StudySessionMode } from '@/features/study/types/study.types';
-import { EMPTY_PAGING } from '@/services/core';
-import { studyService, type DueWord } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
-
+import { StudyQueueMode, studyService, type StudyWord } from '@/services/study';
 import { useStartStudy } from '../use-start-study';
 
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
@@ -19,9 +16,36 @@ const options = {
   wordCount: 2,
 };
 const ok = { code: 'SUCCESS', message: '' };
-const dueWord = { flashcardId: 'card-1', term: 'apple' } as DueWord;
-const word = { id: 'card-1', term: 'apple' } as VocabularyWord;
-
+const dueWord = {
+  flashcardId: 'card-1',
+  wordId: 'word-1',
+  term: 'apple',
+  memory: {
+    stage: 'NEW',
+    level: 0,
+    isDue: false,
+    dueAt: null,
+    lastReviewedAt: null,
+    intervalDays: null,
+    recallPercent: null,
+  },
+  nextIntervals: {
+    again: 600,
+    hard: 900,
+    good: 86400,
+    easy: 345600,
+  },
+} as StudyWord;
+const queueSummary = {
+  dueCount: 1,
+  newCount: 0,
+  newToday: 0,
+  newPerDay: 10,
+  reviewsToday: 0,
+  reviewsPerDay: 100,
+  newPausedReason: null,
+  isReviewLimitReached: false,
+};
 describe('useStartStudy', () => {
   const present = vi.fn();
   const start = (mode: StudySessionMode, overrides = {}) =>
@@ -42,8 +66,11 @@ describe('useStartStudy', () => {
     [StudySessionMode.PRACTICE, false],
   ])('should let the API filter a topic id in %s', async (mode, includeNew) => {
     const list = vi
-      .spyOn(studyService, 'listDueWords')
-      .mockResolvedValue({ ...ok, data: [dueWord] });
+      .spyOn(studyService, 'getQueue')
+      .mockResolvedValue({
+        ...ok,
+        data: { items: [dueWord], summary: queueSummary },
+      } as never);
 
     await start(mode);
 
@@ -51,7 +78,9 @@ describe('useStartStudy', () => {
       expect.objectContaining({
         folderId: 'folder-1',
         topic: topicId,
-        includeNew,
+        mode: includeNew
+          ? StudyQueueMode.LEARN
+          : StudyQueueMode.REVIEW,
       }),
     );
     expect(present).toHaveBeenCalledWith(
@@ -63,15 +92,20 @@ describe('useStartStudy', () => {
   });
 
   it('should load flashcards of the topic', async () => {
-    const getWords = vi
-      .spyOn(vocabularyService, 'getFolderWords')
-      .mockResolvedValue({ ...ok, data: { ...EMPTY_PAGING, items: [word] } });
+    vi.spyOn(studyService, 'getQueue').mockResolvedValue({
+      ...ok,
+      data: {
+        items: [dueWord],
+        summary: queueSummary,
+      },
+    } as never);
 
     await start(StudySessionMode.FLASHCARD);
 
-    expect(getWords.mock.calls[0].slice(0, 2)).toEqual(['folder-1', topicId]);
     expect(present).toHaveBeenCalledWith(
-      expect.objectContaining({ cards: [word] }),
+      expect.objectContaining({
+        cards: [expect.objectContaining({ term: 'apple', wordId: 'word-1' })],
+      }),
     );
   });
 
@@ -87,10 +121,10 @@ describe('useStartStudy', () => {
   ])(
     'should explain an empty %s session %o instead of opening it',
     async (mode, overrides, message) => {
-      vi.spyOn(studyService, 'listDueWords').mockResolvedValue({
+      vi.spyOn(studyService, 'getQueue').mockResolvedValue({
         ...ok,
-        data: [],
-      });
+        data: { items: [], summary: {} },
+      } as never);
 
       await start(mode, overrides);
 
@@ -100,7 +134,7 @@ describe('useStartStudy', () => {
   );
 
   it('should not open a session when the API fails', async () => {
-    vi.spyOn(studyService, 'listDueWords').mockRejectedValue(new Error());
+    vi.spyOn(studyService, 'getQueue').mockRejectedValue(new Error());
 
     await start(StudySessionMode.PRACTICE);
 

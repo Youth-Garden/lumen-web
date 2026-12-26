@@ -1,13 +1,13 @@
 import { progressKeys } from '@/services/progress';
 import {
-  studyService,
+  StudyQueueMode,
   studyKeys,
-  type BatchReviewFlashcardsPayload,
-  type DueWord,
-  type ReviewFlashcardPayload,
+  studyService,
+  type RecordReviewsRequest,
+  type StudyQueueParams,
+  type StudySettings,
 } from '@/services/study';
 import { vocabularyKeys } from '@/services/vocabulary';
-import type { BaseResponse } from '@lumen/shared-api';
 import {
   useMutation,
   useQuery,
@@ -15,82 +15,139 @@ import {
   type QueryClient,
 } from '@tanstack/react-query';
 
-import {
-  applyProgressToFolderCache,
-  getReviewedProgress,
-  removeDueWord,
-} from '../utils/review-cache.utils';
+import { applyWordMemoryToFolderCache } from '../utils/review-cache.utils';
 
-const invalidateReviewData = (queryClient: QueryClient) => {
-  queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+export const invalidateStudyData = (queryClient: QueryClient) => {
+  queryClient.invalidateQueries({ queryKey: studyKeys.queue() });
+  queryClient.invalidateQueries({ queryKey: studyKeys.forecast() });
   queryClient.invalidateQueries({ queryKey: vocabularyKeys.all });
   queryClient.invalidateQueries({ queryKey: progressKeys.all });
 };
 
-export const useReviewFlashcard = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (payload: ReviewFlashcardPayload) =>
-      studyService.reviewFlashcard(payload),
-    onMutate: async (payload: ReviewFlashcardPayload) => {
-      await Promise.all([
-        queryClient.cancelQueries({ queryKey: vocabularyKeys.folders() }),
-        queryClient.cancelQueries({ queryKey: studyKeys.dueWords() }),
-      ]);
-
-      const previousQueries = [
-        ...queryClient.getQueriesData({ queryKey: vocabularyKeys.folders() }),
-        ...queryClient.getQueriesData({ queryKey: studyKeys.dueWords() }),
-      ];
-      const progress = getReviewedProgress(payload);
-
-      if (progress) {
-        queryClient.setQueriesData<unknown>(
-          { queryKey: vocabularyKeys.folders() },
-          (data) =>
-            applyProgressToFolderCache(data, payload.flashcardId, progress),
-        );
-        queryClient.setQueriesData<BaseResponse<DueWord[]>>(
-          { queryKey: studyKeys.dueWords() },
-          (response) => removeDueWord(response, payload.flashcardId),
-        );
-      }
-
-      return { previousQueries };
-    },
-    onError: (_error, _payload, context) => {
-      context?.previousQueries.forEach(([queryKey, data]) =>
-        queryClient.setQueryData(queryKey, data),
-      );
-    },
-    onSettled: () => invalidateReviewData(queryClient),
-  });
-};
-
-export const useBatchReviewFlashcards = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (payload: BatchReviewFlashcardsPayload) =>
-      studyService.batchReviewFlashcards(payload),
-    onSuccess: () => invalidateReviewData(queryClient),
+export const useStudyQueue = (
+  params: StudyQueueParams,
+  options?: { enabled?: boolean },
+) => {
+  return useQuery({
+    queryKey: studyKeys.queue(params),
+    queryFn: () => studyService.getQueue(params).then((res) => res.data),
+    retry: false,
+    ...options,
   });
 };
 
 export const useDueWords = (
   params?: {
     folderId?: string;
+    topic?: string;
     limit?: number;
-    page?: number;
-    includeNew?: boolean;
   },
   options?: { enabled?: boolean },
 ) => {
+  return useStudyQueue(
+    {
+      mode: StudyQueueMode.REVIEW,
+      folderId: params?.folderId,
+      topic: params?.topic,
+      limit: params?.limit ?? 100,
+    },
+    options,
+  );
+};
+
+export const useStudyForecast = (options?: { enabled?: boolean }) => {
   return useQuery({
-    queryKey: studyKeys.dueWords(params),
-    queryFn: () => studyService.listDueWords(params),
+    queryKey: studyKeys.forecast(),
+    queryFn: () => studyService.getForecast().then((res) => res.data ?? []),
     retry: false,
     ...options,
+  });
+};
+
+export const useRecordReviews = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: RecordReviewsRequest) =>
+      studyService.recordReviews(payload),
+    onSuccess: (response) => {
+      for (const result of response.data?.results ?? []) {
+        if (result.memory) {
+          queryClient.setQueriesData<unknown>(
+            { queryKey: vocabularyKeys.folders() },
+            (data) =>
+              applyWordMemoryToFolderCache(data, result.wordId, result.memory!),
+          );
+        }
+      }
+      invalidateStudyData(queryClient);
+    },
+  });
+};
+
+export const useUndoReview = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (reviewId: string) => studyService.undoReview(reviewId),
+    onSuccess: (response) => {
+      if (response.data?.memory) {
+        queryClient.setQueriesData<unknown>(
+          { queryKey: vocabularyKeys.folders() },
+          (data) =>
+            applyWordMemoryToFolderCache(
+              data,
+              response.data.wordId,
+              response.data.memory,
+            ),
+        );
+      }
+      invalidateStudyData(queryClient);
+    },
+  });
+};
+
+export const useResetWord = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (wordId: string) => studyService.resetWord(wordId),
+    onSuccess: (response) => {
+      if (response.data?.memory) {
+        queryClient.setQueriesData<unknown>(
+          { queryKey: vocabularyKeys.folders() },
+          (data) =>
+            applyWordMemoryToFolderCache(
+              data,
+              response.data.wordId,
+              response.data.memory,
+            ),
+        );
+      }
+      invalidateStudyData(queryClient);
+    },
+  });
+};
+
+export const useStudyLimits = (options?: { enabled?: boolean }) => {
+  return useQuery({
+    queryKey: studyKeys.settings(),
+    queryFn: () => studyService.getSettings().then((res) => res.data),
+    retry: false,
+    ...options,
+  });
+};
+
+export const useUpdateStudyLimits = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: StudySettings) =>
+      studyService.updateSettings(payload),
+    onSuccess: (response) => {
+      queryClient.setQueryData(studyKeys.settings(), response.data);
+      queryClient.invalidateQueries({ queryKey: studyKeys.queue() });
+      queryClient.invalidateQueries({ queryKey: studyKeys.forecast() });
+    },
   });
 };
