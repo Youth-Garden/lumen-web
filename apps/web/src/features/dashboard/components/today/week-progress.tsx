@@ -32,12 +32,20 @@ export function WeekProgress({ days }: { days: WeekDay[] }) {
       </div>
       <ul className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
         {days.map((day) => (
-          <li key={day.dateStr} className="grid justify-items-center gap-1.5">
+          <li
+            key={day.dateStr}
+            className={cn(
+              'grid justify-items-center gap-1.5',
+              day.status === 'upcoming' && 'opacity-45',
+            )}
+          >
             <span
               aria-hidden
               className={cn(
                 'grid size-8 place-items-center rounded-full border-2',
                 STATUS_CLASSES[day.status],
+                day.isToday &&
+                  'ring-2 ring-primary/30 ring-offset-2 ring-offset-background',
               )}
             >
               {day.status === 'met' && (
@@ -48,10 +56,25 @@ export function WeekProgress({ days }: { days: WeekDay[] }) {
               )}
             </span>
             <span
-              className={cn(day.isToday && 'font-bold text-foreground')}
+              className={cn(
+                'font-medium',
+                day.isToday && 'font-bold text-foreground',
+              )}
               aria-current={day.isToday ? 'date' : undefined}
             >
               {formatTrackerDayLabel(day.date, locale)}
+            </span>
+            <span
+              className={cn(
+                'text-[11px] tabular-nums',
+                day.status === 'met'
+                  ? 'font-bold text-primary-strong'
+                  : day.isToday
+                    ? 'font-bold text-foreground'
+                    : 'text-muted-foreground',
+              )}
+            >
+              {t('weekMinutes', { minutes: day.minutes })}
             </span>
             <span className="sr-only">{t(`weekStatus.${day.status}`)}</span>
           </li>

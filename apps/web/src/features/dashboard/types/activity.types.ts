@@ -32,4 +32,5 @@ export interface WeekDay {
   dateStr: string;
   isToday: boolean;
   status: WeekDayStatus;
+  minutes: number;
 }

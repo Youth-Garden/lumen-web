@@ -178,6 +178,7 @@
       "goalFailed": "Không tải được mục tiêu hôm nay.",
       "weekTitle": "Tuần này",
       "weekMet": "{count, plural, =0 {Chưa có ngày nào} other {Đạt mục tiêu # ngày}}",
+      "weekMinutes": "{minutes, number}p",
       "weekStatus": {
         "met": "đạt mục tiêu",
         "frozen": "được giữ chuỗi",

@@ -134,6 +134,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                   key={tier.minutes}
                   role="radio"
                   variant="outline"
+                  size="sm"
                   aria-checked={isSelected}
                   onClick={() => {
                     setSelectedGoal(tier.minutes);
@@ -141,10 +142,10 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                     setIsCustom(false);
                   }}
                   className={cn(
-                    'cursor-pointer transition-all p-3',
+                    'cursor-pointer transition-all',
                     isSelected
-                      ? 'border-primary/60 bg-primary/10 dark:bg-primary/15'
-                      : 'hover:bg-muted/50 hover:border-border',
+                      ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
+                      : 'hover:bg-muted/50',
                   )}
                 >
                   <div className="flex items-center justify-between w-full mb-2">
@@ -161,7 +162,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                     <p className="text-xs font-bold text-foreground">
                       {t(tier.titleKey)}
                     </p>
-                    <p className="text-xs text-muted-foreground line-clamp-1 leading-tight">
+                    <p className="text-xs text-muted-foreground leading-snug">
                       {t(tier.descKey)}
                     </p>
                   </div>
@@ -172,11 +173,12 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
 
           <Card
             variant="outline"
+            size="sm"
             className={cn(
-              'flex-row items-center justify-between p-3 gap-3 transition-all',
+              'flex-row items-center justify-between gap-3 transition-all',
               isCustom
-                ? 'border-primary/60 bg-primary/10 dark:bg-primary/15'
-                : 'hover:bg-muted/50 hover:border-border',
+                ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
+                : 'hover:bg-muted/50',
             )}
           >
             <div className="flex items-center gap-2.5 min-w-0">

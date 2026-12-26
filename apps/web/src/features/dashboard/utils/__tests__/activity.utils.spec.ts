@@ -29,6 +29,24 @@ describe('buildWeek', () => {
       ...overrides,
     }).map((day) => day.status);
 
+  it('includes resolved minutes for each day', () => {
+    const days = buildWeek({
+      minutesByDate: toMinutesByDate([
+        { date: '2026-12-21', count: 12 },
+        { date: '2026-12-22', count: 9 },
+      ]),
+      todayMinutes: 4,
+      dailyGoalMinutes: 10,
+      goalHistories: [
+        { targetMinutes: 10, effectiveFrom: '2020-01-01T00:00:00.000Z' },
+      ],
+      frozenDates: ['2026-12-23'],
+      today,
+    });
+
+    expect(days.map((day) => day.minutes)).toEqual([12, 9, 0, 4, 0, 0, 0]);
+  });
+
   it('runs from Monday to Sunday and never blames future days', () => {
     expect(week()).toEqual([
       'met',

@@ -138,7 +138,7 @@ export const buildWeek = ({
     else if (frozenDates.some((frozen) => frozen.slice(0, 10) === dateStr)) {
       status = 'frozen';
     }
-    return { date, dateStr, isToday, status };
+    return { date, dateStr, isToday, status, minutes };
   });
 };
 

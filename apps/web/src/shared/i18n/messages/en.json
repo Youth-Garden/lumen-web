@@ -178,6 +178,7 @@
       "goalFailed": "Could not load today's goal.",
       "weekTitle": "This week",
       "weekMet": "{count, plural, =0 {No days yet} one {Goal met on # day} other {Goal met on # days}}",
+      "weekMinutes": "{minutes, number}m",
       "weekStatus": {
         "met": "goal met",
         "frozen": "streak kept by a freeze",
