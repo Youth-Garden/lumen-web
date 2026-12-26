@@ -120,7 +120,9 @@ export function StudyCompleted({
             {t.rich('streakActiveTitle', {
               streak,
               highlight: (chunks) => (
-                <span className="text-primary-strong font-extrabold">{chunks}</span>
+                <span className="text-primary-strong font-extrabold">
+                  {chunks}
+                </span>
               ),
             })}
           </h3>
