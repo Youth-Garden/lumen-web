@@ -1,0 +1,441 @@
+{
+  "Shell": {
+    "admin": "Quản trị",
+    "navigation": "Điều hướng quản trị",
+    "openMenu": "Mở menu",
+    "skipToContent": "Bỏ qua tới nội dung",
+    "changeLanguage": "Đổi ngôn ngữ",
+    "toggleTheme": "Đổi giao diện sáng tối",
+    "loading": "Đang tải",
+    "noAdminAccess": "Tài khoản này không có quyền vào trang quản trị",
+    "signOut": "Đăng xuất"
+  },
+  "Nav": {
+    "groups": {
+      "content": "Nội dung",
+      "users": "Người dùng",
+      "access": "Phân quyền",
+      "marketing": "Tiếp thị"
+    },
+    "items": {
+      "overview": "Tổng quan",
+      "vocabulary": "Từ vựng",
+      "review": "Duyệt nội dung",
+      "reports": "Báo lỗi từ vựng",
+      "folders": "Thư mục và chủ đề",
+      "media": "Ảnh và âm thanh",
+      "dictation": "Nghe chép",
+      "learners": "Người học",
+      "roles": "Vai và quyền",
+      "staff": "Nhân sự",
+      "audit": "Nhật ký thao tác",
+      "campaigns": "Chiến dịch",
+      "banners": "Banner",
+      "notifications": "Thông báo",
+      "settings": "Cài đặt"
+    },
+    "backToLearning": "Về trang học",
+    "signOut": "Đăng xuất"
+  },
+  "Auth": {
+    "login": {
+      "title": "Đăng nhập",
+      "subtitle": "Nhập email để nhận mã xác thực",
+      "email": "Email",
+      "otp": "Mã xác thực",
+      "otpSent": "Đã gửi mã xác thực",
+      "otpSentTo": "Chúng tôi đã gửi mã 6 chữ số đến",
+      "sendCode": "Tiếp tục với email",
+      "verify": "Xác thực & đăng nhập",
+      "resend": "Gửi lại mã",
+      "resendIn": "Gửi lại mã sau {seconds}s",
+      "backToEmail": "Dùng email khác",
+      "orContinueWith": "Hoặc tiếp tục với"
+    },
+    "validation": {
+      "invalidEmail": "Email không hợp lệ",
+      "otpLength": "Mã OTP phải có 6 chữ số",
+      "otpDigits": "Mã OTP chỉ được chứa số"
+    }
+  },
+  "Error": {
+    "loadFailedTitle": "Không tải được nội dung này",
+    "loadFailedDescription": "Hãy kiểm tra kết nối mạng rồi thử lại.",
+    "tryAgain": "Thử lại",
+    "accountLocked": "Tài khoản này đã bị khóa.",
+    "emailSendFailed": "Chưa gửi được mã đăng nhập. Hãy thử lại.",
+    "wrongSignInCode": "Mã không đúng hoặc đã hết hạn.",
+    "googleSignInRefused": "Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email.",
+    "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
+    "networkError": "Không thể kết nối đến máy chủ. Vui lòng kiểm tra kết nối mạng.",
+    "validationFailed": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại thông tin.",
+    "forbidden": "Truy cập bị từ chối.",
+    "notFound": "Không tìm thấy dữ liệu yêu cầu.",
+    "tooManyRequests": "Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.",
+    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+  },
+  "NotFound": {
+    "title": "Không tìm thấy trang",
+    "subtitle": "Trang bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển.",
+    "backHome": "Về trang quản trị"
+  },
+  "NoAccess": {
+    "title": "Bạn chưa có quyền xem trang này",
+    "description": "Cần quyền “{permission}”. Hãy nhờ quản trị viên cấp quyền cho bạn.",
+    "backToAdmin": "Về trang quản trị"
+  },
+  "Permissions": {
+    "areas": {
+      "vocabulary": "Từ vựng",
+      "folder": "Thư mục",
+      "topic": "Chủ đề",
+      "material": "Bài nghe chép",
+      "media": "Ảnh và âm thanh",
+      "banner": "Banner",
+      "campaign": "Chiến dịch",
+      "notification": "Thông báo",
+      "analytics": "Số liệu",
+      "user": "Người học",
+      "role": "Vai và quyền",
+      "setting": "Cài đặt",
+      "audit": "Nhật ký thao tác"
+    },
+    "actions": {
+      "read": "Xem",
+      "create": "Thêm",
+      "update": "Sửa",
+      "delete": "Xóa",
+      "review": "Duyệt",
+      "import": "Nhập file",
+      "export": "Xuất file",
+      "upload": "Tải lên",
+      "read-contact": "Xem email, điện thoại",
+      "read-progress": "Xem tiến độ",
+      "lock": "Khóa tài khoản",
+      "revoke-sessions": "Đăng xuất mọi thiết bị",
+      "publish": "Đăng",
+      "send": "Gửi",
+      "assign": "Gán vai"
+    }
+  },
+  "Table": {
+    "searchPlaceholder": "Tìm kiếm...",
+    "clearSearch": "Xóa tìm kiếm",
+    "filters": "Bộ lọc",
+    "filtersActiveCount": "Bộ lọc ({count} đang bật)",
+    "clearFilters": "Xóa bộ lọc",
+    "selectAllOnPage": "Chọn tất cả trên trang này",
+    "selectRow": "Chọn dòng",
+    "selectedCount": "Đã chọn {count}",
+    "selectedCrossPage": "Đã chọn {total}, {onPage} trên trang này",
+    "selectedAllMatching": "Đã chọn tất cả {total} mục khớp",
+    "selectAllMatching": "Chọn tất cả {total} mục khớp",
+    "clearSelection": "Bỏ chọn",
+    "selectionLimitReached": "Chỉ chọn tối đa {max} dòng mỗi lần.",
+    "deleteLimitNotice": "Chỉ xóa tối đa {max} mục mỗi lần.",
+    "bulkActions": "Thao tác hàng loạt",
+    "emptyTitle": "Chưa có dữ liệu",
+    "emptyDescription": "Các mục mới tạo sẽ hiện tại đây.",
+    "noResultsTitle": "Không có kết quả khớp",
+    "noResultsDescription": "Hãy thử điều chỉnh hoặc xóa các bộ lọc đang bật.",
+    "errorTitle": "Không tải được danh sách",
+    "readOnlyNotice": "Bạn chỉ có quyền xem màn hình này.",
+    "rowsPerPage": "Số dòng mỗi trang",
+    "rangeSummary": "{from}–{to} trong tổng {total}",
+    "paginationNav": "Phân trang bảng",
+    "previousPage": "Trang trước",
+    "nextPage": "Trang sau",
+    "goToPage": "Đến trang {page}",
+    "bulkChanged": "Đã cập nhật {changed} mục.",
+    "bulkChangedWithUnchanged": "Đã cập nhật {changed} mục. {unchanged} mục đã giữ nguyên.",
+    "bulkSelectionChanged": "Danh sách đã thay đổi trong lúc bạn chọn. Hãy kiểm tra và chọn lại.",
+    "bulkSelectionTooLarge": "Tối đa {max} mục mỗi lần. Hãy thêm bộ lọc để thu hẹp danh sách.",
+    "bulkFailed": "Chưa có thay đổi nào được lưu."
+  },
+  "Dialogs": {
+    "confirmTypePrompt": "Nhập \"{expected}\" để xác nhận",
+    "impactLoading": "Đang kiểm tra ảnh hưởng...",
+    "impactLoadError": "Không kiểm tra được ảnh hưởng. Hãy thử lại trước khi xóa.",
+    "impactChanged": "Số liệu vừa thay đổi. Hãy kiểm tra lại.",
+    "conflictTitle": "Có người khác vừa sửa mục này trong lúc bạn đang làm",
+    "conflictDescription": "Nội dung bạn nhập vẫn còn trên biểu mẫu. Bạn có thể tải bản mới nhất để xem thay đổi hoặc đóng hộp thoại này.",
+    "conflictConfirmWarning": "Tải bản mới nhất sẽ bỏ toàn bộ thay đổi chưa lưu của bạn.",
+    "loadLatest": "Tải bản mới nhất",
+    "confirmLoadLatest": "Bỏ thay đổi của tôi và tải bản mới nhất",
+    "copyMyText": "Sao chép nội dung của tôi",
+    "copied": "Đã sao chép"
+  },
+  "Media": {
+    "title": "Ảnh và âm thanh",
+    "searchPlaceholder": "Tìm theo tên tệp...",
+    "emptyTitle": "Chưa có tệp nào",
+    "emptyDescription": "Tải lên ảnh hoặc âm thanh để dùng trong Lumen.",
+    "tabs": {
+      "images": "Ảnh",
+      "audio": "Âm thanh"
+    },
+    "filters": {
+      "usageLabel": "Tình trạng dùng",
+      "allUsage": "Tất cả tệp",
+      "used": "Đang dùng",
+      "unused": "Chưa dùng",
+      "sortLabel": "Sắp xếp",
+      "sortNewest": "Mới nhất",
+      "sortOldest": "Cũ nhất",
+      "sortLargest": "Lớn nhất",
+      "sortSmallest": "Nhỏ nhất"
+    },
+    "columns": {
+      "fileName": "Tên tệp",
+      "size": "Dung lượng",
+      "status": "Trạng thái"
+    },
+    "audio": {
+      "play": "Phát âm thanh",
+      "pause": "Tạm dừng âm thanh"
+    },
+    "presets": {
+      "WORD_IMAGE": "Ảnh từ vựng",
+      "TOPIC_IMAGE": "Ảnh chủ đề",
+      "FOLDER_COVER": "Ảnh bìa thư mục",
+      "BANNER_IMAGE": "Ảnh banner",
+      "WORD_AUDIO": "Âm thanh từ vựng"
+    },
+    "upload": {
+      "purposeLabel": "Tệp này dùng cho mục đích gì?",
+      "purposePlaceholder": "Chọn mục đích",
+      "purposeRequired": "Hãy chọn mục đích sử dụng trước khi tải lên.",
+      "dropPrompt": "Kéo thả tệp vào đây hoặc bấm để chọn",
+      "dropHint": "PNG, JPEG, WebP tối đa 5 MB · MP3 tối đa 1 MB",
+      "done": "Đã tải lên",
+      "retry": "Thử lại"
+    },
+    "detail": {
+      "title": "Chi tiết tệp",
+      "preset": "Mục đích",
+      "size": "Dung lượng",
+      "dimensions": "Kích thước",
+      "mimeType": "Định dạng",
+      "usagesTitle": "Nơi đang sử dụng",
+      "noUsages": "Tệp này chưa được dùng ở đâu.",
+      "deleteButton": "Xóa tệp",
+      "deleteConfirmTitle": "Xóa tệp này?",
+      "deleteConfirmDescription": "“{fileName}” sẽ bị xóa vĩnh viễn."
+    },
+    "picker": {
+      "titleImage": "Chọn ảnh",
+      "titleAudio": "Chọn tệp âm thanh",
+      "select": "Chọn"
+    },
+    "errors": {
+      "invalidFile": "Tệp không hợp lệ hoặc không được hỗ trợ.",
+      "tooLarge": "Tệp vượt quá dung lượng cho phép.",
+      "inUse": "Tệp này đang được sử dụng nên không thể xóa.",
+      "uploadFailed": "Tải lên thất bại. Hãy thử lại."
+    }
+  },
+  "Vocabulary": {
+    "title": "Từ vựng",
+    "addWord": "Thêm từ",
+    "searchPlaceholder": "Tìm từ hoặc nghĩa tiếng Việt...",
+    "emptyTitle": "Kho từ đang trống",
+    "emptyDescription": "Thêm từ mới để bắt đầu xây dựng kho từ vựng.",
+    "estimatedLevelHint": "Cấp độ ước lượng",
+    "missingNone": "Đủ",
+    "deleteImpactDescription": "{learners} người học đang học từ này. Tiến độ học của họ sẽ mất vĩnh viễn. Từ này cũng nằm trong {folders} thư mục.",
+    "columns": {
+      "word": "Từ vựng",
+      "meaning": "Nghĩa",
+      "level": "Cấp độ",
+      "status": "Bản dịch",
+      "missing": "Còn thiếu",
+      "updated": "Cập nhật"
+    },
+    "filters": {
+      "allLevels": "Mọi cấp độ",
+      "noLevel": "Chưa có cấp độ",
+      "allStatuses": "Mọi trạng thái",
+      "allMissing": "Mọi phần thiếu"
+    },
+    "status": {
+      "AI_UNREVIEWED": "AI, chờ duyệt",
+      "HUMAN_REVIEWED": "Đã duyệt",
+      "SOURCED": "Có nguồn",
+      "AI_REJECTED": "Bị từ chối",
+      "UNKNOWN": "Chưa rõ nguồn"
+    },
+    "missingParts": {
+      "IPA": "IPA",
+      "AUDIO": "Âm thanh",
+      "IMAGE": "Ảnh",
+      "DEFINITION": "Nghĩa",
+      "EXAMPLE": "Ví dụ",
+      "CEFR": "CEFR"
+    },
+    "bulk": {
+      "changeLevel": "Đổi cấp độ",
+      "changeLevelTitle": "Đổi cấp độ CEFR",
+      "applyLevel": "Áp dụng cấp độ",
+      "delete": "Xóa",
+      "deleteConfirmTitle": "Xóa {count} từ?",
+      "deleteConfirmAction": "Xóa {count} từ"
+    },
+    "editor": {
+      "newTitle": "Thêm từ mới",
+      "editTitle": "Sửa từ",
+      "deleteWord": "Xóa từ",
+      "deleteConfirmTitle": "Xóa từ “{term}”?",
+      "saved": "Đã lưu từ.",
+      "deleted": "Đã xóa từ.",
+      "unsavedChanges": "Có thay đổi chưa lưu",
+      "unsavedLeaveConfirm": "Bạn có thay đổi chưa lưu. Rời khỏi trang mà không lưu?",
+      "discard": "Bỏ thay đổi",
+      "save": "Lưu",
+      "termRequired": "Hãy nhập từ trước khi lưu.",
+      "termAlreadyExists": "Từ này đã tồn tại.",
+      "confirmEstimatedLevel": "Xác nhận cấp độ này",
+      "addDefinition": "Thêm nghĩa",
+      "removeDefinition": "Xóa nghĩa",
+      "addExample": "Thêm ví dụ",
+      "removeExample": "Xóa ví dụ",
+      "moveUp": "Đưa lên",
+      "moveDown": "Đưa xuống",
+      "definitionIndex": "Nghĩa {index}",
+      "sourceLabel": "Nguồn: {source}",
+      "ownPronunciationSwitch": "Nghĩa này phát âm khác",
+      "firstDefinitionPronunciationError": "Nghĩa đầu tiên dùng phát âm chính của từ. Hãy đưa nghĩa này xuống dưới hoặc tắt mục này trước khi lưu.",
+      "seedExclusionWarning": "Lumen sẽ không tự động thêm nghĩa hoặc ví dụ vào từ này nữa. Thao tác này không thể hoàn tác.",
+      "relationsPlaceholder": "Ngăn cách bằng dấu chấm phẩy",
+      "noFileSelected": "Chưa chọn tệp",
+      "chooseImage": "Chọn ảnh",
+      "chooseAudio": "Chọn âm thanh",
+      "changeAudio": "Đổi âm thanh",
+      "remove": "Gỡ",
+      "sections": {
+        "word": "Từ và phát âm",
+        "definitions": "Nghĩa và ví dụ",
+        "media": "Ảnh và âm thanh",
+        "folders": "Thư mục hệ thống"
+      },
+      "fields": {
+        "term": "Từ vựng",
+        "phoneticUs": "IPA Anh-Mỹ",
+        "phoneticUk": "IPA Anh-Anh",
+        "partOfSpeech": "Loại từ",
+        "meaningEn": "Định nghĩa tiếng Anh",
+        "meaningVi": "Nghĩa tiếng Việt",
+        "synonyms": "Từ đồng nghĩa",
+        "antonyms": "Từ trái nghĩa",
+        "examples": "Ví dụ",
+        "exampleEn": "Câu tiếng Anh",
+        "exampleVi": "Bản dịch tiếng Việt",
+        "image": "Ảnh minh họa",
+        "audioUs": "Âm thanh US",
+        "audioUk": "Âm thanh UK"
+      }
+    }
+  },
+  "Access": {
+    "roles": {
+      "title": "Vai và quyền",
+      "createButton": "Tạo vai mới",
+      "createTitle": "Tạo vai",
+      "createAction": "Tạo vai",
+      "created": "Đã tạo vai.",
+      "saved": "Đã cập nhật vai.",
+      "deleted": "Đã xóa vai.",
+      "saveButton": "Lưu thay đổi",
+      "deleteButton": "Xóa vai",
+      "deleteConfirmTitle": "Xóa vai “{name}”?",
+      "protectedBadge": "Chỉ xem",
+      "memberCount": "{count} nhân sự đang giữ vai này",
+      "nameEn": "Tên tiếng Anh",
+      "nameVi": "Tên tiếng Việt",
+      "descriptionEn": "Mô tả tiếng Anh (tùy chọn)",
+      "descriptionVi": "Mô tả tiếng Việt (tùy chọn)",
+      "narrowScreenNotice": "Cần màn hình rộng hơn để chỉnh sửa vai và quyền.",
+      "narrowUnsavedNotice": "Có {count} vai đang có thay đổi chưa lưu. Mở rộng màn hình để lưu.",
+      "saveConfirmTitle": "Lưu thay đổi cho vai “{name}”?",
+      "saveConfirmImpact": "Thay đổi này ảnh hưởng đến {count} nhân sự.",
+      "addedPermissions": "Quyền thêm ({count})",
+      "removedPermissions": "Quyền bỏ ({count})",
+      "saveConfirmAction": "Lưu vai"
+    },
+    "staff": {
+      "title": "Nhân sự",
+      "assignButton": "Gán vai",
+      "assignTitle": "Gán vai theo email",
+      "assignAction": "Gán vai",
+      "assigned": "Đã gán vai.",
+      "removed": "Đã gỡ vai.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "staff@example.com",
+      "roleLabel": "Vai",
+      "rolePlaceholder": "Chọn vai",
+      "allRoles": "Tất cả vai",
+      "searchPlaceholder": "Tìm theo tên hoặc email...",
+      "noName": "Chưa có tên",
+      "lockedBadge": "Đã khóa",
+      "removeRoleAria": "Gỡ vai {role}",
+      "removeConfirmTitle": "Gỡ vai “{role}” khỏi {person}?",
+      "removeAction": "Gỡ vai",
+      "columns": {
+        "person": "Nhân sự",
+        "roles": "Vai"
+      }
+    },
+    "audit": {
+      "title": "Nhật ký thao tác",
+      "detailTitle": "Chi tiết thao tác",
+      "actionPlaceholder": "Lọc theo mã thao tác...",
+      "actorIdPlaceholder": "UUID người thực hiện",
+      "targetTypePlaceholder": "Loại đối tượng",
+      "fromDate": "Từ ngày",
+      "toDate": "Đến ngày",
+      "viewBatch": "Xem lô",
+      "before": "Trước",
+      "after": "Sau",
+      "columns": {
+        "time": "Thời gian",
+        "actor": "Người thực hiện",
+        "action": "Thao tác",
+        "target": "Đối tượng",
+        "batch": "Lô"
+      }
+    }
+  },
+  "Material": {
+    "title": "Nghe chép",
+    "searchPlaceholder": "Tìm bài nghe chép...",
+    "emptyTitle": "Chưa có bài nghe chép",
+    "emptyDescription": "Các bài nghe chép từ dữ liệu mẫu sẽ hiện tại đây.",
+    "sentenceCount": "{count} câu",
+    "columns": {
+      "title": "Bài học",
+      "level": "Cấp độ",
+      "sentences": "Số câu",
+      "status": "Bản dịch",
+      "updated": "Cập nhật"
+    },
+    "editor": {
+      "readOnlyTranscriptNotice": "Bản chép tiếng Anh và âm thanh chỉ đọc để không làm lệch chấm điểm và mốc thời gian.",
+      "saveBeforeApproveNotice": "Hãy lưu thay đổi trước khi duyệt bài học này.",
+      "audioLabel": "Âm thanh bài học",
+      "titleEn": "Tiêu đề tiếng Anh",
+      "titleVi": "Tiêu đề tiếng Việt",
+      "descriptionEn": "Mô tả tiếng Anh (tùy chọn)",
+      "descriptionVi": "Mô tả tiếng Việt (tùy chọn)",
+      "sentencesHeading": "Bản dịch từng câu",
+      "transcriptColumn": "Bản chép tiếng Anh (chỉ đọc)",
+      "translationColumn": "Bản dịch tiếng Việt",
+      "sentenceTranslationAria": "Bản dịch tiếng Việt cho câu {index}",
+      "approveLesson": "Duyệt bài học",
+      "approved": "Đã duyệt bài học.",
+      "saved": "Đã lưu bài học.",
+      "unsavedChanges": "Có thay đổi chưa lưu",
+      "unsavedLeaveConfirm": "Bạn có thay đổi chưa lưu. Rời khỏi trang mà không lưu?",
+      "discard": "Bỏ thay đổi",
+      "save": "Lưu"
+    }
+  }
+}

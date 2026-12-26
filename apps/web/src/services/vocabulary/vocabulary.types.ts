@@ -1,4 +1,4 @@
-import type { I18nString } from '@/shared/types';
+import type { I18nString } from '@lumen/utils';
 import type { Paging } from '@lumen/shared-api';
 
 export enum WordRelationType {
@@ -22,10 +22,18 @@ export interface VocabularyExample {
   sentence: I18nString;
 }
 
+export interface DefinitionPronunciation {
+  phoneticUs: string | null;
+  phoneticUk: string | null;
+  audioUsUrl: string | null;
+  audioUkUrl: string | null;
+}
+
 export interface VocabularyDefinition {
   id: string;
   partOfSpeech: string;
   definition: I18nString;
+  pronunciation: DefinitionPronunciation | null;
   examples: VocabularyExample[];
   relations?: WordRelation[];
 }
@@ -85,6 +93,11 @@ export type FolderWordsPage = Paging<VocabularyWord>;
 export interface CreateFolderPayload {
   name: string;
   description?: string;
+}
+
+export interface UpdateFolderPayload {
+  name?: string;
+  description?: string | null;
 }
 
 export interface CreateFlashcardPayload {

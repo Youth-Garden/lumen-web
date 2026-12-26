@@ -2,6 +2,8 @@ import { AxiosRequestConfig } from 'axios';
 
 export interface RequestConfig<T = any> extends AxiosRequestConfig {
   disabledToast?: boolean;
+  /** Error codes that the caller shows itself, so `onError` is not called. */
+  callerHandledCodes?: string[];
   mapperKey?: string;
   mapper?: ResponseMapper<T>;
   pathParams?: Record<string, string | number>;
@@ -44,11 +46,22 @@ export enum HttpMethod {
 export class ApiError extends Error {
   public response: { data: any };
   public isHandled: boolean;
+  public status?: number;
+  /** Path that was called, without host, parameters or query. */
+  public endpoint?: string;
 
-  constructor(message: string, data: any, isHandled: boolean = false) {
+  constructor(
+    message: string,
+    data: any,
+    isHandled: boolean = false,
+    status?: number,
+    endpoint?: string,
+  ) {
     super(message);
     this.name = 'ApiError';
     this.response = { data };
     this.isHandled = isHandled;
+    this.status = status;
+    this.endpoint = endpoint;
   }
 }

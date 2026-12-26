@@ -29,3 +29,5 @@ export enum RouteEnum {
 export const PUBLIC_ROUTES = [RouteEnum.WELCOME, RouteEnum.LOGIN] as const;
 
 export const NATIVE_LANGUAGE_STORAGE_KEY = 'lumen_native_language';
+
+export const CALLBACK_URL_PARAM = 'callbackUrl';

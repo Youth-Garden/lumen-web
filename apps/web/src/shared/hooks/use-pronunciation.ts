@@ -9,11 +9,13 @@ export interface PronunciationOptions {
   audioUsUrl?: string;
   audioUkUrl?: string;
   accent?: PronunciationAccent;
+  allowSpeechFallback?: boolean;
 }
 
 export function usePronunciation() {
   const [playingAccent, setPlayingAccent] =
     useState<PronunciationAccent | null>(null);
+  const [failedAudioUrl, setFailedAudioUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const lastPlayTimeRef = useRef<number>(0);
   const lastKeyRef = useRef<string>('');
@@ -21,8 +23,11 @@ export function usePronunciation() {
   useEffect(() => {
     return () => {
       if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.src = '';
+        const audio = audioRef.current;
+        // Clearing `src` fires `error`; drop the ref first so it is ignored.
+        audioRef.current = null;
+        audio.pause();
+        audio.src = '';
       }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
@@ -73,7 +78,7 @@ export function usePronunciation() {
   const stopPronunciation = useCallback(() => {
     if (audioRef.current) {
       audioRef.current.pause();
-      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -84,6 +89,7 @@ export function usePronunciation() {
   const playPronunciation = useCallback(
     (options: PronunciationOptions) => {
       const selectedAccent = options.accent || PronunciationAccent.US;
+      const allowSpeechFallback = options.allowSpeechFallback !== false;
       const remoteAudioUrl =
         selectedAccent === PronunciationAccent.UK
           ? options.audioUkUrl
@@ -102,9 +108,12 @@ export function usePronunciation() {
       lastKeyRef.current = currentKey;
 
       stopPronunciation();
+      setFailedAudioUrl(null);
 
       if (!remoteAudioUrl) {
-        speakWithSynthesis(options.term, selectedAccent);
+        if (allowSpeechFallback) {
+          speakWithSynthesis(options.term, selectedAccent);
+        }
         return;
       }
 
@@ -115,23 +124,29 @@ export function usePronunciation() {
       audio.preload = 'auto';
       audio.src = remoteAudioUrl;
 
-      audio.onended = () => {
+      // One failure is reported by both `onerror` and `play()`, possibly after
+      // the audio was stopped; only the first report for the current audio counts.
+      const handleFailure = () => {
+        if (audioRef.current !== audio) return;
+        audioRef.current = null;
         setPlayingAccent(null);
+        if (allowSpeechFallback) {
+          speakWithSynthesis(options.term, selectedAccent);
+        } else {
+          setFailedAudioUrl(remoteAudioUrl);
+        }
       };
 
-      audio.onerror = () => {
-        setPlayingAccent(null);
-        speakWithSynthesis(options.term, selectedAccent);
+      audio.onended = () => {
+        if (audioRef.current === audio) setPlayingAccent(null);
       };
+      audio.onerror = handleFailure;
 
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch((err: unknown) => {
           const errorName = (err as Error)?.name;
-          if (errorName === 'AbortError') {
-            return;
-          }
-          speakWithSynthesis(options.term, selectedAccent);
+          if (errorName !== 'AbortError') handleFailure();
         });
       }
     },
@@ -143,5 +158,6 @@ export function usePronunciation() {
     stopPronunciation,
     isPlaying: Boolean(playingAccent),
     playingAccent,
+    failedAudioUrl,
   };
 }

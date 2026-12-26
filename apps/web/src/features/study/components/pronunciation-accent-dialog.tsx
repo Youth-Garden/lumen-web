@@ -53,7 +53,9 @@ export function PronunciationAccentDialog({ isOpen, onDismiss }: PortalProps) {
               >
                 <span
                   className={`text-sm ${
-                    isSelected ? 'text-primary' : 'text-foreground font-medium'
+                    isSelected
+                      ? 'text-primary-strong'
+                      : 'text-foreground font-medium'
                   }`}
                 >
                   {item.label}

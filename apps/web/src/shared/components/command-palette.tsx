@@ -6,6 +6,7 @@ import {
   useVocabularyFolders,
   useVocabularyWords,
 } from '@/features/vocabulary/hooks/use-vocabulary';
+import { buildTopicDetailUrl } from '@/features/vocabulary/utils/topic-url.utils';
 import {
   vocabularyService,
   type FolderTopic,
@@ -14,8 +15,8 @@ import {
 import { HighlightText } from '@/shared/components/highlight-text';
 import { RouteEnum } from '@/shared/constants';
 import { useLocale } from '@/shared/hooks';
-import { Locale } from '@/shared/types';
-import { i18nText, includesI18n } from '@/shared/utils';
+import { Locale, i18nText, includesI18n } from '@lumen/utils';
+
 import { useAuthStore } from '@/store/auth.store';
 import { useDebounce } from '@lumen/hooks';
 import { formatUrl } from '@lumen/shared-api';
@@ -241,17 +242,16 @@ export function CommandPalette({ isOpen, onDismiss }: PortalProps) {
               const topicParamEn =
                 i18nText(item.name || item.topic, Locale.EN) || topicTitle;
 
+              const topicIdentifier = item.id || topicParamEn;
+
               return (
                 <CommandItem
                   key={`${item.folderId ?? 'topic'}-${item.id || idx}`}
                   onSelect={() =>
                     runCommand(() => {
-                      if (item.folderId) {
+                      if (item.folderId && topicIdentifier) {
                         router.push(
-                          formatUrl(RouteEnum.FOLDER_TOPIC_DETAIL, {
-                            id: item.folderId,
-                            topic: encodeURIComponent(topicParamEn),
-                          }),
+                          buildTopicDetailUrl(item.folderId, topicIdentifier),
                         );
                       }
                     })

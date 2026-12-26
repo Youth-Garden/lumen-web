@@ -37,7 +37,7 @@ export function ErrorView({
 
   const displayTitle = title || t('title');
   const displaySubtitle = subtitle || t('subtitle');
-  const displayGoBack = goBackLabel || t('goBack');
+  const displayGoBack = goBackLabel || t(onReset ? 'tryAgain' : 'goBack');
   const displayBackHome = backHomeLabel || t('backHome');
 
   const handleGoBack = () => {
@@ -85,7 +85,7 @@ export function ErrorView({
         {/* Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-2 w-full sm:w-auto">
           <Button variant="outline" size="lg" onClick={handleGoBack}>
-            <Icons name="arrow-left" />
+            <Icons name={onReset ? 'refresh-cw' : 'arrow-left'} />
             <span>{displayGoBack}</span>
           </Button>
           <Button variant="default" size="lg" onClick={handleBackHome}>

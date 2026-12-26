@@ -8,6 +8,7 @@ import {
   Folder,
   FolderTopic,
   FolderWordsPage,
+  UpdateFolderPayload,
   VocabularyOverview,
   VocabularyWord,
 } from './vocabulary.types';
@@ -80,10 +81,19 @@ export class VocabularyService extends CoreService {
   createFolder(
     payload: CreateFolderPayload,
   ): Promise<BaseResponse<{ id: string }>> {
-    return this._post<{ id: string }>(
-      ApiEndpointEnum.VOCABULARY_FOLDERS,
-      payload,
-    );
+    return this._post<{ id: string }>(ApiEndpointEnum.VOCABULARY_FOLDERS, {
+      name: payload.name,
+      description: payload.description?.trim() || null,
+    });
+  }
+
+  updateFolder(
+    id: string,
+    payload: UpdateFolderPayload,
+  ): Promise<BaseResponse<void>> {
+    return this._put<void>(ApiEndpointEnum.VOCABULARY_FOLDER_DETAIL, payload, {
+      pathParams: { id },
+    });
   }
 
   deleteFolder(id: string): Promise<BaseResponse<void>> {
@@ -102,6 +112,14 @@ export class VocabularyService extends CoreService {
     return this._post<{ id: string }>(
       ApiEndpointEnum.VOCABULARY_FLASHCARDS,
       payload,
+    );
+  }
+
+  deleteFlashcard(id: string): Promise<BaseResponse<void>> {
+    return this._delete<void>(
+      ApiEndpointEnum.VOCABULARY_FLASHCARD_DETAIL,
+      undefined,
+      { pathParams: { id } },
     );
   }
 

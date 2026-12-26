@@ -1,0 +1,441 @@
+{
+  "Shell": {
+    "admin": "Admin",
+    "navigation": "Admin navigation",
+    "openMenu": "Open menu",
+    "skipToContent": "Skip to content",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Toggle theme",
+    "loading": "Loading",
+    "noAdminAccess": "This account has no access to the admin app",
+    "signOut": "Sign out"
+  },
+  "Nav": {
+    "groups": {
+      "content": "Content",
+      "users": "Users",
+      "access": "Access",
+      "marketing": "Marketing"
+    },
+    "items": {
+      "overview": "Overview",
+      "vocabulary": "Vocabulary",
+      "review": "Review",
+      "reports": "Word reports",
+      "folders": "Folders and topics",
+      "media": "Images and audio",
+      "dictation": "Dictation",
+      "learners": "Learners",
+      "roles": "Roles and permissions",
+      "staff": "Staff",
+      "audit": "Audit log",
+      "campaigns": "Campaigns",
+      "banners": "Banners",
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "backToLearning": "Back to learning",
+    "signOut": "Sign out"
+  },
+  "Auth": {
+    "login": {
+      "title": "Log in",
+      "subtitle": "Enter your email to receive a verification code",
+      "email": "Email",
+      "otp": "Verification code",
+      "otpSent": "Verification code sent",
+      "otpSentTo": "We sent a 6-digit code to",
+      "sendCode": "Continue with email",
+      "verify": "Verify & log in",
+      "resend": "Resend code",
+      "resendIn": "Resend code in {seconds}s",
+      "backToEmail": "Use a different email",
+      "orContinueWith": "Or continue with"
+    },
+    "validation": {
+      "invalidEmail": "Invalid email",
+      "otpLength": "OTP must be 6 digits",
+      "otpDigits": "OTP must contain only numbers"
+    }
+  },
+  "Error": {
+    "loadFailedTitle": "Couldn't load this content",
+    "loadFailedDescription": "Check your connection, then try again.",
+    "tryAgain": "Try again",
+    "accountLocked": "This account is locked.",
+    "emailSendFailed": "Could not send the sign-in code. Try again.",
+    "wrongSignInCode": "The code is wrong or has expired.",
+    "googleSignInRefused": "Could not sign in with Google. Try again or sign in by email.",
+    "sessionExpired": "Your session has expired, please sign in again.",
+    "networkError": "Unable to connect to the server. Please check your network connection.",
+    "validationFailed": "Validation failed. Please check your input.",
+    "forbidden": "Access denied.",
+    "notFound": "Requested resource not found.",
+    "tooManyRequests": "Too many requests. Wait a moment and try again.",
+    "unknown": "An unexpected error occurred. Please try again later."
+  },
+  "NotFound": {
+    "title": "Page Not Found",
+    "subtitle": "The page you are looking for doesn't exist or has been moved.",
+    "backHome": "Back to admin"
+  },
+  "NoAccess": {
+    "title": "You do not have access to this page",
+    "description": "You need the “{permission}” permission. Ask an administrator to grant it.",
+    "backToAdmin": "Back to admin"
+  },
+  "Permissions": {
+    "areas": {
+      "vocabulary": "Vocabulary",
+      "folder": "Folders",
+      "topic": "Topics",
+      "material": "Dictation",
+      "media": "Media library",
+      "banner": "Banners",
+      "campaign": "Campaigns",
+      "notification": "Notifications",
+      "analytics": "Analytics",
+      "user": "Learners",
+      "role": "Roles",
+      "setting": "Settings",
+      "audit": "Audit log"
+    },
+    "actions": {
+      "read": "View",
+      "create": "Create",
+      "update": "Edit",
+      "delete": "Delete",
+      "review": "Approve",
+      "import": "Import",
+      "export": "Export",
+      "upload": "Upload",
+      "read-contact": "See email and phone",
+      "read-progress": "See progress",
+      "lock": "Lock account",
+      "revoke-sessions": "Sign out everywhere",
+      "publish": "Publish",
+      "send": "Send",
+      "assign": "Assign roles"
+    }
+  },
+  "Table": {
+    "searchPlaceholder": "Search...",
+    "clearSearch": "Clear search",
+    "filters": "Filters",
+    "filtersActiveCount": "Filters ({count} active)",
+    "clearFilters": "Clear filters",
+    "selectAllOnPage": "Select all on this page",
+    "selectRow": "Select row",
+    "selectedCount": "{count} selected",
+    "selectedCrossPage": "{total} selected, {onPage} on this page",
+    "selectedAllMatching": "All {total} matching selected",
+    "selectAllMatching": "Select all {total} matching",
+    "clearSelection": "Clear selection",
+    "selectionLimitReached": "You can select at most {max} rows at a time.",
+    "deleteLimitNotice": "Delete at most {max} at a time.",
+    "bulkActions": "Bulk actions",
+    "emptyTitle": "Nothing here yet",
+    "emptyDescription": "Items you create will appear here.",
+    "noResultsTitle": "No matching results",
+    "noResultsDescription": "Try adjusting or clearing your active filters.",
+    "errorTitle": "Could not load the list",
+    "readOnlyNotice": "You have read-only access to this screen.",
+    "rowsPerPage": "Rows per page",
+    "rangeSummary": "{from}–{to} of {total}",
+    "paginationNav": "Table pagination",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "goToPage": "Go to page {page}",
+    "bulkChanged": "Changed {changed} items.",
+    "bulkChangedWithUnchanged": "Changed {changed} items. {unchanged} were already up to date.",
+    "bulkSelectionChanged": "The list changed while you were choosing. Check it and select again.",
+    "bulkSelectionTooLarge": "At most {max} items at a time. Add a filter to narrow the list.",
+    "bulkFailed": "Nothing was changed."
+  },
+  "Dialogs": {
+    "confirmTypePrompt": "Type \"{expected}\" to confirm",
+    "impactLoading": "Checking impact...",
+    "impactLoadError": "Could not check the impact. Try again before deleting.",
+    "impactChanged": "The numbers changed. Check them again.",
+    "conflictTitle": "Someone else changed this while you were editing",
+    "conflictDescription": "Your typed changes are still in the form. Load the latest version to see what changed, or close this dialog to keep reviewing your text.",
+    "conflictConfirmWarning": "Loading the latest version will discard your unsaved edits.",
+    "loadLatest": "Load the latest version",
+    "confirmLoadLatest": "Discard my edits and load latest",
+    "copyMyText": "Copy my text",
+    "copied": "Copied"
+  },
+  "Media": {
+    "title": "Images and audio",
+    "searchPlaceholder": "Search by file name...",
+    "emptyTitle": "No files yet",
+    "emptyDescription": "Upload images or audio files to use across Lumen.",
+    "tabs": {
+      "images": "Images",
+      "audio": "Audio"
+    },
+    "filters": {
+      "usageLabel": "Usage",
+      "allUsage": "All files",
+      "used": "In use",
+      "unused": "Unused",
+      "sortLabel": "Sort by",
+      "sortNewest": "Newest first",
+      "sortOldest": "Oldest first",
+      "sortLargest": "Largest first",
+      "sortSmallest": "Smallest first"
+    },
+    "columns": {
+      "fileName": "File name",
+      "size": "Size",
+      "status": "Status"
+    },
+    "audio": {
+      "play": "Play audio",
+      "pause": "Pause audio"
+    },
+    "presets": {
+      "WORD_IMAGE": "Word image",
+      "TOPIC_IMAGE": "Topic image",
+      "FOLDER_COVER": "Folder cover",
+      "BANNER_IMAGE": "Banner image",
+      "WORD_AUDIO": "Word audio"
+    },
+    "upload": {
+      "purposeLabel": "What are these files for?",
+      "purposePlaceholder": "Choose a purpose",
+      "purposeRequired": "Choose what the files are for before uploading.",
+      "dropPrompt": "Drop files here or click to choose",
+      "dropHint": "PNG, JPEG, WebP up to 5 MB · MP3 up to 1 MB",
+      "done": "Uploaded",
+      "retry": "Retry"
+    },
+    "detail": {
+      "title": "File details",
+      "preset": "Purpose",
+      "size": "Size",
+      "dimensions": "Dimensions",
+      "mimeType": "Type",
+      "usagesTitle": "Where it is used",
+      "noUsages": "This file is not used anywhere yet.",
+      "deleteButton": "Delete file",
+      "deleteConfirmTitle": "Delete this file?",
+      "deleteConfirmDescription": "“{fileName}” will be removed permanently."
+    },
+    "picker": {
+      "titleImage": "Choose an image",
+      "titleAudio": "Choose an audio file",
+      "select": "Choose"
+    },
+    "errors": {
+      "invalidFile": "Unsupported or invalid file.",
+      "tooLarge": "File is too large for this purpose.",
+      "inUse": "This file is still in use and cannot be deleted.",
+      "uploadFailed": "Upload failed. Try again."
+    }
+  },
+  "Vocabulary": {
+    "title": "Vocabulary",
+    "addWord": "Add word",
+    "searchPlaceholder": "Search word or Vietnamese meaning...",
+    "emptyTitle": "The word bank is empty",
+    "emptyDescription": "Add a word to start building the vocabulary library.",
+    "estimatedLevelHint": "Estimated level",
+    "missingNone": "None",
+    "deleteImpactDescription": "{learners} learners are studying this word. Their progress on it is lost for good. It is also in {folders} folders.",
+    "columns": {
+      "word": "Word",
+      "meaning": "Meaning",
+      "level": "Level",
+      "status": "Translation",
+      "missing": "Missing",
+      "updated": "Updated"
+    },
+    "filters": {
+      "allLevels": "All levels",
+      "noLevel": "No level",
+      "allStatuses": "All statuses",
+      "allMissing": "Missing anything"
+    },
+    "status": {
+      "AI_UNREVIEWED": "AI, to review",
+      "HUMAN_REVIEWED": "Reviewed",
+      "SOURCED": "Sourced",
+      "AI_REJECTED": "Rejected",
+      "UNKNOWN": "Origin unknown"
+    },
+    "missingParts": {
+      "IPA": "IPA",
+      "AUDIO": "Audio",
+      "IMAGE": "Image",
+      "DEFINITION": "Definition",
+      "EXAMPLE": "Example",
+      "CEFR": "CEFR"
+    },
+    "bulk": {
+      "changeLevel": "Change level",
+      "changeLevelTitle": "Change CEFR level",
+      "applyLevel": "Apply level",
+      "delete": "Delete",
+      "deleteConfirmTitle": "Delete {count} words?",
+      "deleteConfirmAction": "Delete {count} words"
+    },
+    "editor": {
+      "newTitle": "Add word",
+      "editTitle": "Edit word",
+      "deleteWord": "Delete word",
+      "deleteConfirmTitle": "Delete “{term}”?",
+      "saved": "Word saved.",
+      "deleted": "Word deleted.",
+      "unsavedChanges": "Unsaved changes",
+      "unsavedLeaveConfirm": "You have unsaved changes. Leave without saving?",
+      "discard": "Discard",
+      "save": "Save",
+      "termRequired": "Enter a word before saving.",
+      "termAlreadyExists": "This word already exists.",
+      "confirmEstimatedLevel": "Confirm this level",
+      "addDefinition": "Add meaning",
+      "removeDefinition": "Remove meaning",
+      "addExample": "Add example",
+      "removeExample": "Remove example",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "definitionIndex": "Meaning {index}",
+      "sourceLabel": "Source: {source}",
+      "ownPronunciationSwitch": "This meaning sounds different",
+      "firstDefinitionPronunciationError": "The first meaning uses the word's own pronunciation. Move it down or turn this off before saving.",
+      "seedExclusionWarning": "Lumen will no longer add meanings or examples to this word automatically. This cannot be undone.",
+      "relationsPlaceholder": "Separate with semicolons",
+      "noFileSelected": "No file selected",
+      "chooseImage": "Choose image",
+      "chooseAudio": "Choose audio",
+      "changeAudio": "Change audio",
+      "remove": "Remove",
+      "sections": {
+        "word": "Word and pronunciation",
+        "definitions": "Meanings and examples",
+        "media": "Image and audio",
+        "folders": "System folders"
+      },
+      "fields": {
+        "term": "Word",
+        "phoneticUs": "US IPA",
+        "phoneticUk": "UK IPA",
+        "partOfSpeech": "Part of speech",
+        "meaningEn": "English definition",
+        "meaningVi": "Vietnamese meaning",
+        "synonyms": "Synonyms",
+        "antonyms": "Antonyms",
+        "examples": "Examples",
+        "exampleEn": "English sentence",
+        "exampleVi": "Vietnamese translation",
+        "image": "Image",
+        "audioUs": "US audio",
+        "audioUk": "UK audio"
+      }
+    }
+  },
+  "Access": {
+    "roles": {
+      "title": "Roles and permissions",
+      "createButton": "New role",
+      "createTitle": "Create role",
+      "createAction": "Create role",
+      "created": "Role created.",
+      "saved": "Role updated.",
+      "deleted": "Role deleted.",
+      "saveButton": "Save changes",
+      "deleteButton": "Delete role",
+      "deleteConfirmTitle": "Delete role “{name}”?",
+      "protectedBadge": "Read-only",
+      "memberCount": "{count} staff assigned",
+      "nameEn": "English name",
+      "nameVi": "Vietnamese name",
+      "descriptionEn": "English description (optional)",
+      "descriptionVi": "Vietnamese description (optional)",
+      "narrowScreenNotice": "Editing roles requires a wider screen.",
+      "narrowUnsavedNotice": "{count} role(s) have unsaved changes. Widen the screen to save them.",
+      "saveConfirmTitle": "Save changes to “{name}”?",
+      "saveConfirmImpact": "This change affects {count} staff member(s).",
+      "addedPermissions": "Added ({count})",
+      "removedPermissions": "Removed ({count})",
+      "saveConfirmAction": "Save role"
+    },
+    "staff": {
+      "title": "Staff",
+      "assignButton": "Assign role",
+      "assignTitle": "Assign role by email",
+      "assignAction": "Assign role",
+      "assigned": "Role assigned.",
+      "removed": "Role removed.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "staff@example.com",
+      "roleLabel": "Role",
+      "rolePlaceholder": "Choose a role",
+      "allRoles": "All roles",
+      "searchPlaceholder": "Search by name or email...",
+      "noName": "No name",
+      "lockedBadge": "Locked",
+      "removeRoleAria": "Remove {role}",
+      "removeConfirmTitle": "Remove “{role}” from {person}?",
+      "removeAction": "Remove role",
+      "columns": {
+        "person": "Person",
+        "roles": "Roles"
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "detailTitle": "Audit entry",
+      "actionPlaceholder": "Filter by exact action...",
+      "actorIdPlaceholder": "Actor UUID",
+      "targetTypePlaceholder": "Target type",
+      "fromDate": "From date",
+      "toDate": "To date",
+      "viewBatch": "View batch",
+      "before": "Before",
+      "after": "After",
+      "columns": {
+        "time": "Time",
+        "actor": "Actor",
+        "action": "Action",
+        "target": "Target",
+        "batch": "Batch"
+      }
+    }
+  },
+  "Material": {
+    "title": "Dictation",
+    "searchPlaceholder": "Search lessons...",
+    "emptyTitle": "No dictation lessons",
+    "emptyDescription": "Dictation lessons loaded from seed data will appear here.",
+    "sentenceCount": "{count} sentences",
+    "columns": {
+      "title": "Lesson",
+      "level": "Level",
+      "sentences": "Sentences",
+      "status": "Translation",
+      "updated": "Updated"
+    },
+    "editor": {
+      "readOnlyTranscriptNotice": "English transcripts and audio are read-only so scoring and timings stay accurate.",
+      "saveBeforeApproveNotice": "Save your edits before approving this lesson.",
+      "audioLabel": "Lesson audio",
+      "titleEn": "English title",
+      "titleVi": "Vietnamese title",
+      "descriptionEn": "English description (optional)",
+      "descriptionVi": "Vietnamese description (optional)",
+      "sentencesHeading": "Sentence translations",
+      "transcriptColumn": "English transcript (read-only)",
+      "translationColumn": "Vietnamese translation",
+      "sentenceTranslationAria": "Vietnamese translation for sentence {index}",
+      "approveLesson": "Approve lesson",
+      "approved": "Lesson approved.",
+      "saved": "Lesson saved.",
+      "unsavedChanges": "Unsaved changes",
+      "unsavedLeaveConfirm": "You have unsaved changes. Leave without saving?",
+      "discard": "Discard",
+      "save": "Save"
+    }
+  }
+}

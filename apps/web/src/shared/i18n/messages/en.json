@@ -29,6 +29,8 @@
     "title": "Something went wrong",
     "subtitle": "We apologize for the inconvenience. An unexpected error has occurred.",
     "tryAgain": "Try again",
+    "loadFailedTitle": "Couldn't load this content",
+    "loadFailedDescription": "Check your connection, then try again.",
     "goBack": "Go Back",
     "backHome": "Go to Home",
     "sessionExpired": "Your session has expired, please sign in again.",
@@ -37,7 +39,20 @@
     "forbidden": "Access denied.",
     "notFound": "Requested resource not found.",
     "validationFailed": "Validation failed. Please check your input.",
-    "unknown": "An unexpected error occurred. Please try again later."
+    "unknown": "An unexpected error occurred. Please try again later.",
+    "emailSendFailed": "Could not send the sign-in code. Try again.",
+    "wrongSignInCode": "The code is wrong or has expired.",
+    "googleSignInRefused": "Could not sign in with Google. Try again or sign in by email.",
+    "tooManyRequests": "Too many requests. Wait a moment and try again.",
+    "wordNotFound": "This word could not be found.",
+    "wordAlreadyExists": "This word already exists.",
+    "wordAlreadyInFolder": "This word is already in the folder.",
+    "folderNotFound": "This folder could not be found.",
+    "notFolderOwner": "You cannot change this folder.",
+    "reviewNotUndoable": "Only the latest review of a word can be undone, within 24 hours.",
+    "insufficientPoints": "You do not have enough XP for a streak freeze.",
+    "streakFreezeLimitReached": "You already have the maximum number of streak freezes.",
+    "lessonNotFound": "This lesson could not be found."
   },
   "NotFound": {
     "title": "Page Not Found",
@@ -217,7 +232,6 @@
       "nextMilestoneLabel": "Target: {days} days",
       "daysRemainingToMilestone": "{days} days to go",
       "daySingular": "day",
-      "days": "days",
       "streakProtection": "Streak Protection",
       "freezeShieldSingle": "shield",
       "freezeShieldPlural": "shields",
@@ -240,9 +254,6 @@
       "allCaughtUp": "You've reviewed all due cards for today!",
       "masteredWordsRate": "Deep Retention Rate",
       "noWordsLearnedYet": "No vocabulary learned yet",
-      "reminderTitle": "Study Reminders",
-      "reminderDescDue": "You have {count} due flashcards waiting for review today.",
-      "reminderDescAllDone": "Great job! You have completed all due cards for today.",
       "startReviewNow": "Start Review Now",
       "exploreNewWords": "Explore New Words",
       "recentFoldersTitle": "Active Study Decks",
@@ -251,15 +262,8 @@
       "createFolderPrompt": "Create New Deck",
       "masteredStatus": "mastered",
       "estimatedStudyTime": "Estimated ~{minutes} mins to complete",
-      "goalConsistencyTitle": "Study Goal Consistency",
       "goalConsistencyDesc": "Daily study goal completion rate over the last 7 days.",
-      "readinessTitle": "Flashcard Retention Health",
       "readinessDesc": "Distribution of flashcards across spaced repetition cycles.",
-      "noWordsYet": "No cards yet",
-      "dueReviewCards": "Due for Review",
-      "inLearningWords": "In Learning",
-      "masteredWords": "Mastered",
-      "total": "Total",
       "focusWeakWords": "Words to Strengthen",
       "focusWeakWordsDesc": "Words with the highest error rates prioritized for practice.",
       "learnedWords": "learned words",
@@ -301,7 +305,6 @@
         "title": "Recent Sales",
         "description": "You made 265 sales this month."
       },
-      "dailyGoal": "Daily Goal",
       "learningProgress": "Your learning progress for today",
       "setDailyGoal": "Set Daily Study Goal",
       "setDailyGoalDesc": "Consistent daily study time optimizes the FSRS spaced repetition algorithm.",
@@ -324,15 +327,11 @@
       "customMinutesPlaceholder": "Enter minutes (5 - 180)...",
       "todayLearned": "Studied",
       "goalTarget": "Target",
-      "remaining": "Left",
       "goalReached": "Goal Reached! 🏆",
       "keepItUp": "Keep it up! 🔥",
-      "goalReachedDesc": "You've hit your daily study goal. Great job!",
       "minutesLeft": "{minutes} minutes left to reach your goal.",
       "streak": "Streak",
-      "days": "days",
       "dueToday": "Due Today",
-      "cards": "cards",
       "reviewCards": "Review",
       "flashcardMode": "Flashcard Mode",
       "studyTrends": "Study Trends",
@@ -368,7 +367,8 @@
       "profile": "Profile",
       "logout": "Log Out",
       "expandSidebar": "Expand sidebar",
-      "collapseSidebar": "Collapse sidebar"
+      "collapseSidebar": "Collapse sidebar",
+      "navigation": "Navigation"
     },
     "Header": {
       "search": "Search...",
@@ -376,7 +376,8 @@
       "searchTooltip": "Search (Ctrl + K)",
       "profile": "Profile",
       "logout": "Log out",
-      "language": "Language"
+      "language": "Language",
+      "openMenu": "Open menu"
     }
   },
   "Gamification": {
@@ -415,7 +416,8 @@
       "resend": "Resend code",
       "resendIn": "Resend code in {seconds}s",
       "backToEmail": "Use a different email",
-      "orContinueWith": "Or continue with"
+      "orContinueWith": "Or continue with",
+      "accountLocked": "This account is locked."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -447,23 +449,11 @@
     "Study": {
       "title": "Study Session",
       "description": "Review your flashcards and test your memory.",
-      "loading": "Loading flashcards...",
-      "allCaughtUp": "You're all caught up!",
-      "allCaughtUpDescription": "You have reviewed all due flashcards for today. Great job!",
-      "backToWords": "Back to Vocabulary Bank",
       "shortcutsTitle": "Keyboard Shortcuts",
-      "shortcutFlip": "Flip card",
-      "shortcutAudio": "Replay Audio",
-      "shortcutAgain": "Grade: Again",
-      "shortcutHard": "Grade: Hard",
-      "shortcutGood": "Grade: Good",
-      "shortcutEasy": "Grade: Easy",
-      "backToFolders": "Back to Folders",
       "gradeAgain": "Again",
       "gradeHard": "Hard",
       "gradeGood": "Good",
       "gradeEasy": "Easy",
-      "failedLoadWord": "Failed to load word details.",
       "pressKey": "Press {key}",
       "settingsTitle": "Study Settings",
       "settingsDescription": "Customize your flashcard study session.",
@@ -478,7 +468,6 @@
       "done": "Done",
       "review": "Review",
       "gotIt": "Got it",
-      "tapToFlip": "Tap or press Space to flip",
       "completedTitle": "Session Completed!",
       "completedDescription": "All {count} cards in this session have been mastered.",
       "congratsSession": "Session Completed!",
@@ -488,7 +477,7 @@
       "masteredLabel": "Mastered",
       "reviewNeeded": "Needs Review",
       "needReviewWords": "Words requiring review",
-      "missedCount": "{count} missed",
+      "missedCount": "Missed {count} times",
       "finish": "Finish",
       "studyAgain": "Study Again",
       "backToFolder": "Back to Folder",
@@ -537,19 +526,16 @@
       "saveAndExit": "Save & Exit",
       "continueStudying": "Continue Studying",
       "allWordsLearnedInFolder": "You have learned all new words in this folder! Starting Practice mode.",
-      "allWordsLearnedInTopic": "You have learned all new words in this topic! Starting Practice mode.",
       "dontKnow": "Don't know",
-
       "pressEnter": "Press Enter",
       "completedLessonTitle": "Lesson Completed!",
       "completedLessonSubtitle": "You successfully completed {mastered}/{total} target words in this session.",
       "masteredWordsCard": "Mastered words",
       "wordsToReviewCard": "Needs attention",
       "missedWordsToReview": "Incorrect words needing more practice:",
-      "missedCount": "Missed {count} times",
-      "finish": "Finish",
       "listenUsHint": "Listen to US pronunciation (Key U)",
       "listenUkHint": "Listen to UK pronunciation (Key K)",
+      "audioLoadFailed": "Audio could not load",
       "flip": "Flip",
       "pressSpace": "Press Space",
       "saveProgressSuccess": "Lesson progress saved! You can resume anytime.",
@@ -572,10 +558,7 @@
       "typePlaceholder": "Type the English word...",
       "audioListenHint": "Click to listen again",
       "audioListenHintShortcut": "Click to listen again - Press Ctrl",
-      "audioReplayShortcut": "Press Ctrl to replay",
-      "error": "An error occurred while loading flashcards.",
-      "retry": "Try Again",
-      "cards": "cards"
+      "audioReplayShortcut": "Press Ctrl to replay"
     },
     "List": {
       "title": "Vocabulary Bank",
@@ -599,8 +582,21 @@
       "description": "Organize your learning with folders and flashcards.",
       "createFolder": "Create Folder",
       "createFolderDescription": "Create a new folder to organize your flashcards.",
-      "createSuccess": "Folder created successfully.",
-      "createError": "Failed to create folder.",
+      "createSuccess": "Folder created successfully",
+      "createError": "Failed to create folder",
+      "editFolder": "Edit Folder",
+      "updateSuccess": "Folder saved.",
+      "addWords": "Add words",
+      "removeWord": "Remove from folder",
+      "removeWordDesc": "\"{term}\" will leave this folder. The word stays in the Lumen library.",
+      "removeWordConfirm": "Remove",
+      "removeWordSuccess": "Removed \"{term}\" from the folder.",
+      "validation": {
+        "nameRequired": "Enter a folder name.",
+        "nameTooLong": "The name can have at most {max} characters.",
+        "descriptionTooLong": "The description can have at most {max} characters.",
+        "rejected": "This value was not accepted. Check it and try again."
+      },
       "deleteFolder": "Delete Folder",
       "folderActions": "Folder options",
       "confirmDeleteFolderTitle": "Delete Folder",
@@ -631,15 +627,15 @@
       "wordsCount": "{count} words",
       "needsReview": "{count} to review",
       "allMastered": "All cards mastered",
-      "allWordsLearnedInFolder": "You have learned all new words in this folder! Starting Practice mode.",
-      "allWordsLearnedInTopic": "You have learned all new words in this topic! Starting Practice mode.",
+      "allWordsLearnedInFolder": "You have learned every word in this folder, and none are due for review yet.",
+      "allWordsLearnedInTopic": "You have learned every word in this topic, and none are due for review yet.",
       "noLearnedWordsToPractice": "No learned words in this folder yet. Let's learn new words first!",
       "noActiveFolder": "No folder selected",
-
       "selectFolderToStudy": "Select a folder to start learning",
       "synonyms": "Synonyms",
       "antonyms": "Antonyms",
       "relatedWords": "Related Words",
+      "audioLoadFailed": "Audio could not load",
       "backToPreviousWord": "Back",
       "frequentlyMissedTitle": "Frequently Missed Words",
       "frequentlyMissedSubtitle": "Review these words carefully to reduce your error rate.",
@@ -653,7 +649,7 @@
       "memorized": "Memorized",
       "proficient": "Proficient",
       "wordsToReviewTitle": "{count} words to review",
-      "noWordsToReview": "Great job! No words due for review right now.",
+      "noWordsToReview": "No words are due for review right now.",
       "reviewFlashcards": "Review Flashcards",
       "quickReview": "Quick Review",
       "studyLessTitle": "Study less - Retain more",
@@ -663,7 +659,7 @@
       "allTopicsCount": "608 Words",
       "viewAllTopics": "View all folders",
       "manageFolders": "Manage folders",
-      "createNewFolder": "Create new folder",
+      "createNewFolder": "Create New Folder",
       "frequentlyMissedHeader": "You have {count} frequently missed words",
       "iUnderstand": "I understand",
       "reviewNormal": "Practice",
@@ -687,9 +683,6 @@
       "comingSoonBadge": "Coming Soon",
       "sentencePracticeDesc": "{used}/{total} words have been applied in practical sentence examples",
       "sentencePracticeAction": "Write Sentences",
-      "notificationPromptDesc": "Enable notifications so Lumen can remind you to review words at the optimal memory moment!",
-      "notificationEnabled": "Notifications enabled",
-      "notificationEnableAction": "Enable notifications",
       "learnedCountSummary": "{learned}/{total} learned",
       "dueCountSummary": "{count} due",
       "backToFolders": "Back to folders",
@@ -715,14 +708,13 @@
       "cefrLevel": "Level",
       "definition": "Definition",
       "examples": "Examples",
-      "createSuccess": "Folder created successfully",
-      "createError": "Failed to create folder",
       "saveToFolder": "Save to Folder",
       "saveToFolderDescription": "Select a personal custom folder to save this word",
-      "createNewFolder": "Create New Folder",
       "addedToFolderSuccess": "Word added to folder successfully",
       "alreadyInFolder": "Word is already in this folder",
-      "inspectWordDetail": "View word detail"
+      "inspectWordDetail": "View word detail",
+      "noWordsToStudy": "There are no words to study here yet.",
+      "backToFolder": "Back to folder"
     },
     "Mastery": {
       "dialogTitle": "Knowledge Journey & Spaced Repetition",
@@ -740,7 +732,7 @@
       "step3Title": "Lesson completed → Step 1: Learning (1/5)",
       "step3Desc": "Upon completing the lesson, the flower blooms and enters the memory garden.",
       "stage2Title": "Worried about forgetting after learning? Don't worry!",
-      "stage2Desc": "Lumen uses Spaced Repetition algorithms to automatically remind you of words when they need practice.",
+      "stage2Desc": "Lumen uses Spaced Repetition algorithms to bring words back when they need practice.",
       "waterPlantTitle": "Water your plant by tapping the Practice button",
       "waterPlantDesc": "When review is due, the flower wilts. Tap Practice to water the flower, revive it, and level up your memory!",
       "stage3Title": "2. 5 Memory Levels during Word Reviews",
@@ -770,12 +762,7 @@
     },
     "Review": {
       "title": "Flashcard Review",
-      "subtitle": "Spaced repetition review based on the forgetting curve.",
-      "gradeAgain": "Again",
-      "gradeHard": "Hard",
-      "gradeGood": "Good",
-      "gradeEasy": "Easy",
-      "pressKey": "Press {key}"
+      "subtitle": "Spaced repetition review based on the forgetting curve."
     }
   },
   "quiz": {
@@ -925,7 +912,15 @@
       "description": "Protect your study streak from breaking when you miss a study day.",
       "available": "available",
       "dailyRewardHint": "Completing study activities each day rewards 1 streak freeze (up to 5 max).",
-      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day."
+      "autoProtectHint": "Automatically consumes 1 freeze to protect your streak if you miss a day.",
+      "balance": "You have {points, number} XP",
+      "buyHint": "Get 1 more freeze for days you cannot study.",
+      "buy": "Buy for {cost, number} XP",
+      "buySuccess": "You bought 1 streak freeze.",
+      "notEnoughXp": "You need {missing, number} more XP to buy a freeze.",
+      "limitReached": "You already have the maximum of {max} freezes.",
+      "loadFailed": "Could not load your XP balance.",
+      "retry": "Try again"
     },
     "tabs": {
       "profile": "Profile",
@@ -935,12 +930,19 @@
     "profile": {
       "title": "Profile Information",
       "description": "Update your personal information and public profile.",
-      "personalInfo": "Personal Information",
       "fullName": "Full Name",
       "phone": "Phone Number",
       "avatarUrl": "Avatar URL",
-      "roleUser": "User",
-      "roleAdmin": "Administrator"
+      "fullNamePlaceholder": "Enter your full name",
+      "phonePlaceholder": "+84901234567",
+      "avatarUrlPlaceholder": "https://example.com/photo.jpg",
+      "validation": {
+        "fullNameRequired": "Enter your full name.",
+        "fullNameTooLong": "Full name can have at most {max} characters.",
+        "avatarUrlInvalid": "Enter a valid image address starting with http:// or https://.",
+        "phoneInvalid": "Enter 8 to 15 digits, optionally starting with +.",
+        "rejected": "This value was not accepted. Check it and try again."
+      }
     },
     "goals": {
       "title": "Study Goals",
@@ -1058,5 +1060,44 @@
     "statusModerate": "Moderate",
     "statusPractice": "Critical Focus",
     "drillCompleted": "Drill completed!"
+  },
+  "Metadata": {
+    "description": "Learn English vocabulary and remember it for the long term.",
+    "overview": {
+      "title": "Overview",
+      "description": "Track your daily learning progress, reviews, and vocabulary mastery."
+    },
+    "vocabulary": {
+      "title": "Vocabulary",
+      "description": "Explore folders, organize words, and practice them."
+    },
+    "dueWords": {
+      "title": "Words to review",
+      "description": "Review the words that are due today."
+    },
+    "folders": {
+      "title": "Select a folder",
+      "description": "Explore system folders or create your own."
+    },
+    "folderDetail": {
+      "title": "Folder details",
+      "description": "Browse the words in this folder and practice them."
+    },
+    "topicDetail": {
+      "title": "Topic words",
+      "description": "Learn and review the words in this topic."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your profile, appearance, language, and study goals."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Sign in to your Lumen account."
+    },
+    "welcome": {
+      "title": "Welcome",
+      "description": "Choose your language to start learning with Lumen."
+    }
   }
 }

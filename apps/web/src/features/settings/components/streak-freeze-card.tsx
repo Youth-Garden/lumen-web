@@ -14,6 +14,9 @@ import { useTranslations } from 'next-intl';
 import type { DashboardProgressResponse } from '@/services/progress';
 import { StreakFreezeIcon } from '@/shared/components/streak-icon';
 
+import { MAX_STREAK_FREEZES } from '../constants';
+import { StreakFreezePurchase } from './streak-freeze-purchase';
+
 interface StreakFreezeCardProps {
   dashboardData?: DashboardProgressResponse;
 }
@@ -23,9 +26,8 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
 
   const streakFreezes = Math.min(
     Math.max(dashboardData?.streakFreezes ?? 0, 0),
-    5,
+    MAX_STREAK_FREEZES,
   );
-  const maxFreezes = 5;
 
   return (
     <Card>
@@ -44,7 +46,7 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
           <Badge variant="info" size="sm" className="gap-1.5 shrink-0">
             <Icons name="shield" className="h-3.5 w-3.5" />
             <span>
-              {streakFreezes}/{maxFreezes} {t('available')}
+              {streakFreezes}/{MAX_STREAK_FREEZES} {t('available')}
             </span>
           </Badge>
         </div>
@@ -52,7 +54,7 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
 
       <CardContent className="space-y-4 pt-1">
         <div className="flex items-center gap-2">
-          {Array.from({ length: maxFreezes }).map((_, index) => {
+          {Array.from({ length: MAX_STREAK_FREEZES }).map((_, index) => {
             const isFilled = index < streakFreezes;
             return (
               <div
@@ -81,6 +83,8 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
             <span>{t('autoProtectHint')}</span>
           </div>
         </div>
+
+        <StreakFreezePurchase />
       </CardContent>
     </Card>
   );

@@ -38,6 +38,7 @@ export function StudyHeader({
           size="xs"
           type="button"
           onClick={onToggleShortcuts}
+          className="hidden sm:inline-flex"
         >
           {showShortcuts ? t('hideShortcuts') : t('showShortcuts')}
         </Button>
@@ -47,7 +48,7 @@ export function StudyHeader({
       <div className="absolute left-1/2 -translate-x-1/2 w-full max-w-[240px] sm:max-w-[360px] md:max-w-[440px] px-2 pointer-events-none">
         <div className="w-full h-2.5 rounded-full bg-muted overflow-hidden">
           <motion.div
-            className="h-full bg-primary rounded-full"
+            className="h-full bg-primary-strong rounded-full"
             initial={false}
             animate={{ width: `${progressPercent}%` }}
             transition={{ duration: 0.45, ease: 'easeOut' }}

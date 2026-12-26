@@ -38,4 +38,26 @@ describe('useDebounce', () => {
     });
     expect(result.current).toBe('changed');
   });
+
+  it('should follow a value that changes after the first delay', () => {
+    const { result, rerender } = renderHook(
+      ({ value }) => useDebounce(value, 300),
+      { initialProps: { value: '' } },
+    );
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+
+    for (const value of ['a', 'ap', 'app']) {
+      rerender({ value });
+      act(() => {
+        vi.advanceTimersByTime(299);
+      });
+      expect(result.current).toBe('');
+    }
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(result.current).toBe('app');
+  });
 });

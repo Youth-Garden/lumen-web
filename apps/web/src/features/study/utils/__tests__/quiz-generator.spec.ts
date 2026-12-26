@@ -10,7 +10,7 @@ import {
   createNextExerciseForWord,
 } from '../quiz-generator';
 import { StudyExerciseType } from '@/features/study/types/study.types';
-import { Locale } from '@/shared/types';
+import { Locale } from '@lumen/utils';
 import type { VocabularyWord } from '@/services/vocabulary';
 
 const createMockWord = (
@@ -26,6 +26,7 @@ const createMockWord = (
       id: `def-${id}`,
       partOfSpeech,
       definition: { en: meaning, vi: meaning },
+      pronunciation: null,
       examples: [],
     },
   ],
@@ -53,6 +54,7 @@ describe('quiz-generator', () => {
             id: 'def-1',
             partOfSpeech: 'v.',
             definition: { en: 'to move fast', vi: 'chạy' },
+            pronunciation: null,
             examples: [],
           },
         ],

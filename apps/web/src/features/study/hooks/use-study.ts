@@ -6,8 +6,26 @@ import {
   type DueWord,
   type ReviewFlashcardPayload,
 } from '@/services/study';
-import { vocabularyKeys, type FolderWordsPage } from '@/services/vocabulary';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { vocabularyKeys } from '@/services/vocabulary';
+import type { BaseResponse } from '@lumen/shared-api';
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query';
+
+import {
+  applyProgressToFolderCache,
+  getReviewedProgress,
+  removeDueWord,
+} from '../utils/review-cache.utils';
+
+const invalidateReviewData = (queryClient: QueryClient) => {
+  queryClient.invalidateQueries({ queryKey: studyKeys.dueWords() });
+  queryClient.invalidateQueries({ queryKey: vocabularyKeys.all });
+  queryClient.invalidateQueries({ queryKey: progressKeys.all });
+};
 
 export const useReviewFlashcard = () => {
   const queryClient = useQueryClient();
@@ -16,73 +34,37 @@ export const useReviewFlashcard = () => {
     mutationFn: (payload: ReviewFlashcardPayload) =>
       studyService.reviewFlashcard(payload),
     onMutate: async (payload: ReviewFlashcardPayload) => {
-      await queryClient.cancelQueries({ queryKey: vocabularyKeys.all });
-      await queryClient.cancelQueries({ queryKey: studyKeys.all });
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: vocabularyKeys.folders() }),
+        queryClient.cancelQueries({ queryKey: studyKeys.dueWords() }),
+      ]);
 
-      let newLevel: number | undefined;
-      let newStep: number | undefined;
+      const previousQueries = [
+        ...queryClient.getQueriesData({ queryKey: vocabularyKeys.folders() }),
+        ...queryClient.getQueriesData({ queryKey: studyKeys.dueWords() }),
+      ];
+      const progress = getReviewedProgress(payload);
 
-      if (payload.isResetToUnlearned) {
-        newLevel = 0;
-        newStep = 0;
-      } else if (payload.isFastTrackKnown) {
-        newLevel = 6;
-        newStep = 6;
-      } else if (payload.isFastTrackTempMemory) {
-        newLevel = 3;
-        newStep = 3;
-      }
-
-      if (newLevel !== undefined) {
-        queryClient.setQueriesData<FolderWordsPage>(
+      if (progress) {
+        queryClient.setQueriesData<unknown>(
           { queryKey: vocabularyKeys.folders() },
-          (old) => {
-            if (!old || !Array.isArray(old.items)) return old;
-            return {
-              ...old,
-              items: old.items.map((item) => {
-                if (
-                  item.flashcardId === payload.flashcardId ||
-                  item.id === payload.flashcardId ||
-                  item.wordId === payload.flashcardId
-                ) {
-                  return {
-                    ...item,
-                    level: newLevel,
-                    learningStep: newStep ?? item.learningStep,
-                    isWilted: false,
-                  };
-                }
-                return item;
-              }),
-            };
-          },
+          (data) =>
+            applyProgressToFolderCache(data, payload.flashcardId, progress),
         );
-
-        queryClient.setQueriesData<DueWord[]>(
-          { queryKey: studyKeys.all },
-          (old) => {
-            if (!Array.isArray(old)) return old;
-            return old.filter(
-              (item) =>
-                item.flashcardId !== payload.flashcardId &&
-                item.wordId !== payload.flashcardId,
-            );
-          },
+        queryClient.setQueriesData<BaseResponse<DueWord[]>>(
+          { queryKey: studyKeys.dueWords() },
+          (response) => removeDueWord(response, payload.flashcardId),
         );
       }
+
+      return { previousQueries };
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: studyKeys.dueWords(),
-      });
-      queryClient.invalidateQueries({
-        queryKey: vocabularyKeys.all,
-      });
-      queryClient.invalidateQueries({
-        queryKey: progressKeys.all,
-      });
+    onError: (_error, _payload, context) => {
+      context?.previousQueries.forEach(([queryKey, data]) =>
+        queryClient.setQueryData(queryKey, data),
+      );
     },
+    onSettled: () => invalidateReviewData(queryClient),
   });
 };
 
@@ -92,17 +74,7 @@ export const useBatchReviewFlashcards = () => {
   return useMutation({
     mutationFn: (payload: BatchReviewFlashcardsPayload) =>
       studyService.batchReviewFlashcards(payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: studyKeys.dueWords(),
-      });
-      queryClient.invalidateQueries({
-        queryKey: vocabularyKeys.all,
-      });
-      queryClient.invalidateQueries({
-        queryKey: progressKeys.all,
-      });
-    },
+    onSuccess: () => invalidateReviewData(queryClient),
   });
 };
 

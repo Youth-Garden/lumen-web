@@ -12,64 +12,38 @@ import {
 } from './quiz-generator';
 import { FlashcardRating } from '@/services/study';
 import { type VocabularyWord } from '@/services/vocabulary';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
-
-export function filterPoolCards(
-  cards: VocabularyWord[],
-  selectedTopic?: string,
-  count = 20,
-  defaultTopicName = 'Chung',
-): VocabularyWord[] {
-  let list = cards;
-  if (selectedTopic) {
-    list = cards.filter((card) => {
-      const top = i18nText(card.topic, Locale.EN) || defaultTopicName;
-      return top === selectedTopic;
-    });
-  }
-  return list.slice(0, count);
-}
+import { Locale, i18nText } from '@lumen/utils';
 
 export function resolveStudyPool(
   cards: VocabularyWord[],
-  selectedTopic: string | null | undefined,
   mode: StudySessionMode = StudySessionMode.LEARN_NEW,
   newWordsCount = 5,
   targetCount = 20,
   defaultTopicName = 'Chung',
 ): VocabularyWord[] {
-  let scopedCards = cards;
-  if (selectedTopic) {
-    scopedCards = cards.filter((card) => {
-      const top = i18nText(card.topic, Locale.EN) || defaultTopicName;
-      return top === selectedTopic;
-    });
-  }
-
   if (mode === StudySessionMode.FLASHCARD) {
-    return scopedCards.slice(0, targetCount);
+    return cards.slice(0, targetCount);
   }
 
   if (mode === StudySessionMode.PRACTICE) {
-    const dueOrLearned = scopedCards.filter(
+    const dueOrLearned = cards.filter(
       (c) =>
         (c.level ?? 0) >= 1 ||
         (c.learningStep ?? 0) >= 1 ||
         (c.masteryScore ?? 0) > 0 ||
         Boolean(c.isWilted),
     );
-    const pool = dueOrLearned.length > 0 ? dueOrLearned : scopedCards;
+    const pool = dueOrLearned.length > 0 ? dueOrLearned : cards;
     return pool.slice(0, targetCount);
   }
 
-  const unlearnedCards = scopedCards.filter(
+  const unlearnedCards = cards.filter(
     (c) =>
       (c.level ?? 0) === 0 &&
       (c.learningStep ?? 0) === 0 &&
       (c.masteryScore ?? 0) === 0,
   );
-  const reviewCards = scopedCards.filter(
+  const reviewCards = cards.filter(
     (c) =>
       (c.level ?? 0) > 0 ||
       (c.learningStep ?? 0) > 0 ||
@@ -78,7 +52,7 @@ export function resolveStudyPool(
   );
 
   let orderedUnlearned = unlearnedCards;
-  if (!selectedTopic && unlearnedCards.length > 0) {
+  if (unlearnedCards.length > 0) {
     const topicMap = new Map<string, VocabularyWord[]>();
     for (const card of unlearnedCards) {
       const top = i18nText(card.topic, Locale.EN) || defaultTopicName;

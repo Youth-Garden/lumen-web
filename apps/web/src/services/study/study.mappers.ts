@@ -1,6 +1,14 @@
-import { toI18nString } from '@/services/core';
-import type { VocabularyWord } from '../vocabulary';
-import type { DueWord } from './study.types';
+import { toI18nString } from '@lumen/shared-api';
+import {
+  definitionPronunciationMapper,
+  type VocabularyWord,
+} from '../vocabulary';
+import {
+  FlashcardRating,
+  type DueWord,
+  type ReviewFlashcardPayload,
+  type ReviewFlashcardRequest,
+} from './study.types';
 
 export const dueWordMapper = (raw: any): DueWord => ({
   flashcardId: raw?.flashcardId ?? '',
@@ -27,6 +35,7 @@ export const dueWordMapper = (raw: any): DueWord => ({
         id: def?.id ?? '',
         partOfSpeech: def?.partOfSpeech,
         definition: toI18nString(def?.definition),
+        pronunciation: definitionPronunciationMapper(def?.pronunciation),
         examples: [],
       }))
     : [],
@@ -55,3 +64,26 @@ export const dueWordToVocabularyWord = (card: DueWord): VocabularyWord => ({
   isWilted: card.isWilted,
   definitions: card.definitions || [],
 });
+
+export const toReviewRequest = (
+  payload: ReviewFlashcardPayload,
+): ReviewFlashcardRequest => {
+  const { flashcardId, quality } = payload;
+
+  if (payload.isResetToUnlearned) {
+    return { flashcardId, isCorrect: false, isResetToUnlearned: true };
+  }
+
+  return {
+    flashcardId,
+    isCorrect: payload.isCorrect ?? quality !== FlashcardRating.WRONG,
+    ...((payload.isFastTrackKnown ??
+      quality === FlashcardRating.FAST_TRACK_KNOWN) && {
+      isFastTrackKnown: true,
+    }),
+    ...((payload.isFastTrackTempMemory ??
+      quality === FlashcardRating.FAST_TRACK_TEMP) && {
+      isFastTrackTempMemory: true,
+    }),
+  };
+};

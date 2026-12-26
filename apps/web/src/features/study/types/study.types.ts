@@ -47,3 +47,10 @@ export interface MissedWordStat {
   card: VocabularyWord;
   errorCount: number;
 }
+
+export interface ReviewedProgress {
+  level: number;
+  learningStep?: number;
+  masteryScore: number;
+  isWilted: boolean;
+}

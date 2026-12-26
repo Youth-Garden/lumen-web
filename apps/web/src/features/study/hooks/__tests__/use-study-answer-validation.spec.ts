@@ -19,6 +19,7 @@ const mockCard: VocabularyWord = {
       id: 'def-1',
       partOfSpeech: 'noun',
       definition: { en: 'Innovation', vi: 'Sự đổi mới' },
+      pronunciation: null,
       examples: [],
     },
   ],

@@ -1,4 +1,21 @@
-import { HttpMethod } from './types';
+import { isAxiosError } from 'axios';
+import { ApiError, BaseResponse, HttpMethod } from './types';
+
+export function getHttpStatus(error: unknown): number | undefined {
+  if (error instanceof ApiError) return error.status;
+  if (isAxiosError(error)) return error.response?.status;
+  return undefined;
+}
+
+export function getApiErrorCode(error: unknown): string | undefined {
+  return error instanceof ApiError ? error.response.data?.code : undefined;
+}
+
+export function getInvalidFields(error: unknown): string[] {
+  if (!(error instanceof ApiError)) return [];
+  const { errors }: Partial<BaseResponse<unknown>> = error.response.data ?? {};
+  return (errors ?? []).flatMap((item) => (item.field ? [item.field] : []));
+}
 
 export function registryKey(method: HttpMethod, endpoint: string): string {
   return `${method}:${endpoint}`;

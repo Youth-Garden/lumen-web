@@ -4,6 +4,7 @@ export enum ApiEndpointEnum {
   REFRESH_TOKEN = '/api/iam/refresh',
   GET_ME = '/api/iam/me',
   UPDATE_PROFILE = '/api/iam/profile',
+  UPDATE_TIME_ZONE = '/api/iam/time-zone',
   LOGOUT = '/api/iam/logout',
   GOOGLE_LOGIN = '/api/iam/google-login',
 
@@ -22,8 +23,8 @@ export enum ApiEndpointEnum {
   VOCABULARY_FOLDER_TOPICS = '/api/vocabulary/words/folders/:id/topics',
   VOCABULARY_TOPICS = '/api/vocabulary/words/topics',
   VOCABULARY_FOLDER_WORDS = '/api/vocabulary/words/folders/:id/words',
-  VOCABULARY_FOLDER_FLASHCARDS = '/api/vocabulary/words/folders/:id/flashcards',
   VOCABULARY_FLASHCARDS = '/api/vocabulary/words/flashcards',
+  VOCABULARY_FLASHCARD_DETAIL = '/api/vocabulary/words/flashcards/:id',
   VOCABULARY_OVERVIEW = '/api/vocabulary/words/overview',
 
   STUDY_WORDS_DUE = '/api/vocabulary/words/due',

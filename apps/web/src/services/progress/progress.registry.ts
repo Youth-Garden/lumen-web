@@ -1,6 +1,10 @@
-import { idResponseMapper, voidResponseMapper } from '@/services/core';
 import { ApiEndpointEnum } from '@/shared/constants';
-import { HttpMethod, MapperRegistry, registryKey } from '@lumen/shared-api';
+import {
+  HttpMethod,
+  MapperRegistry,
+  registryKey,
+  voidResponseMapper,
+} from '@lumen/shared-api';
 import {
   dashboardMapper,
   heatmapMapper,
@@ -22,5 +26,5 @@ export const registry: MapperRegistry = {
   [registryKey(HttpMethod.PUT, ApiEndpointEnum.PROGRESS_SETTINGS)]:
     voidResponseMapper,
   [registryKey(HttpMethod.POST, ApiEndpointEnum.PROGRESS_STREAK_FREEZE)]:
-    idResponseMapper,
+    voidResponseMapper,
 };

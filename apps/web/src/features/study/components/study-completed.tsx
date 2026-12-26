@@ -10,8 +10,8 @@ import { computeWeeklyTrackerDays } from '@/features/dashboard/utils/streak-trac
 import { MissedWordStat } from '@/features/study/types/study.types';
 import { WordDetailTrigger } from '@/features/vocabulary/components/word-detail-trigger';
 import { StreakFreezeIcon, StreakIcon } from '@/shared/components/streak-icon';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
+import { Locale, i18nText } from '@lumen/utils';
+
 import { Badge, Button } from '@lumen/uikit/components';
 import { cn } from '@lumen/uikit/utils';
 
@@ -113,7 +113,7 @@ export function StudyCompleted({
             {t.rich('streakActiveTitle', {
               streak,
               highlight: (chunks) => (
-                <span className="text-primary font-black">{chunks}</span>
+                <span className="text-primary-strong font-black">{chunks}</span>
               ),
             })}
           </h3>
@@ -162,7 +162,7 @@ export function StudyCompleted({
                   className={cn(
                     'text-[11px] font-semibold tracking-tight mt-1 transition-colors',
                     item.isToday
-                      ? 'text-primary font-bold'
+                      ? 'text-primary-strong font-bold'
                       : isCompleted || isFrozen || isMissed
                         ? 'text-foreground'
                         : 'text-muted-foreground',

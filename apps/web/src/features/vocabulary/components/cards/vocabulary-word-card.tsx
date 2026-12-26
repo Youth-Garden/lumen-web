@@ -2,7 +2,8 @@
 
 import { MasteryFlowerBadge } from '@/features/vocabulary/components/mastery/mastery-flower-badge';
 import { useLocale } from '@/shared/hooks';
-import { i18nText, normalizePartOfSpeech } from '@/shared/utils';
+import { normalizePartOfSpeech } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import type { VocabularyWord } from '@/services/vocabulary';
 
 export interface VocabularyWordCardProps {
@@ -37,7 +38,7 @@ export function VocabularyWordCard({ word, onClick }: VocabularyWordCardProps) {
       />
 
       <div className="w-full min-w-0 px-1">
-        <p className="text-sm sm:text-base font-bold text-primary truncate">
+        <p className="text-sm sm:text-base font-bold text-foreground truncate">
           {word.term}
         </p>
         <p className="text-xs text-muted-foreground truncate mt-0.5">

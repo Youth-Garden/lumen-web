@@ -1,11 +1,11 @@
 'use client';
 
+import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { useLocale } from '@/shared/hooks';
 import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
 import { useMemo } from 'react';
-import { toast } from 'sonner';
 
 import { StudyBottomActionBar } from '@/features/study/components/study-bottom-action-bar';
 import {
@@ -16,17 +16,17 @@ import { StudySessionMode } from '@/features/study/types/study.types';
 import {
   useFolderTopics,
   useFolderWordsInfinite,
+  useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
-import { dueWordToVocabularyWord, studyService } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
 import { RouteEnum } from '@/shared/constants';
 import { useSetBreadcrumb, type BreadcrumbConfigItem } from '@/shared/hooks';
-import { i18nText, includesI18n } from '@/shared/utils';
-import { formatUrl } from '@lumen/shared-api';
+import { i18nText } from '@lumen/utils';
+import { formatUrl, isMissingPageError } from '@lumen/shared-api';
 import { Skeleton } from '@lumen/uikit/components';
 import { usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';
+import { decodeTopicParam } from '../utils/topic-url.utils';
 
 export function TopicDetailPage() {
   const t = useTranslations('Vocabulary.Folders');
@@ -36,45 +36,52 @@ export function TopicDetailPage() {
 
   const folderId = typeof params?.id === 'string' ? params.id : '';
   const rawTopic = typeof params?.topic === 'string' ? params.topic : '';
-  const topicName = useMemo(
-    () => (rawTopic ? decodeURIComponent(rawTopic) : ''),
+  const { topicName, isMalformed } = useMemo(
+    () => decodeTopicParam(rawTopic),
     [rawTopic],
   );
 
-  const { data: folderDetail, isLoading: isLoadingFolder } =
-    useVocabularyFolderDetail(folderId);
-  const { data: topics = [], isLoading: isLoadingTopics } =
-    useFolderTopics(folderId);
-  const {
-    data: wordsInfiniteData,
-    fetchNextPage,
-    hasNextPage,
-    isFetchingNextPage,
-    isLoading: isLoadingWords,
-  } = useFolderWordsInfinite(folderId, topicName, {
-    enabled: Boolean(folderId) && Boolean(topicName),
-  });
-
-  const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const folderQuery = useVocabularyFolderDetail(folderId);
+  const topicsQuery = useFolderTopics(folderId);
+  const { data: folderDetail, isLoading: isLoadingFolder } = folderQuery;
+  const { data: topics = [], isLoading: isLoadingTopics } = topicsQuery;
 
   const topicInfo = useMemo(
     () =>
       topics.find(
         (item) =>
           item.id === topicName ||
-          includesI18n(item.name || item.topic, topicName),
+          Object.values(item.name || item.topic).includes(topicName),
       ),
     [topics, topicName],
   );
+
+  const resolvedTopic = topicInfo?.id || topicName;
+  const wordsQuery = useFolderWordsInfinite(folderId, resolvedTopic, {
+    enabled:
+      Boolean(folderId) &&
+      Boolean(resolvedTopic) &&
+      (!isMalformed || Boolean(topicInfo)),
+  });
+  const {
+    data: wordsInfiniteData,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    isLoading: isLoadingWords,
+  } = wordsQuery;
+
+  const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
+  const startStudy = useStartStudy(presentStudyView);
 
   const localizedTopicTitle = topicInfo
     ? i18nText(topicInfo.name || topicInfo.topic, locale)
     : topicName;
   const words = useMemo(
     () =>
-      (wordsInfiniteData?.pages.flatMap((page) => page?.items ?? []) ?? []).filter(
-        (word) => Boolean(word && word.id),
-      ),
+      (
+        wordsInfiniteData?.pages.flatMap((page) => page?.items ?? []) ?? []
+      ).filter((word) => Boolean(word && word.id)),
     [wordsInfiniteData?.pages],
   );
 
@@ -114,38 +121,14 @@ export function TopicDetailPage() {
     ]),
   );
 
-  const startStudy = async (mode: StudySessionMode) => {
-    try {
-      let studyWords: VocabularyWord[];
-
-      if (mode === StudySessionMode.FLASHCARD) {
-        if (!words.length) return;
-        studyWords = words;
-      } else {
-        const includeNew = mode !== StudySessionMode.PRACTICE;
-        const res = await studyService.listDueWords({
-          folderId,
-          includeNew,
-          limit: 500,
-        });
-        studyWords = (res?.data ?? []).map(dueWordToVocabularyWord);
-      }
-
-      if (!studyWords.length) {
-        toast.info(t('allWordsLearnedInTopic'));
-        return;
-      }
-
-      presentStudyView({
-        cards: studyWords,
-        selectedTopic: topicName,
-        mode,
-        folderName: localizedTopicTitle || topicName,
-      });
-    } catch {
-      // CoreService automatically displays toast.error for API failures
-    }
-  };
+  const handleStudy = (mode: StudySessionMode) =>
+    startStudy({
+      folderId,
+      topic: resolvedTopic,
+      mode,
+      title: localizedTopicTitle || topicName,
+      wordCount: words.length,
+    });
 
   const isLoading = isLoadingFolder || isLoadingTopics || isLoadingWords;
 
@@ -176,14 +159,38 @@ export function TopicDetailPage() {
     );
   }
 
-  if (!folderDetail) {
+  const failedQueries = [folderQuery, topicsQuery, wordsQuery].filter(
+    (query) => query.isLoadingError,
+  );
+
+  if (failedQueries.some((query) => isMissingPageError(query.error))) {
     return <NotFoundView />;
+  }
+
+  if (failedQueries.length > 0) {
+    return (
+      <ErrorView
+        onReset={() => failedQueries.forEach((query) => query.refetch())}
+      />
+    );
+  }
+
+  if (!topicInfo && !words.length) {
+    return (
+      <NotFoundView
+        backLabel={t('backToFolder')}
+        onBack={() =>
+          router.push(formatUrl(RouteEnum.FOLDER_DETAIL, { id: folderId }))
+        }
+      />
+    );
   }
 
   return (
     <div className="w-full py-2 pb-36">
       <TopicWordsList
         words={words}
+        canRemoveWords={folderDetail?.isSystem === false}
         hasNextPage={hasNextPage}
         isFetchingNextPage={isFetchingNextPage}
         onFetchNextPage={fetchNextPage}
@@ -191,9 +198,9 @@ export function TopicDetailPage() {
 
       {words.length > 0 && (
         <StudyBottomActionBar
-          onLearnNew={() => startStudy(StudySessionMode.LEARN_NEW)}
-          onPractice={() => startStudy(StudySessionMode.PRACTICE)}
-          onFlashcard={() => startStudy(StudySessionMode.FLASHCARD)}
+          onLearnNew={() => handleStudy(StudySessionMode.LEARN_NEW)}
+          onPractice={() => handleStudy(StudySessionMode.PRACTICE)}
+          onFlashcard={() => handleStudy(StudySessionMode.FLASHCARD)}
         />
       )}
     </div>

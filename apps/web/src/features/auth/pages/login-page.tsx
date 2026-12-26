@@ -5,14 +5,18 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
+import { GoogleLoginButton } from '@/features/auth/components/google-login-button';
 import {
   VerifyEmailOtpFormData,
   getVerifyEmailOtpSchema,
 } from '@/features/auth/validations/auth';
-import { authService } from '@/services/auth';
-import { RouteEnum } from '@/shared/constants';
+import { AuthErrorCode, authService } from '@/services/auth';
+import { CALLBACK_URL_PARAM } from '@/shared/constants';
+import { useLocale } from '@/shared/hooks';
+import { getSafeCallbackUrl } from '@/shared/utils';
 import { useAuthStore } from '@/store/auth.store';
 import { useCountdown } from '@lumen/hooks';
+import { getApiErrorCode } from '@lumen/shared-api';
 import {
   Button,
   Form,
@@ -26,20 +30,19 @@ import {
   useZodForm,
 } from '@lumen/uikit/components';
 
-import { Icons } from '@lumen/uikit/icons';
-import { useGoogleLogin } from '@react-oauth/google';
-
 type Step = 'email' | 'otp';
 
 export default function LoginPage() {
   const t = useTranslations('Auth.Login');
   const tVal = useTranslations('Auth.Validation');
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const setAuth = useAuthStore((state) => state.setAuth);
 
   const [step, setStep] = useState<Step>('email');
   const [isLoading, setIsLoading] = useState(false);
+  const [isAccountLocked, setIsAccountLocked] = useState(false);
   const { secondsRemaining, start: startResendTimer } = useCountdown({
     initialSeconds: 30,
     autoStart: false,
@@ -52,35 +55,46 @@ export default function LoginPage() {
     },
   );
 
-  const handleGoogleLogin = useGoogleLogin({
-    prompt: 'select_account',
-    onSuccess: async (tokenResponse) => {
-      try {
-        setIsLoading(true);
-        const res = await authService.googleLogin(tokenResponse.access_token);
-        const tokens = res.data;
-        setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
+  function redirectAfterLogin() {
+    router.push(getSafeCallbackUrl(searchParams.get(CALLBACK_URL_PARAM)));
+    router.refresh();
+  }
 
-        const callbackUrl = searchParams.get('callbackUrl');
-        router.push(callbackUrl || RouteEnum.DASHBOARD);
-        router.refresh();
-      } catch {
-        // Handled by CoreService toast
-      } finally {
-        setIsLoading(false);
-      }
-    },
-  });
+  function handleSignInError(error: unknown) {
+    // CoreService already reports every other error.
+    setIsAccountLocked(getApiErrorCode(error) === AuthErrorCode.ACCOUNT_LOCKED);
+  }
+
+  async function handleGoogleLogin(accessToken: string) {
+    try {
+      setIsLoading(true);
+      setIsAccountLocked(false);
+      const res = await authService.googleLogin(accessToken);
+      const tokens = res.data;
+      setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
+
+      redirectAfterLogin();
+    } catch (error) {
+      handleSignInError(error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
 
   async function handleSendOtp() {
     const valid = await form.trigger('email');
     if (!valid) return;
     try {
       setIsLoading(true);
-      await authService.sendEmailOtp({ email: form.getValues('email') });
+      await authService.sendEmailOtp({
+        email: form.getValues('email'),
+        language: locale,
+      });
       setStep('otp');
       toast.success(t('otpSent'));
       startResendTimer();
+    } catch {
+      // Handled by CoreService toast
     } finally {
       setIsLoading(false);
     }
@@ -89,6 +103,7 @@ export default function LoginPage() {
   async function onVerify(data: VerifyEmailOtpFormData) {
     try {
       setIsLoading(true);
+      setIsAccountLocked(false);
       const [res] = await Promise.all([
         authService.verifyEmailOtp({ email: data.email, otp: data.otp }),
         new Promise((resolve) => setTimeout(resolve, 500)),
@@ -97,11 +112,9 @@ export default function LoginPage() {
       const tokens = res.data;
       setAuth(tokens.user, tokens.accessToken, tokens.refreshToken);
 
-      const callbackUrl = searchParams.get('callbackUrl');
-      router.push(callbackUrl || RouteEnum.DASHBOARD);
-      router.refresh();
-    } catch {
-      // Errors handled globally
+      redirectAfterLogin();
+    } catch (error) {
+      handleSignInError(error);
     } finally {
       setIsLoading(false);
     }
@@ -109,9 +122,16 @@ export default function LoginPage() {
 
   async function handleResend() {
     if (secondsRemaining > 0) return;
-    await authService.sendEmailOtp({ email: form.getValues('email') });
-    toast.success(t('otpSent'));
-    startResendTimer();
+    try {
+      await authService.sendEmailOtp({
+        email: form.getValues('email'),
+        language: locale,
+      });
+      toast.success(t('otpSent'));
+      startResendTimer();
+    } catch {
+      // Handled by CoreService toast
+    }
   }
 
   return (
@@ -123,6 +143,12 @@ export default function LoginPage() {
         <h1 className="text-3xl font-bold tracking-tight">{t('title')}</h1>
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
+
+      {isAccountLocked && (
+        <p role="alert" className="text-center text-sm text-destructive">
+          {t('accountLocked')}
+        </p>
+      )}
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onVerify)} className="space-y-4">
@@ -213,7 +239,10 @@ export default function LoginPage() {
                 variant="ghost"
                 className="w-full"
                 disabled={isLoading}
-                onClick={() => setStep('email')}
+                onClick={() => {
+                  setIsAccountLocked(false);
+                  setStep('email');
+                }}
               >
                 {t('backToEmail')}
               </Button>
@@ -233,16 +262,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <Button
-        variant="outline"
-        type="button"
-        disabled={isLoading}
-        className="w-full"
-        onClick={() => handleGoogleLogin()}
-      >
-        <Icons name="google" className="h-4 w-4" />
-        Google
-      </Button>
+      <GoogleLoginButton disabled={isLoading} onSuccess={handleGoogleLogin} />
     </div>
   );
 }

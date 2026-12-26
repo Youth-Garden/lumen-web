@@ -6,10 +6,11 @@ import { VocabularyWordCard } from '@/features/vocabulary/components/cards/vocab
 import { type VocabularyWord } from '@/services/vocabulary';
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal } from '@lumen/uikit/portal';
-import { WordDetailSheet } from './word-detail-sheet';
+import { WordDetailSheet, type WordDetailData } from './word-detail-sheet';
 
 export interface TopicWordsListProps {
   words: VocabularyWord[];
+  canRemoveWords?: boolean;
   hasNextPage?: boolean;
   isFetchingNextPage?: boolean;
   onFetchNextPage?: () => void;
@@ -17,11 +18,12 @@ export interface TopicWordsListProps {
 
 export function TopicWordsList({
   words,
+  canRemoveWords = false,
   hasNextPage = false,
   isFetchingNextPage = false,
   onFetchNextPage,
 }: TopicWordsListProps) {
-  const [presentWordDetail] = usePortal<VocabularyWord>(WordDetailSheet);
+  const [presentWordDetail] = usePortal<WordDetailData>(WordDetailSheet);
   const [sentinelRef, entry] = useIntersectionObserver<HTMLDivElement>({
     threshold: 0.1,
   });
@@ -41,7 +43,9 @@ export function TopicWordsList({
             <VocabularyWordCard
               key={word.id}
               word={word}
-              onClick={presentWordDetail}
+              onClick={() =>
+                presentWordDetail({ ...word, isRemovable: canRemoveWords })
+              }
             />
           ))}
       </div>

@@ -54,7 +54,9 @@ export function PageTitle({
         </div>
         {children}
       </div>
-      {actions && <div className="flex items-center gap-2.5 shrink-0">{actions}</div>}
+      {actions && (
+        <div className="flex items-center gap-2.5 shrink-0">{actions}</div>
+      )}
     </div>
   );
 }

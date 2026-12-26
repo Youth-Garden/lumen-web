@@ -16,7 +16,7 @@ import { usePortal } from '@lumen/uikit/portal';
 export function FolderSelectionPage() {
   const t = useTranslations('Vocabulary.Folders');
   const router = useRouter();
-  const { data, isLoading } = useVocabularyFolders();
+  const { data, isLoading, isLoadingError, refetch } = useVocabularyFolders();
   const [presentCreateFolder] = usePortal(CreateFolderDialog);
   const [activeFolderId, setActiveFolderId] = useLocalStorage<string | null>(
     'lumen_selected_folder_id',
@@ -53,6 +53,8 @@ export function FolderSelectionPage() {
       activeFolderId={activeFolderId}
       allFolders={allFolders}
       isLoading={isLoading}
+      isLoadingError={isLoadingError}
+      onRetry={refetch}
       onSelectFolder={handleSelectFolder}
       onBackToDashboard={handleBackToDashboard}
       onCreateFolder={() => presentCreateFolder()}

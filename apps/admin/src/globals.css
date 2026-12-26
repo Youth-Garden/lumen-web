@@ -1,0 +1,7 @@
+@import '@lumen/uikit/styles';
+
+:root {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+}
+
+@source "../../../packages/uikit/src";

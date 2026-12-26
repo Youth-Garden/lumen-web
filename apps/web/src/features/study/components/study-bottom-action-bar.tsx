@@ -23,7 +23,7 @@ export function StudyBottomActionBar({
   return (
     <div
       className={cn(
-        'fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-card/95 backdrop-blur-xl px-2.5 py-2 rounded-3xl shadow-2xl flex items-center gap-2.5 min-w-[50vw]',
+        'fixed bottom-5 left-1/2 -translate-x-1/2 z-40 bg-card/95 backdrop-blur-xl px-2.5 py-2 rounded-3xl shadow-2xl flex items-center gap-2 sm:gap-2.5 w-[calc(100%-2rem)] sm:w-auto sm:min-w-[50vw]',
       )}
     >
       {/* Button 1: Learn New */}
@@ -33,7 +33,7 @@ export function StudyBottomActionBar({
         onClick={onLearnNew}
         className="w-full flex-1"
       >
-        <Icons name="sparkles" className="w-3.5 h-3.5" />
+        <Icons name="sparkles" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('learnNew')}</span>
       </Button>
 
@@ -44,7 +44,7 @@ export function StudyBottomActionBar({
         onClick={onPractice}
         className="w-full flex-1"
       >
-        <Icons name="droplet" className="w-3.5 h-3.5" />
+        <Icons name="droplet" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('practice')}</span>
       </Button>
 
@@ -55,7 +55,7 @@ export function StudyBottomActionBar({
         onClick={onFlashcard}
         className="w-full flex-1"
       >
-        <Icons name="book-open" className="w-3.5 h-3.5" />
+        <Icons name="book-open" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('flashcards')}</span>
       </Button>
     </div>

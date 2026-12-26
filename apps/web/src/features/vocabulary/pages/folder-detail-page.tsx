@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import { useParams, useRouter } from 'next/navigation';
-import { toast } from 'sonner';
 
 import { StudyBottomActionBar } from '@/features/study/components/study-bottom-action-bar';
 import {
@@ -12,34 +11,26 @@ import {
 } from '@/features/study/components/study-view';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import {
-  ConfirmDeleteFolderDialog,
-  type ConfirmDeleteFolderData,
-} from '@/features/vocabulary/components/dialogs/confirm-delete-folder-dialog';
-import {
   useFolderTopics,
   useFolderWordsInfinite,
+  useStartStudy,
   useVocabularyFolderDetail,
 } from '@/features/vocabulary/hooks';
-import { dueWordToVocabularyWord, studyService } from '@/services/study';
-import { vocabularyService, type VocabularyWord } from '@/services/vocabulary';
+import { CommandPalette } from '@/shared/components/command-palette';
+import { ErrorView } from '@/shared/components/error-view';
 import { NotFoundView } from '@/shared/components/not-found-view';
 import { RouteEnum } from '@/shared/constants';
 import { useGoBack, useLocale, useSetBreadcrumb } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
-import { formatUrl } from '@lumen/shared-api';
-import {
-  Badge,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  Skeleton,
-} from '@lumen/uikit/components';
+import { i18nText } from '@lumen/utils';
+import { formatUrl, isMissingPageError } from '@lumen/shared-api';
+import { Badge, Button, Skeleton } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import { usePortal, usePortalWithoutBackdrop } from '@lumen/uikit/portal';
 
+import { FolderActionsMenu } from '../components/folder-detail/folder-actions-menu';
 import { FolderTopicGrid } from '../components/folder-detail/folder-topic-grid';
 import { TopicWordsList } from '../components/folder-detail/topic-words-list';
+import { buildTopicDetailUrl } from '../utils/topic-url.utils';
 
 interface FolderDetailPageProps {
   folderId?: string;
@@ -56,23 +47,24 @@ export function FolderDetailPage({
   const folderId = propFolderId || routeId;
 
   const goBack = useGoBack(RouteEnum.VOCABULARY);
-  const { data: folderDetail, isLoading: isLoadingFolder } =
-    useVocabularyFolderDetail(folderId);
-  const { data: topics = [], isLoading: isLoadingTopics } =
-    useFolderTopics(folderId);
+  const folderQuery = useVocabularyFolderDetail(folderId);
+  const topicsQuery = useFolderTopics(folderId);
+  const { data: folderDetail, isLoading: isLoadingFolder } = folderQuery;
+  const { data: topics = [], isLoading: isLoadingTopics } = topicsQuery;
 
   const isCustomFolder = folderDetail ? !folderDetail.isSystem : false;
   const hasTopics = topics.length > 0;
 
+  const wordsQuery = useFolderWordsInfinite(folderId, undefined, {
+    enabled: Boolean(folderId) && (!hasTopics || isCustomFolder),
+  });
   const {
     data: wordsInfiniteData,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
     isLoading: isLoadingWords,
-  } = useFolderWordsInfinite(folderId, undefined, {
-    enabled: Boolean(folderId) && (!hasTopics || isCustomFolder),
-  });
+  } = wordsQuery;
   const words = useMemo(
     () => wordsInfiniteData?.pages.flatMap((page) => page.items) ?? [],
     [wordsInfiniteData?.pages],
@@ -94,66 +86,14 @@ export function FolderDetailPage({
   );
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
-  const [presentDeleteConfirm] = usePortal<ConfirmDeleteFolderData>(
-    ConfirmDeleteFolderDialog,
-  );
-
-  const handleDeleteFolder = () => {
-    if (!folderDetail) return;
-    presentDeleteConfirm({
-      folderId: folderDetail.id,
-      folderName: folderDisplayName,
-      onSuccess: () => {
-        router.push(RouteEnum.VOCABULARY);
-      },
-    });
-  };
+  const startStudy = useStartStudy(presentStudyView);
+  const [presentCommandPalette] = usePortal(CommandPalette, {
+    key: 'command_palette',
+  });
 
   const handleTopicClick = (topicIdentifier: string) => {
     if (!topicIdentifier || !topicIdentifier.trim()) return;
-    router.push(
-      formatUrl(RouteEnum.FOLDER_TOPIC_DETAIL, {
-        id: folderId,
-        topic: encodeURIComponent(topicIdentifier.trim()),
-      }),
-    );
-  };
-
-  const startStudy = async (mode?: StudySessionMode) => {
-    try {
-      let studyWords: VocabularyWord[];
-
-      if (mode === StudySessionMode.FLASHCARD) {
-        const res = await vocabularyService.getFolderWords(
-          folderId,
-          undefined,
-          1,
-          200,
-        );
-        studyWords = res?.data?.items ?? [];
-      } else {
-        const includeNew = mode !== StudySessionMode.PRACTICE;
-        const res = await studyService.listDueWords({
-          folderId,
-          includeNew,
-          limit: 200,
-        });
-        studyWords = (res?.data ?? []).map(dueWordToVocabularyWord);
-      }
-
-      if (!studyWords.length) {
-        toast.info(t('allWordsLearnedInFolder'));
-        return;
-      }
-
-      presentStudyView({
-        cards: studyWords,
-        mode,
-        folderName: folderDisplayName || t('defaultFolderDescription'),
-      });
-    } catch {
-      // CoreService automatically displays toast.error for API failures
-    }
+    router.push(buildTopicDetailUrl(folderId, topicIdentifier));
   };
 
   const isLoading =
@@ -205,13 +145,43 @@ export function FolderDetailPage({
     );
   }
 
-  if (!folderDetail) {
+  const failedQueries = [folderQuery, topicsQuery, wordsQuery].filter(
+    (query) => query.isLoadingError,
+  );
+
+  if (failedQueries.some((query) => isMissingPageError(query.error))) {
     return <NotFoundView />;
   }
+
+  if (failedQueries.length > 0) {
+    return (
+      <ErrorView
+        onReset={() => failedQueries.forEach((query) => query.refetch())}
+      />
+    );
+  }
+
+  if (!folderDetail) return <NotFoundView />;
 
   const categoryText = i18nText(folderDetail.category, locale);
   const descriptionText = i18nText(folderDetail.description, locale);
   const totalWordCount = hasTopics ? folderDetail.wordCount || 0 : words.length;
+
+  const actionsMenu = isCustomFolder && (
+    <FolderActionsMenu
+      folderId={folderDetail.id}
+      name={folderDisplayName}
+      description={descriptionText}
+    />
+  );
+
+  const handleStudy = (mode: StudySessionMode) =>
+    startStudy({
+      folderId,
+      mode,
+      title: folderDisplayName || t('defaultFolderDescription'),
+      wordCount: totalWordCount,
+    });
 
   return (
     <div className="w-full py-2 pb-36">
@@ -224,7 +194,7 @@ export function FolderDetailPage({
           topics={topics}
           onSelectTopic={handleTopicClick}
           onGoBack={goBack}
-          onDeleteFolder={isCustomFolder ? handleDeleteFolder : undefined}
+          actions={actionsMenu}
         />
       ) : (
         <div className="space-y-8">
@@ -242,26 +212,7 @@ export function FolderDetailPage({
                 )}
               </div>
 
-              {isCustomFolder && (
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                    aria-label={t('folderActions')}
-                  >
-                    <Icons name="more-horizontal" className="h-4 w-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="min-w-40">
-                    <DropdownMenuItem
-                      variant="destructive"
-                      onClick={handleDeleteFolder}
-                      className="cursor-pointer"
-                    >
-                      <Icons name="trash-2" className="mr-2 h-4 w-4" />
-                      <span>{t('deleteFolder')}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
+              {actionsMenu}
             </div>
 
             <p className="text-sm text-muted-foreground mt-1">
@@ -272,13 +223,14 @@ export function FolderDetailPage({
           {words.length > 0 ? (
             <TopicWordsList
               words={words}
+              canRemoveWords={isCustomFolder}
               hasNextPage={hasNextPage}
               isFetchingNextPage={isFetchingNextPage}
               onFetchNextPage={fetchNextPage}
             />
           ) : (
             <div className="flex flex-col items-center justify-center py-16 px-4 text-center max-w-md mx-auto space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary-strong flex items-center justify-center">
                 <Icons name="sparkles" className="h-6 w-6" />
               </div>
               <h3 className="text-base font-bold text-foreground">
@@ -287,6 +239,12 @@ export function FolderDetailPage({
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {t('noFoldersYet')}
               </p>
+              {isCustomFolder && (
+                <Button onClick={() => presentCommandPalette()}>
+                  <Icons name="plus" className="h-4 w-4" />
+                  {t('addWords')}
+                </Button>
+              )}
             </div>
           )}
         </div>
@@ -294,9 +252,9 @@ export function FolderDetailPage({
 
       {totalWordCount > 0 && (
         <StudyBottomActionBar
-          onLearnNew={() => startStudy(StudySessionMode.LEARN_NEW)}
-          onPractice={() => startStudy(StudySessionMode.PRACTICE)}
-          onFlashcard={() => startStudy(StudySessionMode.FLASHCARD)}
+          onLearnNew={() => handleStudy(StudySessionMode.LEARN_NEW)}
+          onPractice={() => handleStudy(StudySessionMode.PRACTICE)}
+          onFlashcard={() => handleStudy(StudySessionMode.FLASHCARD)}
         />
       )}
     </div>

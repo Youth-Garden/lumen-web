@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import React, { useState, useMemo } from 'react';
-import { Icons } from './index';
+import { Icons, type IconName } from './index';
 import { registry } from './registry';
 
-const allIconNames = Object.keys(registry).sort();
+const allIconNames = (Object.keys(registry) as IconName[]).sort();
 
 const meta = {
   title: 'UI/Icons',

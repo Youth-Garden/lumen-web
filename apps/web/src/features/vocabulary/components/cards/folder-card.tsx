@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { getFolderCoverUrl } from '@/features/vocabulary/utils';
 import { useLocale } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import type { Folder } from '@/services/vocabulary';
 import { Badge } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
@@ -48,17 +48,14 @@ export function FolderCard({
       onClick={handleClick}
       className="relative overflow-hidden rounded-2xl h-36 sm:h-40 p-3.5 flex flex-col justify-between select-none cursor-pointer transition-all duration-300 shadow-sm hover:shadow-md border-none max-w-sm"
     >
-      {/* Background Cover Image with Gradient Overlay */}
       <div className="absolute inset-0 w-full h-full bg-muted overflow-hidden pointer-events-none">
         <Image
           src={coverUrl}
           alt={folderDisplayName}
           fill
           sizes="(max-width: 640px) 100vw, 260px"
-          className="object-cover"
+          className="object-cover object-right"
         />
-        {/* Dark gradient overlay for readable text */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
       </div>
 
       {/* TOP: Active indicator badge on top right */}
@@ -70,9 +67,10 @@ export function FolderCard({
         )}
       </div>
 
-      {/* BOTTOM: Folder Name & Stats Pill */}
-      <div className="relative z-10 space-y-1.5 pointer-events-none">
-        <h4 className="text-white font-extrabold text-sm sm:text-base leading-snug line-clamp-1 drop-shadow-md">
+      {/* black/60 keeps white text above 4.5:1 even over a white cover */}
+      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-1.5 bg-black/60 px-3.5 pb-3.5 pt-1 pointer-events-none">
+        <div className="absolute inset-x-0 bottom-full h-8 bg-gradient-to-t from-black/60 to-transparent" />
+        <h4 className="text-white font-extrabold text-sm sm:text-base leading-snug line-clamp-2 break-words">
           {folderDisplayName}
         </h4>
 

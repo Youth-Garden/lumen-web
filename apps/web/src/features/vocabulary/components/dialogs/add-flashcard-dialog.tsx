@@ -29,7 +29,7 @@ import {
   useCreateFlashcard,
   useVocabularyFolders,
 } from '@/features/vocabulary/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { PortalProps } from '@lumen/uikit/portal';
 
 const formSchema = z.object({

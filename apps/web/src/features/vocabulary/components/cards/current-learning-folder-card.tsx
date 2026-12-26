@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import type { Folder } from '@/services/vocabulary';
 import { useDragScroll, useLocale } from '@/shared/hooks';
-import { i18nText } from '@/shared/utils';
+import { i18nText } from '@lumen/utils';
 import { Button, Card, IconButton } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 
@@ -60,7 +60,7 @@ export function CurrentLearningFolderCard({
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3.5 min-w-0 flex-1 text-left">
             <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center shrink-0 shadow-xs shadow-primary/20">
-              <Icons name="folder" className="h-6 w-6 text-white" />
+              <Icons name="folder" className="h-6 w-6" />
             </div>
 
             <div className="space-y-0.5 min-w-0 flex-1">
@@ -68,7 +68,7 @@ export function CurrentLearningFolderCard({
                 {displayName}
               </h4>
               <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground flex-wrap leading-tight">
-                <span className="flex items-center gap-1 font-semibold text-primary">
+                <span className="flex items-center gap-1 font-semibold text-primary-strong">
                   <Icons name="check" className="h-3 w-3" />
                   <span>
                     {t('learnedCountSummary', {

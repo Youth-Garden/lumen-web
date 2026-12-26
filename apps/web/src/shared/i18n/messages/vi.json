@@ -29,6 +29,8 @@
     "title": "Đã có lỗi xảy ra",
     "subtitle": "Chúng tôi xin lỗi vì sự bất tiện này. Đã có một lỗi không mong muốn xảy ra.",
     "tryAgain": "Thử lại",
+    "loadFailedTitle": "Không tải được nội dung này",
+    "loadFailedDescription": "Hãy kiểm tra kết nối mạng rồi thử lại.",
     "goBack": "Quay lại",
     "backHome": "Về trang chủ",
     "sessionExpired": "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.",
@@ -37,7 +39,20 @@
     "forbidden": "Truy cập bị từ chối.",
     "notFound": "Không tìm thấy dữ liệu yêu cầu.",
     "validationFailed": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại thông tin.",
-    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
+    "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại sau.",
+    "emailSendFailed": "Chưa gửi được mã đăng nhập. Hãy thử lại.",
+    "wrongSignInCode": "Mã không đúng hoặc đã hết hạn.",
+    "googleSignInRefused": "Chưa đăng nhập được bằng Google. Hãy thử lại hoặc đăng nhập bằng email.",
+    "tooManyRequests": "Bạn thao tác quá nhanh. Hãy đợi một lát rồi thử lại.",
+    "wordNotFound": "Không tìm thấy từ này.",
+    "wordAlreadyExists": "Từ này đã có.",
+    "wordAlreadyInFolder": "Từ này đã có trong thư mục.",
+    "folderNotFound": "Không tìm thấy thư mục này.",
+    "notFolderOwner": "Bạn không thể sửa thư mục này.",
+    "reviewNotUndoable": "Chỉ hoàn tác được lần ôn mới nhất của từ, trong vòng 24 giờ.",
+    "insufficientPoints": "Bạn chưa đủ XP để đổi lượt giữ chuỗi.",
+    "streakFreezeLimitReached": "Bạn đã có số lượt giữ chuỗi tối đa.",
+    "lessonNotFound": "Không tìm thấy bài nghe này."
   },
   "NotFound": {
     "title": "Không tìm thấy trang",
@@ -217,7 +232,6 @@
       "nextMilestoneLabel": "Mục tiêu: {days} ngày",
       "daysRemainingToMilestone": "Còn {days} ngày nữa",
       "daySingular": "ngày",
-      "days": "ngày",
       "streakProtection": "Bảo vệ chuỗi",
       "freezeShieldSingle": "lượt",
       "freezeShieldPlural": "lượt",
@@ -240,9 +254,6 @@
       "allCaughtUp": "Bạn đã hoàn thành tất cả thẻ cần ôn hôm nay!",
       "masteredWordsRate": "Tỉ lệ nhớ sâu",
       "noWordsLearnedYet": "Chưa có từ vựng nào",
-      "reminderTitle": "Lịch nhắc ôn tập",
-      "reminderDescDue": "Bạn có {count} thẻ từ vựng đến hạn cần củng cố trí nhớ hôm nay.",
-      "reminderDescAllDone": "Tuyệt vời! Bạn đã hoàn thành toàn bộ các thẻ ôn tập hôm nay.",
       "startReviewNow": "Bắt đầu ôn tập ngay",
       "exploreNewWords": "Khám phá từ mới",
       "recentFoldersTitle": "Thư mục đang học",
@@ -251,15 +262,8 @@
       "createFolderPrompt": "Tạo bộ thẻ mới",
       "masteredStatus": "đã thuộc",
       "estimatedStudyTime": "Ước tính ~{minutes} phút để hoàn thành",
-      "goalConsistencyTitle": "Hiệu suất mục tiêu học tập",
       "goalConsistencyDesc": "Mức độ hoàn thành mục tiêu học tập 7 ngày qua.",
-      "readinessTitle": "Trạng thái bộ thẻ ôn tập",
       "readinessDesc": "Phân bổ thẻ theo chu kỳ lặp lại ngắt quãng.",
-      "noWordsYet": "Chưa có thẻ nào",
-      "dueReviewCards": "Đến hạn ôn",
-      "inLearningWords": "Đang củng cố",
-      "masteredWords": "Đã nhớ sâu",
-      "total": "Tổng số",
       "focusWeakWords": "Từ vựng cần củng cố",
       "focusWeakWordsDesc": "Các từ có tỷ lệ sai cao nhất cần ưu tiên luyện tập.",
       "learnedWords": "từ đã học",
@@ -301,7 +305,6 @@
         "title": "Giao dịch gần đây",
         "description": "Có 265 giao dịch trong tháng này."
       },
-      "dailyGoal": "Mục tiêu hằng ngày",
       "learningProgress": "Tiến độ học tập hôm nay của bạn",
       "setDailyGoal": "Thiết lập mục tiêu ngày",
       "setDailyGoalDesc": "Học tập đều đặn mỗi ngày để tối ưu thuật toán lặp lại ngắt quãng FSRS.",
@@ -324,15 +327,11 @@
       "customMinutesPlaceholder": "Nhập số phút (5 - 180)...",
       "todayLearned": "Đã học",
       "goalTarget": "Mục tiêu",
-      "remaining": "Còn lại",
       "goalReached": "Đạt mục tiêu! 🏆",
       "keepItUp": "Cố lên! 🔥",
-      "goalReachedDesc": "Tuyệt vời! Bạn đã hoàn thành mục tiêu học tập hôm nay.",
       "minutesLeft": "Còn {minutes} phút nữa để đạt mục tiêu.",
       "streak": "Chuỗi ngày",
-      "days": "ngày",
       "dueToday": "Đến hạn hôm nay",
-      "cards": "thẻ",
       "reviewCards": "Ôn tập",
       "flashcardMode": "Chế độ Flashcard",
       "studyTrends": "Xu hướng học tập",
@@ -368,7 +367,8 @@
       "profile": "Hồ sơ",
       "logout": "Đăng xuất",
       "expandSidebar": "Mở rộng thanh bên",
-      "collapseSidebar": "Thu gọn thanh bên"
+      "collapseSidebar": "Thu gọn thanh bên",
+      "navigation": "Điều hướng"
     },
     "Header": {
       "search": "Tìm kiếm...",
@@ -376,7 +376,8 @@
       "searchTooltip": "Tìm kiếm (Ctrl + K)",
       "profile": "Hồ sơ cá nhân",
       "logout": "Đăng xuất",
-      "language": "Ngôn ngữ"
+      "language": "Ngôn ngữ",
+      "openMenu": "Mở menu"
     }
   },
   "Gamification": {
@@ -415,7 +416,8 @@
       "resend": "Gửi lại mã",
       "resendIn": "Gửi lại mã sau {seconds}s",
       "backToEmail": "Dùng email khác",
-      "orContinueWith": "Hoặc tiếp tục với"
+      "orContinueWith": "Hoặc tiếp tục với",
+      "accountLocked": "Tài khoản này đã bị khóa."
     },
     "Layout": {
       "badge": "Lumen Learning",
@@ -447,23 +449,11 @@
     "Study": {
       "title": "Buổi học",
       "description": "Ôn tập thẻ flashcard và kiểm tra trí nhớ của bạn.",
-      "loading": "Đang tải thư mục...",
-      "allCaughtUp": "Bạn đã hoàn thành!",
-      "allCaughtUpDescription": "Bạn đã ôn tập xong tất cả thẻ đến hạn hôm nay. Tuyệt vời!",
-      "backToWords": "Quay lại Từ vựng",
-      "backToFolders": "Quay lại Thư mục",
       "shortcutsTitle": "Phím tắt",
-      "shortcutFlip": "Lật thẻ",
-      "shortcutAudio": "Phát lại Audio",
-      "shortcutAgain": "Đánh giá: Again",
-      "shortcutHard": "Đánh giá: Hard",
-      "shortcutGood": "Đánh giá: Good",
-      "shortcutEasy": "Đánh giá: Easy",
       "gradeAgain": "Học lại",
       "gradeHard": "Khó",
       "gradeGood": "Tốt",
       "gradeEasy": "Dễ",
-      "failedLoadWord": "Không thể tải chi tiết từ vựng.",
       "pressKey": "Phím {key}",
       "settingsTitle": "Cài đặt học tập",
       "settingsDescription": "Tùy chỉnh phiên học từ vựng của bạn.",
@@ -478,7 +468,6 @@
       "done": "Hoàn tất",
       "review": "Học lại",
       "gotIt": "Đã thuộc",
-      "tapToFlip": "Chạm hoặc nhấn Space để lật",
       "completedTitle": "Đã hoàn thành phiên học!",
       "completedDescription": "Tất cả {count} từ vựng trong phiên này đã được nắm vững.",
       "congratsSession": "Đã hoàn thành phiên học!",
@@ -488,8 +477,8 @@
       "masteredLabel": "Đã thuộc",
       "reviewNeeded": "Cần ôn lại",
       "needReviewWords": "Các từ cần ôn lại",
-      "missedCount": "{count} lần sai",
-      "finish": "Hoàn tất",
+      "missedCount": "Sai {count} lần",
+      "finish": "Hoàn thành",
       "studyAgain": "Học lại",
       "backToFolder": "Về thư mục",
       "masteredWords": "Đã thuộc {mastered} / {total} từ (còn {queue} từ trong hàng đợi)",
@@ -537,19 +526,16 @@
       "saveAndExit": "Lưu & Thoát",
       "continueStudying": "Tiếp tục học",
       "allWordsLearnedInFolder": "Bạn đã học hết từ mới trong thư mục này! Chuyển sang chế độ Luyện tập.",
-      "allWordsLearnedInTopic": "Bạn đã học hết từ mới trong chủ đề này! Chuyển sang chế độ Luyện tập.",
       "dontKnow": "Chưa biết",
-
       "pressEnter": "Nhấn Enter",
       "completedLessonTitle": "Hoàn thành bài học!",
       "completedLessonSubtitle": "Bạn đã xuất sắc hoàn thành {mastered}/{total} từ vựng mục tiêu trong phiên học này.",
       "masteredWordsCard": "Từ đã thuộc",
       "wordsToReviewCard": "Từ cần lưu ý",
       "missedWordsToReview": "Các từ trả lời sai cần ôn thêm:",
-      "missedCount": "Sai {count} lần",
-      "finish": "Hoàn thành",
       "listenUsHint": "Nghe phát âm US (Phím U)",
       "listenUkHint": "Nghe phát âm UK (Phím K)",
+      "audioLoadFailed": "Không phát được âm thanh",
       "flip": "Lật",
       "pressSpace": "Nhấn Space",
       "saveProgressSuccess": "Đã lưu tiến độ bài học! Bạn có thể tiếp tục bất cứ lúc nào.",
@@ -572,9 +558,6 @@
       "typePlaceholder": "Nhập từ tiếng Anh...",
       "audioListenHint": "Bấm để nghe lại âm thanh",
       "audioListenHintShortcut": "Bấm để nghe lại âm thanh - Nhấn Ctrl",
-      "error": "Đã xảy ra lỗi khi tải thẻ ghi nhớ.",
-      "retry": "Thử lại",
-      "cards": "thẻ",
       "audioReplayShortcut": "Phím R: Phát lại âm thanh"
     },
     "List": {
@@ -599,8 +582,21 @@
       "description": "Quản lý và ôn tập các thư mục và thẻ từ vựng của bạn.",
       "createFolder": "Tạo thư mục",
       "createFolderDescription": "Tạo một thư mục mới để sắp xếp từ vựng của bạn.",
-      "createSuccess": "Đã tạo thư mục thành công.",
-      "createError": "Không thể tạo thư mục.",
+      "createSuccess": "Tạo thư mục thành công",
+      "createError": "Tạo thư mục thất bại",
+      "editFolder": "Sửa thư mục",
+      "updateSuccess": "Đã lưu thư mục.",
+      "addWords": "Thêm từ vựng",
+      "removeWord": "Bỏ khỏi thư mục",
+      "removeWordDesc": "\"{term}\" sẽ rời khỏi thư mục này. Từ vẫn còn trong kho từ vựng của Lumen.",
+      "removeWordConfirm": "Bỏ từ",
+      "removeWordSuccess": "Đã bỏ \"{term}\" khỏi thư mục.",
+      "validation": {
+        "nameRequired": "Hãy nhập tên thư mục.",
+        "nameTooLong": "Tên dài tối đa {max} ký tự.",
+        "descriptionTooLong": "Mô tả dài tối đa {max} ký tự.",
+        "rejected": "Giá trị này không được chấp nhận. Vui lòng kiểm tra lại."
+      },
       "deleteFolder": "Xóa thư mục",
       "folderActions": "Tùy chọn thư mục",
       "confirmDeleteFolderTitle": "Xác nhận xóa thư mục",
@@ -631,15 +627,15 @@
       "wordsCount": "{count} từ vựng",
       "needsReview": "{count} từ cần ôn tập",
       "allMastered": "Đã nắm vững tất cả",
-      "allWordsLearnedInFolder": "Bạn đã học hết từ mới trong thư mục này! Đang chuyển sang Luyện tập.",
-      "allWordsLearnedInTopic": "Bạn đã học hết từ mới trong chủ đề này! Đang chuyển sang Luyện tập.",
+      "allWordsLearnedInFolder": "Bạn đã học hết từ trong thư mục này và chưa có từ nào đến hạn ôn.",
+      "allWordsLearnedInTopic": "Bạn đã học hết từ trong chủ đề này và chưa có từ nào đến hạn ôn.",
       "noLearnedWordsToPractice": "Chưa có từ nào được học trong thư mục này. Hãy bắt đầu với Học từ mới!",
       "noActiveFolder": "Chưa chọn thư mục học",
-
       "selectFolderToStudy": "Chọn một thư mục để bắt đầu học",
       "synonyms": "Từ đồng nghĩa",
       "antonyms": "Từ trái nghĩa",
       "relatedWords": "Các từ liên quan",
+      "audioLoadFailed": "Không phát được âm thanh",
       "backToPreviousWord": "Quay lại",
       "frequentlyMissedTitle": "Từ vựng hay sai",
       "frequentlyMissedSubtitle": "Ôn tập kỹ các từ này để giảm tỷ lệ sai sót.",
@@ -653,7 +649,7 @@
       "memorized": "Đã nhớ",
       "proficient": "Thành thạo",
       "wordsToReviewTitle": "{count} từ cần ôn tập",
-      "noWordsToReview": "Tuyệt vời! Hiện không có từ nào đến hạn ôn tập.",
+      "noWordsToReview": "Hiện chưa có từ nào đến hạn ôn tập.",
       "reviewFlashcards": "Ôn tập Flashcards",
       "quickReview": "Ôn tập nhanh",
       "studyLessTitle": "Học ít hơn - Ghi nhớ lâu hơn",
@@ -687,9 +683,6 @@
       "comingSoonBadge": "Sắp ra mắt",
       "sentencePracticeDesc": "{used}/{total} từ vựng đã được ứng dụng trong mẫu câu thực tế",
       "sentencePracticeAction": "Luyện viết câu",
-      "notificationPromptDesc": "Bật thông báo để Lumen nhắc nhở bạn ôn tập từ vựng đúng thời điểm vàng ghi nhớ!",
-      "notificationEnabled": "Đã bật thông báo",
-      "notificationEnableAction": "Bật thông báo",
       "learnedCountSummary": "{learned}/{total} đã học",
       "dueCountSummary": "{count} cần ôn",
       "backToFolders": "Quay lại danh mục thư mục",
@@ -714,15 +707,14 @@
       "cefrLevel": "Trình độ",
       "definition": "Định nghĩa",
       "examples": "Ví dụ",
-      "createSuccess": "Tạo thư mục thành công",
-      "createError": "Tạo thư mục thất bại",
       "defaultFolderDescription": "Thư mục từ vựng",
       "saveToFolder": "Lưu vào thư mục",
       "saveToFolderDescription": "Chọn thư mục cá nhân để lưu từ vựng này",
-      "createNewFolder": "Tạo thư mục mới",
       "addedToFolderSuccess": "Đã thêm từ vào thư mục thành công",
       "alreadyInFolder": "Từ này đã có trong thư mục",
-      "inspectWordDetail": "Xem chi tiết từ vựng"
+      "inspectWordDetail": "Xem chi tiết từ vựng",
+      "noWordsToStudy": "Ở đây chưa có từ nào để học.",
+      "backToFolder": "Về thư mục"
     },
     "Mastery": {
       "dialogTitle": "Hành trình Tri thức & Lặp lại Ngắt quãng",
@@ -740,7 +732,7 @@
       "step3Title": "Từ đã học xong → Đạt nấc 1: Mới học (1/5)",
       "step3Desc": "Khi hoàn thành bài học, hoa nở và từ vựng chính thức bước vào nấc đầu tiên của khu vườn ghi nhớ.",
       "stage2Title": "Bạn học xong mà sợ quên? Đừng lo!",
-      "stage2Desc": "Lumen sử dụng phương pháp Lặp lại Ngắt Quãng (Spaced Repetition) và các thuật toán thông minh để tự động nhắc lại những từ bạn cần luyện tập.",
+      "stage2Desc": "Lumen sử dụng phương pháp Lặp lại Ngắt Quãng (Spaced Repetition) và các thuật toán thông minh để đưa từ trở lại phiên học đúng lúc bạn cần luyện tập.",
       "waterPlantTitle": "Tưới nước cho cây bằng cách nhấn nút Luyện tập",
       "waterPlantDesc": "Khi đến hạn ôn tập, hoa sẽ ở trạng thái héo. Nhấn Luyện tập để tưới nước giúp hoa hồi sinh và thăng cấp ghi nhớ!",
       "stage3Title": "2. 5 Cấp độ ghi nhớ khi Ôn lại từ đã học",
@@ -770,12 +762,7 @@
     },
     "Review": {
       "title": "Ôn tập Flashcard",
-      "subtitle": "Ôn tập lặp lại ngắt quãng dựa trên đường cong quên lãng.",
-      "gradeAgain": "Học lại",
-      "gradeHard": "Khó",
-      "gradeGood": "Tốt",
-      "gradeEasy": "Dễ",
-      "pressKey": "Phím {key}"
+      "subtitle": "Ôn tập lặp lại ngắt quãng dựa trên đường cong quên lãng."
     }
   },
   "quiz": {
@@ -925,7 +912,15 @@
       "description": "Bảo vệ chuỗi ngày học của bạn không bị mất khi lỡ quên hoặc không kịp học.",
       "available": "lượt khả dụng",
       "dailyRewardHint": "Mỗi ngày hoàn thành bài học, bạn sẽ nhận được 1 lượt đóng băng (tối đa 5 lượt).",
-      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày."
+      "autoProtectHint": "Tự động kích hoạt để bảo toàn chuỗi ngày học (Streak) nếu bạn bỏ lỡ một ngày.",
+      "balance": "Bạn có {points, number} XP",
+      "buyHint": "Thêm 1 lượt đóng băng cho ngày bạn không học được.",
+      "buy": "Mua với {cost, number} XP",
+      "buySuccess": "Bạn đã mua 1 lượt đóng băng.",
+      "notEnoughXp": "Bạn cần thêm {missing, number} XP để mua lượt đóng băng.",
+      "limitReached": "Bạn đã có tối đa {max} lượt đóng băng.",
+      "loadFailed": "Không tải được số XP của bạn.",
+      "retry": "Thử lại"
     },
     "tabs": {
       "profile": "Hồ sơ",
@@ -935,12 +930,19 @@
     "profile": {
       "title": "Thông tin hồ sơ",
       "description": "Cập nhật thông tin cá nhân và hồ sơ công khai của bạn.",
-      "personalInfo": "Thông tin cá nhân",
       "fullName": "Họ và tên",
       "phone": "Số điện thoại",
       "avatarUrl": "URL ảnh đại diện",
-      "roleUser": "Người dùng",
-      "roleAdmin": "Quản trị viên"
+      "fullNamePlaceholder": "Nhập họ và tên",
+      "phonePlaceholder": "+84901234567",
+      "avatarUrlPlaceholder": "https://example.com/photo.jpg",
+      "validation": {
+        "fullNameRequired": "Vui lòng nhập họ và tên.",
+        "fullNameTooLong": "Họ và tên tối đa {max} ký tự.",
+        "avatarUrlInvalid": "Nhập địa chỉ ảnh hợp lệ, bắt đầu bằng http:// hoặc https://.",
+        "phoneInvalid": "Nhập từ 8 đến 15 chữ số, có thể bắt đầu bằng dấu +.",
+        "rejected": "Giá trị này không được chấp nhận. Vui lòng kiểm tra lại."
+      }
     },
     "goals": {
       "title": "Mục tiêu học tập",
@@ -1058,5 +1060,44 @@
     "statusModerate": "Ká",
     "statusPractice": "Cần tập trung",
     "drillCompleted": "Hoàn thành bài luyện tập!"
+  },
+  "Metadata": {
+    "description": "Học từ vựng tiếng Anh và ghi nhớ lâu dài.",
+    "overview": {
+      "title": "Tổng quan",
+      "description": "Theo dõi tiến độ học, ôn tập và mức độ ghi nhớ từ vựng mỗi ngày."
+    },
+    "vocabulary": {
+      "title": "Từ vựng",
+      "description": "Khám phá thư mục, sắp xếp từ và luyện tập."
+    },
+    "dueWords": {
+      "title": "Từ cần ôn",
+      "description": "Ôn các từ đến hạn hôm nay."
+    },
+    "folders": {
+      "title": "Chọn thư mục",
+      "description": "Khám phá thư mục có sẵn hoặc tạo thư mục của bạn."
+    },
+    "folderDetail": {
+      "title": "Chi tiết thư mục",
+      "description": "Xem và luyện tập các từ trong thư mục này."
+    },
+    "topicDetail": {
+      "title": "Từ trong chủ đề",
+      "description": "Học và ôn các từ trong chủ đề này."
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "description": "Quản lý hồ sơ, giao diện, ngôn ngữ và mục tiêu học tập."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Đăng nhập vào tài khoản Lumen."
+    },
+    "welcome": {
+      "title": "Chào mừng",
+      "description": "Chọn ngôn ngữ để bắt đầu học cùng Lumen."
+    }
   }
 }

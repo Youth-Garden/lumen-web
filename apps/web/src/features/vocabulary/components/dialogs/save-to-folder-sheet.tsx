@@ -12,7 +12,8 @@ import {
   useVocabularyFolders,
 } from '@/features/vocabulary/hooks';
 import { getFolderCoverUrl } from '@/features/vocabulary/utils';
-import { i18nText } from '@/shared/utils';
+import { LoadErrorState } from '@/shared/components/load-error-state';
+import { i18nText } from '@lumen/utils';
 import {
   Button,
   ScrollArea,
@@ -36,7 +37,12 @@ export function SaveToFolderSheet({
 }: PortalProps<SaveToFolderData>) {
   const t = useTranslations('Vocabulary.Folders');
   const locale = useLocale();
-  const { data: folders, isLoading } = useVocabularyFolders();
+  const {
+    data: folders,
+    isLoading,
+    isLoadingError,
+    refetch,
+  } = useVocabularyFolders();
   const { mutateAsync: createFlashcard, isPending } = useCreateFlashcard();
   const [presentCreateFolder] = usePortal(CreateFolderDialog);
   const [savingFolderId, setSavingFolderId] = useState<string | null>(null);
@@ -119,6 +125,8 @@ export function SaveToFolderSheet({
                   </div>
                 ))}
               </div>
+            ) : isLoadingError ? (
+              <LoadErrorState onRetry={refetch} />
             ) : customFolders.length === 0 ? (
               <div className="text-center py-8 space-y-2">
                 <Icons
@@ -152,7 +160,7 @@ export function SaveToFolderSheet({
                             alt={folderName}
                             fill
                             sizes="44px"
-                            className="object-cover"
+                            className="object-cover object-right"
                           />
                         </div>
                         <div className="truncate">
@@ -169,7 +177,7 @@ export function SaveToFolderSheet({
                         {isSaving ? (
                           <Icons
                             name="loader-2"
-                            className="h-4 w-4 animate-spin text-primary"
+                            className="h-4 w-4 animate-spin text-primary-strong"
                           />
                         ) : (
                           <Icons

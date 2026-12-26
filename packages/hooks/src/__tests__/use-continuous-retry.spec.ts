@@ -42,4 +42,27 @@ describe('useContinuousRetry', () => {
     expect(result.current.retries).toBe(2);
     expect(result.current.hasResolved).toBe(false);
   });
+
+  it('should keep retrying after the first retry fails', async () => {
+    const fn = vi.fn().mockRejectedValue(new Error('fail'));
+    const { result } = renderHook(() =>
+      useContinuousRetry(fn, { interval: 500, maxRetries: 3 }),
+    );
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+
+    for (const attempts of [2, 3]) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(500);
+      });
+      expect(fn).toHaveBeenCalledTimes(attempts);
+      expect(result.current.retries).toBe(attempts);
+    }
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(fn).toHaveBeenCalledTimes(3);
+  });
 });

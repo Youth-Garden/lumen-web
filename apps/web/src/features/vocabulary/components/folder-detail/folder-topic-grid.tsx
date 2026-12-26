@@ -5,17 +5,12 @@ import { useTranslations } from 'next-intl';
 
 import { PageTitle } from '@/shared/components/page-title';
 import type { FolderTopic } from '@/services/vocabulary';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
-import {
-  Badge,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@lumen/uikit/components';
+import { Locale, i18nText } from '@lumen/utils';
+
+import { Badge } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 
 export interface FolderTopicGridProps {
   folderName: string;
@@ -26,7 +21,7 @@ export interface FolderTopicGridProps {
   topicStats?: FolderTopic[];
   onSelectTopic: (topicName: string) => void;
   onGoBack?: () => void;
-  onDeleteFolder?: () => void;
+  actions?: ReactNode;
 }
 
 export function FolderTopicGrid({
@@ -37,7 +32,7 @@ export function FolderTopicGrid({
   topics,
   topicStats,
   onSelectTopic,
-  onDeleteFolder,
+  actions,
 }: FolderTopicGridProps) {
   const t = useTranslations('Vocabulary.Folders');
   const locale = useLocale();
@@ -56,28 +51,7 @@ export function FolderTopicGrid({
           ) : undefined
         }
         description={description || t('defaultFolderDescription')}
-        actions={
-          onDeleteFolder && (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className="flex items-center justify-center size-9 rounded-2xl text-muted-foreground hover:bg-muted hover:text-foreground transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                aria-label={t('folderActions')}
-              >
-                <Icons name="more-horizontal" className="h-4 w-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-40">
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={onDeleteFolder}
-                  className="cursor-pointer"
-                >
-                  <Icons name="trash-2" className="mr-2 h-4 w-4" />
-                  <span>{t('deleteFolder')}</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )
-        }
+        actions={actions}
       />
 
       {/* Grid of Circular Topic Cards */}
@@ -112,7 +86,7 @@ export function FolderTopicGrid({
                 <Icons
                   name="progress-ring"
                   percent={Math.round(progressRatio * 100)}
-                  className="w-22 h-22 sm:w-24 sm:h-24 absolute inset-0 pointer-events-none text-primary"
+                  className="w-22 h-22 sm:w-24 sm:h-24 absolute inset-0 pointer-events-none text-primary-strong"
                 />
 
                 <div className="w-16 h-16 sm:w-17 sm:h-17 rounded-full overflow-hidden relative bg-muted/40">
@@ -125,7 +99,7 @@ export function FolderTopicGrid({
                       className="object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
+                    <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary-strong">
                       <Icons name="layers" className="w-7 h-7" />
                     </div>
                   )}

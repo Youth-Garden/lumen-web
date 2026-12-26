@@ -2,10 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Locale } from '@/shared/types';
 import { Button } from '@lumen/uikit/components';
 import { Icons } from '@lumen/uikit/icons';
-import { cookieHelper } from '@lumen/utils';
+import { cookieHelper, Locale } from '@lumen/utils';
 import './globals.css';
 
 const MESSAGES: Record<

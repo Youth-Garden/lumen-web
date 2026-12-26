@@ -1,14 +1,35 @@
-import { pagingMapper, toI18nString } from '@/services/core';
+import { toI18nString } from '@lumen/shared-api';
 import {
+  DefinitionPronunciation,
   VocabularyWord,
   Folder,
   FolderTopic,
-  FolderWordsPage,
   VocabularyOverview,
   MemoryStageLevel,
   WordRelation,
   WordRelationType,
 } from './vocabulary.types';
+
+const toNullableString = (value: unknown): string | null =>
+  typeof value === 'string' && value.trim() ? value.trim() : null;
+
+export const definitionPronunciationMapper = (
+  raw: unknown,
+): DefinitionPronunciation | null => {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const record = raw as Record<string, unknown>;
+  return {
+    phoneticUs: toNullableString(record.phoneticUs),
+    phoneticUk: toNullableString(record.phoneticUk),
+    audioUsUrl: toNullableString(record.audioUsUrl),
+    audioUkUrl: toNullableString(record.audioUkUrl),
+  };
+};
+
+export const hasDefinitionPronunciation = (
+  word: Pick<VocabularyWord, 'definitions'> | null | undefined,
+): boolean =>
+  Boolean(word?.definitions?.some((def) => def.pronunciation !== null));
 
 const RELATION_TYPES = new Set<string>(Object.values(WordRelationType));
 
@@ -56,7 +77,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
       learningStep: 0,
       masteryScore: 0,
       isWilted: false,
-      flashcardId: '',
+      flashcardId: undefined,
       wordId: undefined,
       definitions: [],
       relations: [],
@@ -80,7 +101,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
     learningStep: raw.learningStep || 0,
     masteryScore: raw.masteryScore || 0,
     isWilted: Boolean(raw.isWilted),
-    flashcardId: raw.flashcardId || raw.id,
+    flashcardId: raw.flashcardId,
     wordId: raw.wordId,
     definitions: Array.isArray(raw.definitions)
       ? raw.definitions
@@ -89,6 +110,7 @@ export const wordMapper = (raw: any): VocabularyWord => {
             id: def.id || '',
             partOfSpeech: def.partOfSpeech || '',
             definition: toI18nString(def.definition),
+            pronunciation: definitionPronunciationMapper(def.pronunciation),
             examples: Array.isArray(def.examples)
               ? def.examples
                   .filter((ex: any) => Boolean(ex && typeof ex === 'object'))
@@ -103,6 +125,11 @@ export const wordMapper = (raw: any): VocabularyWord => {
     relations: wordRelationListMapper(raw.relations),
   };
 };
+
+export const folderWordMapper = (raw: any): VocabularyWord => ({
+  ...wordMapper(raw),
+  flashcardId: raw.id,
+});
 
 export const folderMapper = (folder: any): Folder => ({
   id: folder?.id || '',
@@ -145,9 +172,6 @@ export const folderTopicListMapper = (raw: any): FolderTopic[] => {
   return raw.map(folderTopicMapper);
 };
 
-export const folderWordsPageMapper = (raw: any): FolderWordsPage =>
-  pagingMapper(raw, wordMapper);
-
 export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
   const memoryLevels: MemoryStageLevel[] = Array.isArray(raw.memoryLevels)
     ? raw.memoryLevels.map((item: any) => ({
@@ -167,7 +191,7 @@ export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
   )
     ? raw.frequentlyMissedWords.map((item: any): VocabularyWord => ({
         id: item.flashcardId || item.id || '',
-        flashcardId: item.flashcardId || item.id || '',
+        flashcardId: item.flashcardId,
         wordId: item.wordId || '',
         term: item.term || '',
         phonetic: item.phonetic,
@@ -182,6 +206,7 @@ export const vocabularyOverviewMapper = (raw: any): VocabularyOverview => {
             id: `${item.wordId || item.flashcardId || 'def'}-0`,
             partOfSpeech: item.partOfSpeech || '',
             definition: toI18nString(item.definition),
+            pronunciation: null,
             examples: [],
           },
         ],

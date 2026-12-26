@@ -4,7 +4,6 @@ import {
   calculateNextProgressOnAnswer,
   calculateTargetSessionPoints,
   calculateCumulativeProgressPercent,
-  filterPoolCards,
   resolveStudyPool,
   determineFlashcardQuality,
   sortMissedWords,
@@ -15,8 +14,6 @@ import {
 import { FlashcardRating } from '@/services/study';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import { type VocabularyWord } from '@/services/vocabulary';
-import { Locale } from '@/shared/types';
-import { i18nText } from '@/shared/utils';
 
 const createMockWord = (
   id: string,
@@ -32,6 +29,7 @@ const createMockWord = (
       id: `def-${id}`,
       partOfSpeech: 'noun',
       definition: { en: `${term} meaning`, vi: `${term} meaning` },
+      pronunciation: null,
       examples: [],
     },
   ],
@@ -126,7 +124,7 @@ describe('study-session.utils', () => {
     });
   });
 
-  describe('filterPoolCards & resolveStudyPool', () => {
+  describe('resolveStudyPool', () => {
     const mockCards: VocabularyWord[] = [
       createMockWord('1', 'apple', 0, 0, 'Food'),
       createMockWord('2', 'banana', 0, 0, 'Food'),
@@ -135,18 +133,25 @@ describe('study-session.utils', () => {
       createMockWord('5', 'dog', 0, 0, 'Animals'),
     ];
 
-    it('should filter pool cards by selected topic', () => {
-      const foodCards = filterPoolCards(mockCards, 'Food');
-      expect(foodCards).toHaveLength(2);
-      expect(
-        foodCards.every((c) => i18nText(c.topic, Locale.EN) === 'Food'),
-      ).toBe(true);
+    it('should keep every card it is given in FLASHCARD mode', () => {
+      const pool = resolveStudyPool(mockCards, StudySessionMode.FLASHCARD);
+      expect(pool).toEqual(mockCards);
+    });
+
+    it('should bring half-learned words back in LEARN_NEW mode', () => {
+      const halfLearned = createMockWord('6', 'expand', 0, 3);
+      const pool = resolveStudyPool(
+        [halfLearned, ...mockCards],
+        StudySessionMode.LEARN_NEW,
+        2,
+        3,
+      );
+      expect(pool).toContainEqual(halfLearned);
     });
 
     it('should prioritize unlearned words first in LEARN_NEW mode', () => {
       const pool = resolveStudyPool(
         mockCards,
-        undefined,
         StudySessionMode.LEARN_NEW,
         2,
         5,
@@ -160,7 +165,6 @@ describe('study-session.utils', () => {
     it('should return due or learned cards in PRACTICE mode', () => {
       const pool = resolveStudyPool(
         mockCards,
-        undefined,
         StudySessionMode.PRACTICE,
         5,
         10,

@@ -1,28 +1,26 @@
+import type { UserInfo } from '@/services/auth';
 import { JWT_ACCESS_TOKEN_KEY } from '@/shared/constants';
 import { cookieHelper } from '@lumen/utils';
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
 
-export interface User {
-  id: string;
-  email: string;
-  role: string;
-  fullName?: string;
-  avatarUrl?: string;
-  phone?: string;
-  createdAt?: string | Date;
-}
+export const AUTH_STORAGE_KEY = 'auth-storage';
 
 interface AuthState {
-  user: User | null;
+  user: UserInfo | null;
   accessToken: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   isSessionExpired: boolean;
+  isAccountSwitched: boolean;
 
-  setAuth: (user: User, accessToken?: string, refreshToken?: string) => void;
-  updateUser: (user: Partial<User>) => void;
+  setAuth: (
+    user: UserInfo,
+    accessToken?: string,
+    refreshToken?: string,
+  ) => void;
+  updateUser: (user: Partial<UserInfo>) => void;
   setLoading: (isLoading: boolean) => void;
   clearAuth: () => void;
   expireSession: () => void;
@@ -39,6 +37,7 @@ export const useAuthStore = create<AuthState>()(
         isAuthenticated: false,
         isLoading: true,
         isSessionExpired: false,
+        isAccountSwitched: false,
 
         setAuth: (user, accessToken, refreshToken) => {
           cookieHelper.set(JWT_ACCESS_TOKEN_KEY, 'true', {
@@ -102,7 +101,7 @@ export const useAuthStore = create<AuthState>()(
         resetSessionExpired: () => set({ isSessionExpired: false }),
       }),
       {
-        name: 'auth-storage',
+        name: AUTH_STORAGE_KEY,
         partialize: (state) => ({
           user: state.user,
           accessToken: state.accessToken,
@@ -114,3 +113,36 @@ export const useAuthStore = create<AuthState>()(
     { name: 'AuthStore' },
   ),
 );
+
+type StoredSession = Pick<
+  AuthState,
+  'user' | 'accessToken' | 'refreshToken' | 'isAuthenticated'
+>;
+
+function readStoredSession(): StoredSession | null {
+  try {
+    const stored = localStorage.getItem(AUTH_STORAGE_KEY);
+    return stored ? JSON.parse(stored).state : null;
+  } catch {
+    return null;
+  }
+}
+
+export function syncAuthFromStorage(): void {
+  const stored = readStoredSession();
+  const current = useAuthStore.getState();
+  if (!stored || stored.accessToken === current.accessToken) return;
+
+  useAuthStore.setState({
+    user: stored.user,
+    accessToken: stored.accessToken,
+    refreshToken: stored.refreshToken,
+    isAuthenticated: stored.isAuthenticated,
+    isSessionExpired: current.isAuthenticated && !stored.isAuthenticated,
+    isAccountSwitched:
+      current.isAccountSwitched ||
+      Boolean(
+        current.user && stored.user && current.user.id !== stored.user.id,
+      ),
+  });
+}
