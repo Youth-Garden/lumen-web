@@ -13,7 +13,7 @@ import {
   IconButton,
   Input,
 } from '@lumen/uikit/components';
-import { Icons, type IconName } from '@lumen/uikit/icons';
+import { Icons } from '@lumen/uikit/icons';
 import { PortalProps } from '@lumen/uikit/portal';
 import { cn } from '@lumen/uikit/utils';
 import { useTranslations } from 'next-intl';
@@ -32,7 +32,6 @@ interface GoalTierConfig {
     | 'goalStandardDesc'
     | 'goalAcceleratedDesc'
     | 'goalIntensiveDesc';
-  iconName: IconName;
   isPopular?: boolean;
 }
 
@@ -41,26 +40,22 @@ const GOAL_TIERS: GoalTierConfig[] = [
     minutes: 15,
     titleKey: 'goalCasual',
     descKey: 'goalCasualDesc',
-    iconName: 'coffee',
   },
   {
     minutes: 30,
     titleKey: 'goalStandard',
     descKey: 'goalStandardDesc',
-    iconName: 'zap',
     isPopular: true,
   },
   {
     minutes: 45,
     titleKey: 'goalAccelerated',
     descKey: 'goalAcceleratedDesc',
-    iconName: 'flame',
   },
   {
     minutes: 60,
     titleKey: 'goalIntensive',
     descKey: 'goalIntensiveDesc',
-    iconName: 'trophy',
   },
 ];
 
@@ -153,21 +148,9 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                   )}
                 >
                   <div className="flex items-center justify-between w-full mb-2">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className={cn(
-                          'flex h-8 w-8 items-center justify-center rounded-xl shrink-0 transition-colors',
-                          isSelected
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted/60 text-muted-foreground',
-                        )}
-                      >
-                        <Icons name={tier.iconName} className="h-4 w-4" />
-                      </div>
-                      <span className="text-sm font-black font-heading tracking-tight text-foreground">
-                        {tier.minutes} {t('mins')}
-                      </span>
-                    </div>
+                    <span className="text-sm font-black font-heading tracking-tight text-foreground">
+                      {tier.minutes} {t('mins')}
+                    </span>
                     {tier.isPopular && (
                       <Badge variant="subtle" size="sm">
                         {t('recommended')}
@@ -226,7 +209,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                   type="button"
                   disabled={parseInt(customMinutes, 10) <= 5}
                   onClick={handleDecrementMinutes}
-                  aria-label="Decrease minutes"
+                  aria-label={t('decreaseMinutes')}
                 >
                   <Icons name="minus" className="h-3.5 w-3.5" />
                 </IconButton>
@@ -247,7 +230,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                   type="button"
                   disabled={parseInt(customMinutes, 10) >= 180}
                   onClick={handleIncrementMinutes}
-                  aria-label="Increase minutes"
+                  aria-label={t('increaseMinutes')}
                 >
                   <Icons name="plus" className="h-3.5 w-3.5" />
                 </IconButton>

@@ -167,12 +167,12 @@ export function MasteryOverviewCard({
         >
           {dueCount > 0 ? (
             <>
-              <Icons name="sparkles" className="h-3.5 w-3.5" />
+              <Icons name="review" className="h-3.5 w-3.5" />
               <span>{tStudy('practice')}</span>
             </>
           ) : (
             <>
-              <Icons name="play" className="h-3.5 w-3.5 fill-current" />
+              <Icons name="study" className="h-3.5 w-3.5" />
               <span>{tStudy('learnNew')}</span>
             </>
           )}

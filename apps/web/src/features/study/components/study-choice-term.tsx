@@ -32,7 +32,7 @@ export function StudyChoiceTerm({
         <div className="space-y-1">
           {item.isReviewingFailed && (
             <Badge variant="warning" size="sm" className="gap-1.5 mb-1">
-              <Icons name="refresh-cw" className="w-3.5 h-3.5" />
+              <Icons name="trending-down" className="w-3.5 h-3.5" />
               <span>{t('frequentlyMissedTag')}</span>
             </Badge>
           )}

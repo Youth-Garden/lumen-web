@@ -89,7 +89,7 @@ export function ErrorView({
             <span>{displayGoBack}</span>
           </Button>
           <Button variant="default" size="lg" onClick={handleBackHome}>
-            <Icons name="home" />
+            <Icons name="overview" />
             <span>{displayBackHome}</span>
           </Button>
         </div>

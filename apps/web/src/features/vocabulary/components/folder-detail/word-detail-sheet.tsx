@@ -142,6 +142,7 @@ export function WordDetailSheet({
                 className="shrink-0 mr-1"
                 onClick={handleBack}
                 title={t('backToPreviousWord')}
+                aria-label={t('backToPreviousWord')}
               >
                 <Icons name="arrow-left" className="h-4 w-4" />
               </IconButton>
@@ -172,6 +173,7 @@ export function WordDetailSheet({
                   })
                 }
                 title={t('saveToFolder')}
+                aria-label={t('saveToFolder')}
               >
                 <Icons name="folder-plus" className="h-4 w-4" />
               </IconButton>
@@ -187,6 +189,7 @@ export function WordDetailSheet({
                     })
                   }
                   title={t('removeWord')}
+                  aria-label={t('removeWord')}
                 >
                   <Icons name="trash-2" className="h-4 w-4" />
                 </IconButton>

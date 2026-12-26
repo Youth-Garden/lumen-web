@@ -41,7 +41,7 @@ export function SentencePracticeCard({
         onClick={onClick}
         className="w-full gap-2 font-bold cursor-not-allowed"
       >
-        <Icons name="edit-3" className="h-3.5 w-3.5 text-primary-strong" />
+        <Icons name="edit" className="h-3.5 w-3.5 text-primary-strong" />
         <span>{t('sentencePracticeAction')}</span>
       </Button>
     </Card>

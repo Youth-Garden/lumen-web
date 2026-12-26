@@ -50,7 +50,7 @@ export function CurrentLearningFolderCard({
         </h3>
 
         <Button variant="outline" size="sm" onClick={onSwitchFolder}>
-          <Icons name="refresh-cw" />
+          <Icons name="folder" />
           <span>{t('switchFolder')}</span>
         </Button>
       </div>
@@ -81,7 +81,7 @@ export function CurrentLearningFolderCard({
                   <>
                     <span className="text-muted-foreground">•</span>
                     <span className="flex items-center gap-1 text-amber-500 font-semibold">
-                      <Icons name="clock" className="h-3 w-3" />
+                      <Icons name="review" className="h-3 w-3" />
                       <span>{t('dueCountSummary', { count: dueCount })}</span>
                     </span>
                   </>
@@ -110,7 +110,7 @@ export function CurrentLearningFolderCard({
                 onClick={onPractice || onStudyNow}
                 disabled={wordCount === 0}
               >
-                <Icons name="sparkles" />
+                <Icons name="review" />
                 <span>{tStudy('practice')}</span>
               </Button>
 
@@ -120,7 +120,7 @@ export function CurrentLearningFolderCard({
                 onClick={onStudyNow}
                 disabled={wordCount === 0}
               >
-                <Icons name="play" className="fill-current" />
+                <Icons name="study" />
                 <span>{tStudy('learnNew')}</span>
               </Button>
             </>
@@ -131,7 +131,7 @@ export function CurrentLearningFolderCard({
               onClick={onStudyNow}
               disabled={wordCount === 0}
             >
-              <Icons name="play" className="fill-current" />
+              <Icons name="study" />
               <span>{tStudy('learnNew')}</span>
             </Button>
           )}

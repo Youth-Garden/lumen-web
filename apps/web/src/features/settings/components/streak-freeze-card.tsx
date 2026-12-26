@@ -44,7 +44,7 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
           </div>
 
           <Badge variant="info" size="sm" className="gap-1.5 shrink-0">
-            <Icons name="shield" className="h-3.5 w-3.5" />
+            <Icons name="snowflake" className="h-3.5 w-3.5" />
             <span>
               {streakFreezes}/{MAX_STREAK_FREEZES} {t('available')}
             </span>
@@ -77,7 +77,7 @@ export function StreakFreezeCard({ dashboardData }: StreakFreezeCardProps) {
           </div>
           <div className="flex items-start gap-2">
             <Icons
-              name="shield"
+              name="snowflake"
               className="h-4 w-4 text-sky-500 shrink-0 mt-0.5"
             />
             <span>{t('autoProtectHint')}</span>

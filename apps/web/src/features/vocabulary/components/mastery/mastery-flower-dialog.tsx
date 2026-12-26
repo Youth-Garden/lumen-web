@@ -157,7 +157,7 @@ export function MasteryFlowerDialog({
 
           <div className="space-y-2 pt-1">
             <div className="flex items-center gap-2 text-primary-strong font-bold text-xs sm:text-sm">
-              <Icons name="sparkles" className="w-4 h-4" />
+              <Icons name="memory" className="w-4 h-4" />
               <span>{t('stage2Title')}</span>
             </div>
 

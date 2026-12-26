@@ -44,7 +44,7 @@ function WordGrid({
   if (cards.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 px-4 text-center max-w-md mx-auto space-y-3">
-        <Icons name="sparkles" className="h-10 w-10 text-muted-foreground/40" />
+        <Icons name="review" className="h-10 w-10 text-muted-foreground/40" />
         <h3 className="text-base font-bold text-foreground">{emptyTitle}</h3>
         <p className="text-xs text-muted-foreground leading-relaxed">
           {emptyDesc}

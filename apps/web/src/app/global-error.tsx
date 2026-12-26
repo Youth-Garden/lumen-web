@@ -73,7 +73,7 @@ export default function GlobalError() {
             }}
             className="cursor-pointer mt-2"
           >
-            <Icons name="home" />
+            <Icons name="overview" />
             <span>{t.backHome}</span>
           </Button>
         </div>

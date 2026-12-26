@@ -102,7 +102,7 @@ export function FolderTopicGrid({
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary-strong">
-                      <Icons name="layers" className="w-7 h-7" />
+                      <Icons name="folder" className="w-7 h-7" />
                     </div>
                   )}
                 </div>
@@ -125,7 +125,7 @@ export function FolderTopicGrid({
                 </div>
 
                 <div className="flex items-center gap-1 text-[#f59e0b]">
-                  <Icons name="clock" className="w-3.5 h-3.5" />
+                  <Icons name="review" className="w-3.5 h-3.5" />
                   <span>{dueCount}</span>
                 </div>
               </div>

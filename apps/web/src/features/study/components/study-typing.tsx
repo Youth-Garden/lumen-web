@@ -82,7 +82,7 @@ export function StudyTyping({
         <div className="space-y-1">
           {item.isReviewingFailed && (
             <Badge variant="warning" size="sm" className="gap-1.5 mb-1">
-              <Icons name="refresh-cw" className="w-3.5 h-3.5" />
+              <Icons name="trending-down" className="w-3.5 h-3.5" />
               <span>{t('frequentlyMissedTag')}</span>
             </Badge>
           )}
@@ -132,9 +132,10 @@ export function StudyTyping({
                 setValue('');
                 inputRef.current?.focus();
               }}
+              aria-label={t('clearInput')}
               className="absolute right-3 top-1/2 -translate-y-1/2"
             >
-              <Icons name="x" className="w-4 h-4" />
+              <Icons name="close" className="w-4 h-4" />
             </IconButton>
           )}
         </div>

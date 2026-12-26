@@ -63,7 +63,7 @@ export function NotFoundView({ backLabel, onBack }: NotFoundViewProps = {}) {
             size="lg"
             onClick={() => router.push(RouteEnum.DASHBOARD)}
           >
-            <Icons name="home" />
+            <Icons name="overview" />
             {t('backHome')}
           </Button>
         </div>

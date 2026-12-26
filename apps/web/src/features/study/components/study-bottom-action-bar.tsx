@@ -33,7 +33,7 @@ export function StudyBottomActionBar({
         onClick={onLearnNew}
         className="w-full flex-1"
       >
-        <Icons name="sparkles" className="hidden sm:block w-3.5 h-3.5" />
+        <Icons name="study" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('learnNew')}</span>
       </Button>
 
@@ -44,7 +44,7 @@ export function StudyBottomActionBar({
         onClick={onPractice}
         className="w-full flex-1"
       >
-        <Icons name="droplet" className="hidden sm:block w-3.5 h-3.5" />
+        <Icons name="review" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('practice')}</span>
       </Button>
 
@@ -55,7 +55,7 @@ export function StudyBottomActionBar({
         onClick={onFlashcard}
         className="w-full flex-1"
       >
-        <Icons name="book-open" className="hidden sm:block w-3.5 h-3.5" />
+        <Icons name="layers" className="hidden sm:block w-3.5 h-3.5" />
         <span>{t('flashcards')}</span>
       </Button>
     </div>

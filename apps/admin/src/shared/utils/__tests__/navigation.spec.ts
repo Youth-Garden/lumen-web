@@ -10,7 +10,7 @@ const groups: NavigationGroup[] = [
       {
         labelKey: 'vocabulary',
         path: '/vocabulary',
-        icon: 'book',
+        icon: 'vocabulary',
         permission: Permission.VOCABULARY_READ,
       },
       {

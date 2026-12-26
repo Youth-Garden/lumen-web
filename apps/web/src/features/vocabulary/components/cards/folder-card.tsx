@@ -89,7 +89,7 @@ export function FolderCard({
           <span className="w-1 h-1 rounded-full bg-white/30" />
 
           <div className="flex items-center gap-1 text-amber-400">
-            <Icons name="clock" className="w-3 h-3" />
+            <Icons name="review" className="w-3 h-3" />
             <span className="text-white">{dueCount}</span>
           </div>
         </div>

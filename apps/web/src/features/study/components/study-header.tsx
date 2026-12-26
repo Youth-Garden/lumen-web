@@ -29,8 +29,9 @@ export function StudyHeader({
           type="button"
           onClick={onSaveAndClose}
           title={t('saveAndClose')}
+          aria-label={t('saveAndClose')}
         >
-          <Icons name="save" className="w-4 h-4" />
+          <Icons name="close" className="w-4 h-4" />
         </IconButton>
 
         <Button
@@ -62,6 +63,7 @@ export function StudyHeader({
           type="button"
           onClick={onOpenSettings}
           title={t('settingsTitle')}
+          aria-label={t('settingsTitle')}
         >
           <Icons name="settings" className="w-4 h-4" />
         </IconButton>
