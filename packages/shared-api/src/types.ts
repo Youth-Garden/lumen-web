@@ -1,11 +1,15 @@
 import { AxiosRequestConfig } from 'axios';
 
+export type MapperScope = 'items' | 'payload';
+
 export interface RequestConfig<T = any> extends AxiosRequestConfig {
   disabledToast?: boolean;
   /** Error codes that the caller shows itself, so `onError` is not called. */
   callerHandledCodes?: string[];
   mapperKey?: string;
   mapper?: ResponseMapper<T>;
+  /** Whether the mapper transforms each list item or the whole payload. Defaults to `items`. */
+  mapperScope?: MapperScope;
   pathParams?: Record<string, string | number>;
   isFileUpload?: boolean;
 }

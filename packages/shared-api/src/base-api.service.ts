@@ -110,8 +110,10 @@ export abstract class BaseApiService {
 
         if (!mapper) return raw;
 
+        const scopedToItems = config.mapperScope !== 'payload';
+
         // If data is array (like in pagination items), map each item
-        if (raw && raw.data && Array.isArray(raw.data.items)) {
+        if (scopedToItems && raw && raw.data && Array.isArray(raw.data.items)) {
           return {
             ...raw,
             data: {
@@ -121,7 +123,7 @@ export abstract class BaseApiService {
           };
         }
 
-        if (raw && Array.isArray(raw.data)) {
+        if (scopedToItems && raw && Array.isArray(raw.data)) {
           return { ...raw, data: raw.data.map((item: any) => mapper(item)) };
         }
 

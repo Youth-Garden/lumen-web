@@ -14,8 +14,12 @@ import {
 } from './study.types';
 
 export class StudyService extends CoreService {
-  getQueue(params: StudyQueueParams): Promise<BaseResponse<StudyQueueResponse>> {
-    return this._get<StudyQueueResponse>(ApiEndpointEnum.STUDY_QUEUE, params);
+  getQueue(
+    params: StudyQueueParams,
+  ): Promise<BaseResponse<StudyQueueResponse>> {
+    return this._get<StudyQueueResponse>(ApiEndpointEnum.STUDY_QUEUE, params, {
+      mapperScope: 'payload',
+    });
   }
 
   getForecast(): Promise<BaseResponse<ForecastDay[]>> {
@@ -56,9 +60,7 @@ export class StudyService extends CoreService {
     return this._get<StudySettings>(ApiEndpointEnum.STUDY_SETTINGS);
   }
 
-  updateSettings(
-    payload: StudySettings,
-  ): Promise<BaseResponse<StudySettings>> {
+  updateSettings(payload: StudySettings): Promise<BaseResponse<StudySettings>> {
     return this._put<StudySettings>(ApiEndpointEnum.STUDY_SETTINGS, payload);
   }
 }

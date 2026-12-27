@@ -142,7 +142,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
                     setIsCustom(false);
                   }}
                   className={cn(
-                    'cursor-pointer transition-all',
+                    'cursor-pointer p-3 transition-all',
                     isSelected
                       ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
                       : 'hover:bg-muted/50',
@@ -175,7 +175,7 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
             variant="outline"
             size="sm"
             className={cn(
-              'flex-row items-center justify-between gap-3 transition-all',
+              'flex-row items-center justify-between gap-3 p-3 transition-all',
               isCustom
                 ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
                 : 'hover:bg-muted/50',
