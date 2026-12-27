@@ -59,7 +59,7 @@ export function ActivitySection({ today }: { today: Date }) {
           <SelectTrigger aria-label={t('period')}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent align="end">
+          <SelectContent align="end" alignItemWithTrigger={false}>
             {options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
