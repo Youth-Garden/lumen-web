@@ -8,7 +8,7 @@ import {
   StudyView,
   type StudyViewData,
 } from '@/features/study/components/study-view';
-import { useDueWords } from '@/features/study/hooks';
+import { useDueWords, useLearnedWords } from '@/features/study/hooks';
 import { studyWordToVocabularyWord } from '@/services/study';
 import { StudySessionMode } from '@/features/study/types/study.types';
 import { DueWordsListView } from '@/features/vocabulary/components/folder-detail/due-words-list-view';
@@ -26,16 +26,37 @@ export function DueWordsPage() {
 
   const [presentStudyView] = usePortalWithoutBackdrop<StudyViewData>(StudyView);
 
-  const {
-    data: dueWordsResponse,
-    isLoading,
-    isLoadingError,
-    refetch,
-  } = useDueWords({ limit: 100 });
+  const dueWordsQuery = useDueWords({ limit: 100 });
+  const learnedWordsQuery = useLearnedWords({ limit: 200 });
+  const { data: dueWordsResponse } = dueWordsQuery;
+  const { data: learnedWordsResponse } = learnedWordsQuery;
+  const isLoading = dueWordsQuery.isLoading || learnedWordsQuery.isLoading;
+  const isLoadingError =
+    dueWordsQuery.isLoadingError || learnedWordsQuery.isLoadingError;
+
+  const handleRetry = () => {
+    void dueWordsQuery.refetch();
+    void learnedWordsQuery.refetch();
+  };
 
   const dueCardsList: VocabularyWord[] = useMemo(() => {
     return dueWordsResponse?.items.map(studyWordToVocabularyWord) ?? [];
   }, [dueWordsResponse]);
+
+  const learnedCardsList: VocabularyWord[] = useMemo(() => {
+    const dueLearned = (dueWordsResponse?.items ?? [])
+      .filter((word) => word.memory.level >= 1)
+      .map(studyWordToVocabularyWord);
+    const upcomingLearned =
+      learnedWordsResponse?.items.map(studyWordToVocabularyWord) ?? [];
+    const seen = new Set<string>();
+    return [...dueLearned, ...upcomingLearned].filter((word) => {
+      const key = word.wordId ?? word.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [dueWordsResponse, learnedWordsResponse]);
 
   useSetBreadcrumb(
     useMemo(() => {
@@ -82,13 +103,13 @@ export function DueWordsPage() {
     );
   }
 
-  if (isLoadingError) return <LoadErrorState onRetry={refetch} />;
+  if (isLoadingError) return <LoadErrorState onRetry={handleRetry} />;
 
   return (
     <div className="w-full py-2">
       <DueWordsListView
         dueCards={dueCardsList}
-        learnedCards={dueCardsList}
+        learnedCards={learnedCardsList}
         onBackToOverview={handleBackToOverview}
         onPractice={(cards) =>
           presentStudyView({

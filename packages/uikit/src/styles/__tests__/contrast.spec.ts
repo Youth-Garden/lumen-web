@@ -3,7 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  brightness,
   contrastRatio,
+  mixWithBlack,
   overlay,
   parseHex,
   readThemeTokens,
@@ -16,8 +18,8 @@ const css = readFileSync(join(import.meta.dirname, '../globals.css'), 'utf8');
 describe('contrastRatio', () => {
   it('should match the WCAG reference values', () => {
     expect(contrastRatio(parseHex('#ffffff'), parseHex('#000000'))).toBe(21);
-    expect(contrastRatio(parseHex('#ffffff'), parseHex('#66abff'))).toBeCloseTo(
-      2.38,
+    expect(contrastRatio(parseHex('#ffffff'), parseHex('#2563eb'))).toBeCloseTo(
+      5.17,
       1,
     );
   });
@@ -32,8 +34,24 @@ describe.each(['light', 'dark'] as const)('%s theme', (theme) => {
     expect(text).toEqual(parseHex('#ffffff'));
   });
 
-  it('should keep the brand primary color', () => {
-    expect(top).toEqual(parseHex('#66abff'));
+  it('should keep white primary text readable on the primary surface', () => {
+    expect(contrastRatio(text, top)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+  });
+
+  it('should keep white primary text readable on the primary gradient', () => {
+    const gradientBottom = mixWithBlack(top, 0.07);
+    expect(contrastRatio(text, gradientBottom)).toBeGreaterThanOrEqual(
+      TEXT_CONTRAST,
+    );
+  });
+
+  it('should keep white primary text readable on hover', () => {
+    const hoverTop = brightness(top, 1.05);
+    const hoverBottom = brightness(mixWithBlack(top, 0.07), 1.05);
+    expect(contrastRatio(text, hoverTop)).toBeGreaterThanOrEqual(TEXT_CONTRAST);
+    expect(contrastRatio(text, hoverBottom)).toBeGreaterThanOrEqual(
+      TEXT_CONTRAST,
+    );
   });
 
   const surfaces = {

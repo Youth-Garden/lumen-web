@@ -24,7 +24,11 @@ import {
   useUpdateProgressSettings,
 } from '../hooks/use-progress-dashboard';
 
+type PresetGoalKey = '15' | '30' | '45' | '60';
+type GoalOptionKey = PresetGoalKey | 'custom';
+
 interface GoalTierConfig {
+  key: PresetGoalKey;
   minutes: number;
   titleKey: 'goalCasual' | 'goalStandard' | 'goalAccelerated' | 'goalIntensive';
   descKey:
@@ -37,26 +41,35 @@ interface GoalTierConfig {
 
 const GOAL_TIERS: GoalTierConfig[] = [
   {
+    key: '15',
     minutes: 15,
     titleKey: 'goalCasual',
     descKey: 'goalCasualDesc',
   },
   {
+    key: '30',
     minutes: 30,
     titleKey: 'goalStandard',
     descKey: 'goalStandardDesc',
     isPopular: true,
   },
   {
+    key: '45',
     minutes: 45,
     titleKey: 'goalAccelerated',
     descKey: 'goalAcceleratedDesc',
   },
   {
+    key: '60',
     minutes: 60,
     titleKey: 'goalIntensive',
     descKey: 'goalIntensiveDesc',
   },
+];
+
+const GOAL_OPTIONS: GoalOptionKey[] = [
+  ...GOAL_TIERS.map((tier) => tier.key),
+  'custom',
 ];
 
 export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
@@ -67,6 +80,11 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
   const [selectedGoal, setSelectedGoal] = React.useState(15);
   const [isCustom, , setIsCustom] = useToggle(false);
   const [customMinutes, setCustomMinutes] = React.useState('15');
+  const baseId = React.useId();
+  const optionId = (option: GoalOptionKey) => `${baseId}-goal-${option}`;
+  const activeOption: GoalOptionKey = isCustom
+    ? 'custom'
+    : (GOAL_TIERS.find((tier) => tier.minutes === selectedGoal)?.key ?? '15');
 
   React.useEffect(() => {
     if (progressData?.dailyGoalMinutes) {
@@ -102,6 +120,57 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
     );
   };
 
+  const selectOption = (option: GoalOptionKey) => {
+    if (option === 'custom') {
+      setIsCustom(true);
+      return;
+    }
+    const tier = GOAL_TIERS.find((item) => item.key === option);
+    if (!tier) return;
+    setSelectedGoal(tier.minutes);
+    setCustomMinutes(String(tier.minutes));
+    setIsCustom(false);
+  };
+
+  const handleRadioKeyDown = (
+    event: React.KeyboardEvent<HTMLDivElement>,
+    option: GoalOptionKey,
+  ) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      selectOption(option);
+      return;
+    }
+
+    const currentIndex = GOAL_OPTIONS.indexOf(option);
+    let nextIndex: number | null = null;
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+        nextIndex = (currentIndex + 1) % GOAL_OPTIONS.length;
+        break;
+      case 'ArrowLeft':
+      case 'ArrowUp':
+        nextIndex =
+          (currentIndex - 1 + GOAL_OPTIONS.length) % GOAL_OPTIONS.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = GOAL_OPTIONS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const nextOption = GOAL_OPTIONS[nextIndex];
+    selectOption(nextOption);
+    document.getElementById(optionId(nextOption))?.focus();
+  };
+
   const handleDecrementMinutes = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsCustom(true);
@@ -125,24 +194,27 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
           <DialogTitle>{t('setDailyGoal')}</DialogTitle>
         </DialogHeader>
 
-        <div className="flex flex-col gap-3 my-4">
+        <div
+          role="radiogroup"
+          aria-label={t('setDailyGoal')}
+          className="flex flex-col gap-3 my-4"
+        >
           <div className="grid grid-cols-2 gap-2.5">
             {GOAL_TIERS.map((tier) => {
               const isSelected = selectedGoal === tier.minutes && !isCustom;
               return (
                 <Card
-                  key={tier.minutes}
+                  key={tier.key}
+                  id={optionId(tier.key)}
                   role="radio"
                   variant="outline"
                   size="sm"
                   aria-checked={isSelected}
-                  onClick={() => {
-                    setSelectedGoal(tier.minutes);
-                    setCustomMinutes(String(tier.minutes));
-                    setIsCustom(false);
-                  }}
+                  tabIndex={activeOption === tier.key ? 0 : -1}
+                  onClick={() => selectOption(tier.key)}
+                  onKeyDown={(event) => handleRadioKeyDown(event, tier.key)}
                   className={cn(
-                    'cursor-pointer p-3 transition-all',
+                    'cursor-pointer p-3 transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                     isSelected
                       ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
                       : 'hover:bg-muted/50',
@@ -172,10 +244,16 @@ export function DailyGoalDialog({ isOpen, onDismiss }: PortalProps) {
           </div>
 
           <Card
+            id={optionId('custom')}
+            role="radio"
             variant="outline"
             size="sm"
+            aria-checked={isCustom}
+            tabIndex={activeOption === 'custom' ? 0 : -1}
+            onClick={() => selectOption('custom')}
+            onKeyDown={(event) => handleRadioKeyDown(event, 'custom')}
             className={cn(
-              'flex-row items-center justify-between gap-3 p-3 transition-all',
+              'flex-row items-center justify-between gap-3 p-3 transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
               isCustom
                 ? 'ring-1 ring-primary/70 bg-primary/10 dark:bg-primary/15'
                 : 'hover:bg-muted/50',

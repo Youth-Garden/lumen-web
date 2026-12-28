@@ -55,6 +55,26 @@ export const useDueWords = (
   );
 };
 
+/** Loads learned words that are not currently due (backend AHEAD queue). */
+export const useLearnedWords = (
+  params?: {
+    folderId?: string;
+    topic?: string;
+    limit?: number;
+  },
+  options?: { enabled?: boolean },
+) => {
+  return useStudyQueue(
+    {
+      mode: StudyQueueMode.AHEAD,
+      folderId: params?.folderId,
+      topic: params?.topic,
+      limit: params?.limit ?? 200,
+    },
+    options,
+  );
+};
+
 export const useStudyForecast = (options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: studyKeys.forecast(),
